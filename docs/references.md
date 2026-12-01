@@ -72,6 +72,29 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11. A second STEP reader for the
   [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
 
+## Motor catalogs
+
+Read through search summaries of distributor listings on 2026-12-01. The makers' pages (weg.net, baldor.com) didn't
+load, so every value here is to check against the makers' data sheets. Used for [D35](decisions.md) and
+[calcs/motor_sizing.py](../calcs/motor_sizing.py).
+
+- WEG 00236ET3E56C-S: 2 hp, 2-pole, 3520 RPM at full load, 56C C-face with feet (some listings say 56HC), TEFC, IP55,
+  208–230/460 V, 5.46–4.94/2.47 A, service factor 1.15 (1.00 at 208 V), Class F, NEMA Premium, 0.625 in shaft. About
+  $448–526 each. Witmer Motor Service
+  (<https://www.witmermotorservice.com/00236et3e56c-s-weg-2hp-general-purpose-electric-motor-3600rpm/item/00236et3e56c-s>),
+  Factorymation (<https://www.factorymation.com/00236ET3E56C-S>), Caldwell Motors
+  (<https://www.caldwellmotors.com/products/weg-00236et3e56c-s-2-hp-3600-rpm-56c-tefc-three-phase-motor>),
+  KG Power Systems
+  (<https://store.kgpowersystems.com/products/00236et3e56c-s-weg-motor-2-hp-3600-rpm-3-phase-60-hz-56hc-frame-foot-mount-tefc-230-460-v>).
+- Baldor VEM3555: 2 hp, 3490 RPM at full load, 56C C-face, TEFC, 208–230/460 V, 5.3–5/2.5 A, service factor 1.15,
+  Class F, 0.625 in shaft, Super-E. Listings disagree on whether it has feet. About $1,075 each. Baldor information
+  packet (<https://www.baldor.com/api/products/VEM3555/infopacket>), Motion
+  (<https://www.motion.com/products/sku/04175911>), MRO Supply
+  (<https://www.mrosupply.com/electric-motors/25712_vem3555_baldor/>).
+- Baldor EM3555: the same motor on a 56 frame with a rigid base and no C-face, so it doesn't fit the 56C adapter.
+  Baldor catalog (<https://www.baldor.com/catalog/EM3555>), MRO Supply
+  (<https://www.mrosupply.com/electric-motors/25760_em3555_baldor/>).
+
 ## Team notes
 
 Word documents from teammates, received 2026-11-05 and kept as-is in [notes/](../notes/). Their numbers are
@@ -101,6 +124,19 @@ Onshape exports from teammates, kept as received in [cad/](../cad/).
   ([cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/)). Measured by
   [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check). It
   replaced an export from earlier the same day that had the same parts but was missing screws.
+
+## Vendor CAD
+
+Makers' models of purchased parts, kept as received in [cad/vendor/](../cad/vendor/).
+
+- WEG 00236ET3E56C-S, the motor of [D35](decisions.md): STEP AP214 from WEG (SolidWorks 2021, internal name
+  "56HC_3PH_TEFC_GP_13898", dated 2022-09-20), downloaded from AutomationDirect
+  (<https://www.automationdirect.com/pn/00236ET3E56C-S>) on 2026-12-01
+  ([cad/vendor/00236ET3E56C-S.STEP](../cad/vendor/00236ET3E56C-S.STEP)). One part of 14 solids; the fan cover solid
+  is invalid. Its size matches AutomationDirect's 2D drawing of the part
+  (<https://cdn.automationdirect.com/static/drawings/2d/00236ET3E56C-S.pdf>, 2022-12-13): 13.90 in long, 7.33 in
+  high, 56HC frame with C-face and feet. Placed on the team's adapter by
+  [cad/models/motor_fit.py](../cad/models/motor_fit.py) ([motor fit](functional-design.md#fit-on-the-teams-adapter)).
 
 ## To consult
 

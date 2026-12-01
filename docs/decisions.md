@@ -38,6 +38,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D32 | 2026-11-05 | The design pressure is 300 psig, set by a pump standing idle at 150 °F | Decided |
 | D33 | 2026-11-05 | Magnetic drive: a standard motor outside the housing drives the pump through a magnetic coupling | Decided; containment can open ([Q28](open-questions.md)) |
 | D34 | 2026-11-10 | The smallest practical pump must deliver at least 85% of its swept volume at 150 °F | Decided |
+| D35 | 2026-12-01 | Motor: 2 hp, 2-pole, 3-phase induction, TEFC, NEMA 56C face, 208–230/460 V | Decided for the team's CAD size; resize if the pump shrinks ([Q33](open-questions.md)) |
 
 ## D1: Liquid pump
 
@@ -397,3 +398,44 @@ at least 85% of its swept volume at 150 °F, where the liquid is thinnest and le
 90%, and R-134a is about 100× thinner than oil, so 85% allows ordinary precision machining with a modest pump. Chosen
 on 2026-11-10 from 80%, 85% and 90%: a higher mark needs tighter gaps or a bigger pump, and a lower one wastes more
 power heating the liquid. The [vane-pocket model](functional-design.md#level-1-vane-pocket-model) applies it.
+
+## D35: Motor
+
+The standard motor of [D33](#d33-magnetic-drive) is:
+
+| Item | Choice |
+|---|---|
+| Type | 3-phase induction motor, 2 hp, 2-pole, 60 Hz |
+| Frame and enclosure | NEMA 56C face, TEFC (totally enclosed, fan cooled) |
+| Voltage | 208–230/460 V |
+| Service factor | 1.15 |
+| Speed | 3,600 RPM synchronous; 3,490–3,520 RPM rated at full load |
+| Example models | WEG 00236ET3E56C-S; Baldor VEM3555 |
+
+Why:
+
+- **2 hp.** At the team's CAD size the pump needs 0.81–1.30 hp at the shaft
+  ([motor sizing](functional-design.md#motor)). A 2 hp motor carries the heaviest case at 65% load. That leaves room
+  for what the model leaves out: bushing friction, eddy-current loss in a metal can ([Q28](open-questions.md)) and
+  start-up. A 1.5 hp motor would run at 87%.
+- **2-pole.** It gives the brief's 3600 RPM. Under load it runs at about 3,530–3,550 RPM, so flow is 1.4–2.0% below
+  the 3600 RPM figures ([Q4](open-questions.md)).
+- **3-phase, dual voltage.** It matches the supply assumption ([Q6](open-questions.md)) and also runs on 460 V. A
+  3-phase motor has no start capacitor or centrifugal switch, the usual failure points of single-phase motors, which
+  matters for a pump that runs all the time.
+- **TEFC.** The pump sits in a basement that can be damp or flood
+  ([requirements.md](requirements.md#installation-basement-of-a-commercial-building-in-arizona)). An open motor would
+  take in moisture.
+- **56C face.** It is the face the team drew: 4.500 in pilot, 5.875 in bolt circle, 0.625 in shaft
+  ([CAD check](functional-design.md#shaft-bushings-coupling-and-motor)). The motor adapter stays as it is. A 143TC or
+  145TC motor has the same face but a 0.875 in shaft, so the outer magnet hub would have to change.
+
+The spec as first received named the Baldor EM3555. That is a 56 frame with a rigid base and no C-face, so it doesn't
+bolt to the adapter. Baldor's C-face version is the VEM3555. Both example models were read from distributor listings
+on 2026-12-01 because the makers' pages didn't load; check them against the makers' data sheets
+([references.md](references.md#motor-catalogs)). At 208 V the WEG's service factor drops to 1.00 (check). The sizing
+doesn't rely on the service factor.
+
+If the pump shrinks to the smallest practical size ([Q33](open-questions.md)), it needs 0.20–0.82 hp. A 2 hp motor
+would then run at 10–41% load, where its efficiency and power factor fall. A smaller motor in the same 56C frame
+(about 1 hp) would do the job. Only the catalog number would change, not the adapter.

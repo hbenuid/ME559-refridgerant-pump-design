@@ -64,7 +64,7 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/` |
 | [data/granta/](data/granta/) | Granta EduPack Pass/Fail tables, one per selection project ([materials.md](docs/materials.md#selection-in-granta)) |
 | [notes/](notes/) | Teammates' notes as received (Word). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
-| [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `models/` holds design studies in code and the running-pump animation (`pump_running.py`), and `drawings/` review PDFs, all from text-to-cad |
+| [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), and `drawings/` review PDFs, all from text-to-cad. `vendor/` holds makers' STEPs of purchased parts, as received |
 
 CAD lives in Onshape (link TBD) and Onshape is the master. STEP and PDF snapshots go in `cad/`. Design studies, FEA
 and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad), installed on one machine only
@@ -82,6 +82,7 @@ uv run calcs/reliability.py
 uv run calcs/pressure_cases.py
 uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
+uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
 uv run calcs/cad_check.py            # measures the 2026-11-19 assembly in cad/; give a path for another
 ```
 
