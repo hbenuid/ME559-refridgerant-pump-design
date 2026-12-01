@@ -553,6 +553,10 @@ nothing about bushing running clearance, deflection or thermal growth.
   Y −1.640 and −1.452 in, 0.0625 in deep on the radius. It may be a groove drawn as a solid ring.
 - **Can end:** thicken it or dome it (point 7).
 - **Materials:** none is assigned to any part.
+- **Outer hub keyway:** the motor's 0.625 in shaft carries a 3/16 in key; the hub's bore needs a keyway and a set
+  screw ([motor fit](#fit-on-the-teams-adapter)).
+- **Motor:** WEG's STEP of the chosen motor can replace the placeholder block
+  ([cad/vendor/](../cad/vendor/), [D35](decisions.md)).
 - **Not drawn:** magnets, O-rings and seals. The front cover and the can flange are bolted to the housing with no seal
   drawn at either joint.
 
@@ -672,6 +676,47 @@ What it means:
 5. **The coupling's torque is set by the pump, not the motor.** The motor gives about 36 in·lbf at full load. The
    coupling only has to pass the pump's start-up torque with margin (step 6 of the [order of work](#order-of-work)),
    which the model doesn't give yet. The highest running peak is 23.9 in·lbf.
+
+#### Fit on the team's adapter
+
+WEG's STEP of the 00236ET3E56C-S ([references.md](references.md#vendor-cad)) is placed on the adapter of the team's
+CAD of 2026-11-19 in place of the placeholder block, by its pilot and mounting face, feet down. Measured by
+[cad/models/motor_fit.py](../cad/models/motor_fit.py) (`cad run cad/models/motor_fit.py --check`), with an exact
+interference check of the whole assembly:
+
+| Item | Measure | Value |
+|---|---|---|
+| Motor against the adapter (pilot and face) | Shared volume | none |
+| Motor's tapped holes (0.3125 in tap drill) | Count, circle, angles | 4 on 5.874 in, at 45°, 135°, 225°, 315° |
+| Adapter's clearance holes (0.406 in) | Count, circle, angles | 4 on 5.875 in, at 45°, 135°, 225°, 315° |
+| Adapter screws 3/8-16 × 1 into the motor | Thread engagement; drilled depth | 0.500 in (1.33 × diameter); 0.866 in |
+| Motor shaft beyond the mounting face | Length | 2.063 in |
+| Motor shaft in the outer hub's 0.625 in bore | Engaged length; tip to the bore's inner end | 1.813 in; 0.237 in |
+| Motor's shaft key against the outer hub | Shared volume; width × length | 0.0223 in³; 0.187 × 1.417 in |
+| Outer hub's end face to the motor (off the shaft) | Axial gap | 0.061 in |
+| Motor feet below the shaft axis | Depth | 3.501 in |
+| Lowest pump part (13 Motor Adapter) | Depth below the axis; below the feet | 3.875 in; 0.374 in |
+
+What it means:
+
+1. **The motor bolts on as drawn.** The pilot seats in the adapter's recess and the four holes line up, with the
+   motor feet down. Nothing clashes between the motor and the adapter.
+2. **The outer hub needs a keyway.** The motor's shaft carries a 3/16 in key, 1.42 in long. The hub's bore is plain,
+   so the key runs through the hub wall. The hub needs a 3/16 in keyway and a set screw to hold it on the shaft.
+3. **The real shaft is 0.183 in longer than the placeholder's** (2.063 in against 1.880 in from the face, the NEMA
+   56C length). It still ends 0.237 in short of the hub's inner end, so the hub as drawn takes it.
+4. **The hub clears the motor by only 0.061 in.** Its end face sits that close to the motor's shaft seal boss. A
+   small motor's shaft can float axially in its bearings by a few thousandths, so this works, but there is little
+   room to move the hub toward the motor (check).
+5. **The screws can't bottom out.** They reach 0.500 in into holes drilled 0.866 in deep. 0.500 in is 1.33 times the
+   screw diameter, which is enough for steel and short of the 1.5 times often used for cast iron (check the motor's
+   end bell material and thread depth).
+6. **The pump can't stand on the motor's feet.** The housing and the adapter flange reach 3.875 in below the shaft
+   axis, 0.374 in below the bottom of the feet. On a flat base the pump would hit first. It needs a spacer of at
+   least 3/8 in under the motor feet, or a foot on the pump itself ([Q15](open-questions.md)).
+
+The STEP's fan cover is an invalid solid in WEG's file. Its exact bounding box follows the cover's untrimmed surface
+0.22 in below the feet, so the depths above come from a mesh of the parts.
 
 ## Functional risks
 

@@ -125,6 +125,19 @@ Onshape exports from teammates, kept as received in [cad/](../cad/).
   [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check). It
   replaced an export from earlier the same day that had the same parts but was missing screws.
 
+## Vendor CAD
+
+Makers' models of purchased parts, kept as received in [cad/vendor/](../cad/vendor/).
+
+- WEG 00236ET3E56C-S, the motor of [D35](decisions.md): STEP AP214 from WEG (SolidWorks 2021, internal name
+  "56HC_3PH_TEFC_GP_13898", dated 2022-09-20), downloaded from AutomationDirect
+  (<https://www.automationdirect.com/pn/00236ET3E56C-S>) on 2026-12-01
+  ([cad/vendor/00236ET3E56C-S.STEP](../cad/vendor/00236ET3E56C-S.STEP)). One part of 14 solids; the fan cover solid
+  is invalid. Its size matches AutomationDirect's 2D drawing of the part
+  (<https://cdn.automationdirect.com/static/drawings/2d/00236ET3E56C-S.pdf>, 2022-12-13): 13.90 in long, 7.33 in
+  high, 56HC frame with C-face and feet. Placed on the team's adapter by
+  [cad/models/motor_fit.py](../cad/models/motor_fit.py) ([motor fit](functional-design.md#fit-on-the-teams-adapter)).
+
 ## To consult
 
 - Ashby, M. F. *Materials Selection in Mechanical Design*. Butterworth-Heinemann. The selection method (translate,
