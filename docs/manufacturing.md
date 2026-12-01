@@ -27,7 +27,7 @@ volume:
 | Shaft | Turn, harden, grind journals | Standard. |
 | Housing sections | Sand-cast iron, then CNC: O-ring grooves, sealing faces, bolt holes, bearing and cartridge bores, can seat, motor adapter pilot | Replaces a welded shell ([D13](decisions.md)). Sealing-face flatness and finish set static leak tightness. |
 | Pumping cartridge | Ring, rotor, vanes and side plates assembled and doweled, clearances set and checked at the factory | Sold as the field repair kit ([serviceability.md](serviceability.md)). |
-| Motor | Purchased standard 2-pole flange-mounted motor | It runs in air ([D33](decisions.md)), so a catalog motor works. It bolts to an adapter that centres the outer magnet rotor around the can. |
+| Motor | Purchased 2 hp, 2-pole, 3-phase TEFC motor with a NEMA 56C face ([D35](decisions.md)), for example WEG 00236ET3E56C-S | It runs in air ([D33](decisions.md)), so a catalog motor works. It bolts to an adapter that centres the outer magnet rotor around the can. |
 | Magnetic coupling | Purchased inner and outer magnet rotors | The inner rotor is encapsulated against refrigerant and oil. |
 | Containment can | Metal: deep-drawn or machined. Non-metallic: molded or machined | Material open ([Q28](open-questions.md)). Part of the pressure boundary, so it is leak-tested with the housing. |
 | Relief valves | Purchased | Type and set points open ([Q27](open-questions.md)). |

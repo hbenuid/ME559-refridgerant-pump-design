@@ -624,7 +624,7 @@ housing closes the pressure boundary, so the pump has no shaft seal.
 
 | Item | What it means here |
 |---|---|
-| Motor | A standard 2-pole motor in air, bolted to an adapter on the housing that centres the outer rotor around the can. No refrigerant-rated insulation and no terminal through the pressure boundary. |
+| Motor | A standard 2-pole motor in air, bolted to an adapter on the housing that centres the outer rotor around the can. No refrigerant-rated insulation and no terminal through the pressure boundary. 2 hp, 3-phase, TEFC, NEMA 56C face ([D35](decisions.md), [below](#motor)). |
 | Pump bearings | Still product-lubricated in R-134a, inside the can ([bearing trade](#bearing-trade-study)). |
 | Breakaway torque | Must exceed the pump's torque at a cold start (−20 °F, most drag) with margin. Too much margin means a bigger, dearer coupling. |
 | Slip | Above breakaway the coupling decouples and doesn't re-engage until the motor stops. Slipping heats the magnets. It limits torque but isn't overpressure protection ([Q27](open-questions.md)). |
@@ -634,6 +634,44 @@ housing closes the pressure boundary, so the pump has no shaft seal.
 
 The team's CAD of 2026-11-19 has a NEMA 56C face motor, a 0.040 in can with a flat end that is too thin for 300 psig,
 and no magnets drawn yet ([CAD check](#cad-check)).
+
+### Motor
+
+Chosen in [D35](decisions.md): 2 hp, 2-pole, 3-phase induction, TEFC, NEMA 56C face, 208–230/460 V. The shaft power
+comes from the [vane-pocket model](#level-1-vane-pocket-model), run by
+[calcs/motor_sizing.py](../calcs/motor_sizing.py) at the team's CAD size and at the two smallest sizes from the
+[sweep](#smallest-practical-pump-from-the-model).
+
+Side gap 0.0005 in; both under-vane feeds, three vane materials, 150 °F and −20 °F:
+
+| Size | e × L (in), vanes | Delivered (GPM) | Shaft power, lightest to heaviest case (hp) | Heaviest case | Load on 1.5 hp | Load on 2 hp | Highest peak torque (in·lbf) |
+|---|---|---|---|---|---|---|---|
+| Team CAD, 2026-11-19 | 0.07 × 0.579, 7 | 11.0–12.5 | 0.81–1.30 | outlet pressure, always, tool steel, −20 °F | 54–87% | 40–65% | 23.9 |
+| Smallest passing, outlet feed | 0.04 × 0.5, 8 | 4.7–6.0 | 0.42–0.82 | outlet pressure, always, tool steel, −20 °F | 28–55% | 21–41% | 14.6 |
+| Smallest tried, switching feed | 0.015 × 0.5, 8 | 1.3–2.2 | 0.20–0.61 | outlet pressure, always, tool steel, −20 °F | 14–41% | 10–31% | 10.8 |
+
+Catalog motors at the team CAD's heaviest case (1.30 hp, 65% of 2 hp). Speed at part load is estimated with slip in
+proportion to load:
+
+| Motor | Rated speed (RPM) | Full-load torque (in·lbf) | Speed at this load, estimated (RPM) | Swept flow below the 3600 RPM figure |
+|---|---|---|---|---|
+| WEG 00236ET3E56C-S | 3520 | 35.8 | 3548 | 1.4% |
+| Baldor VEM3555 | 3490 | 36.1 | 3528 | 2.0% |
+
+What it means:
+
+1. **2 hp has margin for what the model leaves out.** The model has no bushing friction, no eddy-current loss in a
+   metal can ([Q28](open-questions.md)) and no start-up. At 65% load the motor can take those. A 1.5 hp motor would
+   already be at 87% on the modelled losses alone.
+2. **Steel vanes with the outlet feed set the motor size.** Light vanes or the switching feed bring the pump down to
+   0.81 hp, 40% of the motor ([Q30](open-questions.md)).
+3. **The motor is oversized if the pump shrinks.** At the smallest sizes a 2 hp motor runs at 10–41% load, where
+   efficiency and power factor fall. A 1 hp motor in the same frame fits then ([Q33](open-questions.md)).
+4. **The pump turns 1.4–2.0% slower than 3600 RPM** at the CAD's heaviest load, and flows that much less
+   ([Q4](open-questions.md)).
+5. **The coupling's torque is set by the pump, not the motor.** The motor gives about 36 in·lbf at full load. The
+   coupling only has to pass the pump's start-up torque with margin (step 6 of the [order of work](#order-of-work)),
+   which the model doesn't give yet. The highest running peak is 23.9 in·lbf.
 
 ## Functional risks
 

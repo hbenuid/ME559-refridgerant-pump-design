@@ -72,6 +72,29 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11. A second STEP reader for the
   [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
 
+## Motor catalogs
+
+Read through search summaries of distributor listings on 2026-12-01. The makers' pages (weg.net, baldor.com) didn't
+load, so every value here is to check against the makers' data sheets. Used for [D35](decisions.md) and
+[calcs/motor_sizing.py](../calcs/motor_sizing.py).
+
+- WEG 00236ET3E56C-S: 2 hp, 2-pole, 3520 RPM at full load, 56C C-face with feet (some listings say 56HC), TEFC, IP55,
+  208–230/460 V, 5.46–4.94/2.47 A, service factor 1.15 (1.00 at 208 V), Class F, NEMA Premium, 0.625 in shaft. About
+  $448–526 each. Witmer Motor Service
+  (<https://www.witmermotorservice.com/00236et3e56c-s-weg-2hp-general-purpose-electric-motor-3600rpm/item/00236et3e56c-s>),
+  Factorymation (<https://www.factorymation.com/00236ET3E56C-S>), Caldwell Motors
+  (<https://www.caldwellmotors.com/products/weg-00236et3e56c-s-2-hp-3600-rpm-56c-tefc-three-phase-motor>),
+  KG Power Systems
+  (<https://store.kgpowersystems.com/products/00236et3e56c-s-weg-motor-2-hp-3600-rpm-3-phase-60-hz-56hc-frame-foot-mount-tefc-230-460-v>).
+- Baldor VEM3555: 2 hp, 3490 RPM at full load, 56C C-face, TEFC, 208–230/460 V, 5.3–5/2.5 A, service factor 1.15,
+  Class F, 0.625 in shaft, Super-E. Listings disagree on whether it has feet. About $1,075 each. Baldor information
+  packet (<https://www.baldor.com/api/products/VEM3555/infopacket>), Motion
+  (<https://www.motion.com/products/sku/04175911>), MRO Supply
+  (<https://www.mrosupply.com/electric-motors/25712_vem3555_baldor/>).
+- Baldor EM3555: the same motor on a 56 frame with a rigid base and no C-face, so it doesn't fit the 56C adapter.
+  Baldor catalog (<https://www.baldor.com/catalog/EM3555>), MRO Supply
+  (<https://www.mrosupply.com/electric-motors/25760_em3555_baldor/>).
+
 ## Team notes
 
 Word documents from teammates, received 2026-11-05 and kept as-is in [notes/](../notes/). Their numbers are

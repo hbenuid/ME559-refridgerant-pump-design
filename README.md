@@ -82,6 +82,7 @@ uv run calcs/reliability.py
 uv run calcs/pressure_cases.py
 uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
+uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
 uv run calcs/cad_check.py            # measures the 2026-11-19 assembly in cad/; give a path for another
 ```
 
