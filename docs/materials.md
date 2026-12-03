@@ -2,17 +2,19 @@
 
 Rubric: *ability to choose appropriate materials* (17.5%).
 
-The Granta screens ([below](#selection-in-granta)) point to a leading choice for most parts, summarized under
-[Current choices](#current-choices). The team finalised a material for each part on 2026-11-30; those are recorded as
-the [team's choices](#teams-choices-2026-11-30), not yet as decisions. Candidates further down are starting points to
-research; material properties are typical values to confirm against a specific grade's data sheet.
+Every made part has a chosen material, decided on 2026-12-03 from the Granta screens ([below](#selection-in-granta))
+and recorded as [D37–D44](decisions.md), summarized under [Current choices](#current-choices). The team's own picks
+of 2026-11-30 are kept, with what changed, under [team's choices](#teams-choices-2026-11-30). Bought parts take the
+maker's material. Candidates further down are the starting points the screens worked from; material properties are
+typical values to confirm against a specific grade's data sheet.
 
 A material comparison document (PDF) is one of the [final deliverables](requirements.md#final-deliverables). The
 candidate tables here are its starting point.
 
 ## Current choices
 
-As of 2026-11-05. Each part follows the same method: requirements become numeric limits in Granta, only materials sure
+First written 2026-11-05; the chosen materials updated 2026-12-03 ([D37–D44](decisions.md)). Each part follows the
+same method: requirements become numeric limits in Granta, only materials sure
 to pass are kept (whole-record rule, [D22](decisions.md)), the survivors are ranked on cost charts, and the result is
 checked against what real refrigerant pumps and compressors use.
 

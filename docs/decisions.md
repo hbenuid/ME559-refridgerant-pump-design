@@ -19,7 +19,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D13 | 2026-10-22 | Semi-hermetic: bolted housing with O-ring joints instead of a welded shell | Bolted housing decided; motor moved outside by D33 |
 | D14 | 2026-10-22 | Field-maintainable where life-cycle cost justifies it, otherwise factory-refurbishable; recyclable at end of life. A refrigeration technician does field repair. | Decided; cost data open ([Q13](open-questions.md)) |
 | D15 | 2026-10-22 | Inlet and outlet isolation valves built into the pump | Decided |
-| D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's working choice (2026-12-03) is carbon-graphite sleeve bushings |
+| D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's working choice (2026-12-03) is carbon-graphite sleeve bushings, whose material D43 sets |
 | D17 | 2026-10-22 | The 50,000 h MTBF applies to the pump mechanism only | Decided |
 | D18 | 2026-10-22 | Tooling is amortized over 5 years of production (35,000 units) | Decided |
 | D19 | 2026-10-29 | Part numbers are assembly-coded | Decided; ranges to finalize with the part list. The team's drawings use R3-00 to R3-13 instead ([Q39](open-questions.md)) |

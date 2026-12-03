@@ -743,7 +743,8 @@ choice largely sets wear life. The team's CAD of 2026-12-03 uses two flanged sle
 **Team's working choice (2026-12-03).** Two flanged carbon-graphite sleeve bushings, pressed into the end plates
 and finish-bored after pressing, running on a 17-4PH shaft with an HVOF WC-Co coating. The rear bushing's flange is
 the shaft's thrust face. The team puts the bushing PV at about 80,000–85,000 psi·ft/min and is getting supplier
-ratings (tracker; team's figures, not reproduced). D16 stays open until that is checked.
+ratings (tracker; team's figures, not reproduced). D16 stays open until that is checked. The bushing material is set
+as antimony-impregnated carbon, the vanes' material ([D43](decisions.md), 2026-12-03).
 
 **Team notes on the bearings** ([references.md](references.md#received-2026-12-03)):
 
