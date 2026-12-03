@@ -99,6 +99,35 @@ load, so every value here is to check against the makers' data sheets. Used for 
   Baldor catalog (<https://www.baldor.com/catalog/EM3555>), MRO Supply
   (<https://www.mrosupply.com/electric-motors/25760_em3555_baldor/>).
 
+## Course material
+
+Lecture files received 2026-12-03 as a Google Drive download. They are kept in `course/`, which git ignores: the repo
+is public, and the GE deck below is marked non-public. Their content is written into the docs in our own words.
+
+- ME559 lecture, *Tolerance Analysis* (`course/tolerance-analysis.pptx`, 13 slides). What a tolerance and a
+  tolerance analysis are; the three methods, worst case, root sum square (RSS) and Monte Carlo; a tolerance vector
+  loop to get the mean, worst-case and RSS clearance; SolidWorks TolAnalyst, which needs the dimensions and
+  tolerances in the 3D model; links to three videos. It is the "class method" the team's stacks follow. Used in
+  [manufacturing.md](manufacturing.md#tolerance-analysis).
+- Course lecture, *An Introduction to the Fundamentals of Geometric Dimensioning & Tolerancing (GD&T)*, pages 1–38
+  of *GD and T notes* (`course/gd-and-t-notes.pdf`, scanned slides with no text layer). SLOF (size, location,
+  orientation, form), features of size, the relative cost of tolerances, Rule #1 (envelope) and Rule #2 (regardless
+  of feature size), MMC and LMC, datums and degrees of freedom, the feature control frame, flatness,
+  perpendicularity, parallelism and cylindricity, and a block-with-a-hole drawing taken from ± dimensions to full
+  GD&T. Ends with the GD&T Basics symbols chart (gdandtbasics.com). Used in
+  [manufacturing.md](manufacturing.md#gdt-from-the-lectures), [economics.md](economics.md#economic-levers) and
+  [Q38](open-questions.md).
+- Wilson, J. (GE Aviation, Engine Structures), *GD&T Basics (a brief overview): "Rotary Pump" Application*,
+  2022-09-22, pages 39–82 of the same PDF. Marked "GE Designated: NON-PUBLIC – may release with approval only", so it
+  stays out of git and is only summarized here. The history of Y14.5 and why GD&T beats ± dimensioning; features of
+  size and Rule #1; datum reference frames and their order of precedence; form, orientation and position controls,
+  RFS and MMC with bonus tolerance; basic dimensions and the datum feature symbol; and the GD&T of a four-vane rotary
+  pump (housing, back plate, vanes and rotor). Used in
+  [manufacturing.md](manufacturing.md#the-ge-decks-rotary-pump-example).
+- Woldman, N. E. *Machinability and Machining of Metals*. Its chart of approximate relative cost against tolerance,
+  as reproduced in the GD&T lecture. Edition and publisher not given on the slide; not checked against the book
+  (check). Used in [economics.md](economics.md#economic-levers).
+
 ## Team notes
 
 Teammates' notes, kept as received in [notes/](../notes/).

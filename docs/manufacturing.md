@@ -151,6 +151,13 @@ The team's work, from the tracker of 2026-12-03. The workbook and write-up aren'
 tolerances as ± zero-length vectors. Each stack is run worst case, RSS and Monte Carlo (200,000 assemblies, seed 559;
 2-D for S3, S6 and S8).
 
+**The class method** is the ME559 *Tolerance Analysis* lecture ([references.md](references.md#course-material)).
+Worst case puts every part at its limit at once. It all but guarantees that every pump assembles and works, but it
+often forces tight, costly tolerances. RSS treats part sizes as spread statistically, so the tolerances in a loop add
+as the square root of the sum of their squares. Monte Carlo builds many random assemblies within the tolerances and
+reports how many fail. The lecture also shows SolidWorks TolAnalyst, which needs the tolerances in a SolidWorks
+model; our CAD is in Onshape ([D6](decisions.md#d6-tooling)).
+
 **First pass, 2026-11-30: all eight stacks pass.** The GD&T evaluation workbook of the same date has 23 of 23 fits
 passing, 44 of 44 GD&T zones OK and 2 fastener checks open.
 
@@ -242,6 +249,60 @@ From the teammates' notes of 2026-12-03 ([references.md](references.md#received-
   ([bearing trade](functional-design.md#bearing-trade-study)).
 - **Thermal expansion matters less here.** The notes say the rotor and shaft grow and shrink, but that thermal
   analysis is less important for this assignment than tolerances.
+
+### GD&T from the lectures
+
+From the course GD&T lecture and the GE rotary-pump deck ([references.md](references.md#course-material)):
+
+- **SLOF on every feature.** Each feature needs its size, location, orientation and form defined, and every
+  dimension needs a tolerance. A title-block default covers dimensions that have none; the lecture's example is
+  X.X ±0.1, X.XX ±0.02 and X.XXX ±0.005 in. A drawing in ± dimensions alone still leaves form and orientation
+  ambiguous, which is what GD&T fixes.
+- **The largest tolerance that keeps form, fit and function.** Cost climbs steeply as tolerances tighten
+  ([economics.md](economics.md#economic-levers)). Put the tight ones on flat and round features, which are the
+  easiest to hold.
+- **Datums.** The primary datum removes 3 degrees of freedom, the secondary 2 and the tertiary 1, so changing their
+  order in a frame changes what is measured. Qualify each datum feature with a form control (flatness, cylindricity).
+  The datum symbol goes on a physical feature, or in line with the size dimension for a feature-of-size datum, never
+  on a centre line.
+- **Rule #1, the envelope rule.** The size limits of a feature also limit its form: at MMC its form must be perfect.
+  It doesn't control orientation or location between features. A flatness tolerance on a face of a feature of size
+  must be smaller than its size tolerance, or it adds nothing.
+- **Rule #2, regardless of feature size (RFS) by default.** A tolerance applies at any size unless Ⓜ or Ⓛ is shown.
+  With Ⓜ, a hole gets bonus position tolerance as it grows from its MMC size. That suits bolt clearance holes and
+  makes them cheaper to pass.
+- **Which controls take datums.** Form controls (straightness, flatness, circularity, cylindricity) never do.
+  Orientation controls (parallelism, perpendicularity, angularity) always do. Position usually does, and the true
+  position comes from basic dimensions, which always carry a geometric tolerance.
+- **ASME Y14.5-2018** is the current standard (reaffirmed 2024), the one in the team's drawing plan.
+- **SLOF tags.** The lecture's fully toleranced example drawing tags each callout as Size, Location, Orientation or
+  Form. That is the best evidence so far for [Q38](open-questions.md).
+
+### The GE deck's rotary pump example
+
+The GE deck works through the GD&T of a four-vane rotary pump with a 3.10 in rotor, the same diameter as ours
+([D5](decisions.md)): a housing ring, a back plate, the vanes and the rotor. Its datums for the two housing parts:
+
+| Datum | Housing | Back plate |
+|---|---|---|
+| A | The two mating faces, as a width feature of size | The plate thickness, as a feature of size |
+| B | The axis of the main bore | The axis of the outside diameter |
+| C | The mounting foot face | The axis of one hole, to fix rotation |
+
+The controls: bolt clearance holes at position Ø0.014 in to A, B and C; precision bores and insert holes at position
+Ø0.005 in; the main bore perpendicular to A within 0.003 in; the foot face perpendicular to A and B within
+0.005 in and flat within 0.003 in; other faces parallel to A within 0.005 in. For the vanes and rotor the deck only
+asks the questions: vane taper, rotor coaxiality with the pump axis, parallelism and flatness of the rotor faces, and
+how precise each size has to be.
+
+What it means for us:
+
+- **The datum pattern matches the team's plan** (A the seating face, B the locator, C only where rotation matters).
+  On the cam ring the team made the two dowel holes datum B (R3-04); the end plates share those dowels, so they
+  could follow the same pattern (to decide with the team).
+- **Its numbers don't carry over.** Its face parallelism of 0.005 in compares with the 0.0005 in side gap the
+  leakage model needs ([Q31](open-questions.md)). Our end-plate faces, ring width and rotor length need controls
+  set by the stacks ([Tolerance analysis](#tolerance-analysis)), not copied from the example.
 
 ## Assembly and test
 
