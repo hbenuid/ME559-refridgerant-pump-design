@@ -3,3 +3,6 @@ __pycache__/
 .ipynb_checkpoints/
 .DS_Store
 tmp/
+
+# Course lecture files: local only, never pushed (the repo is public; see AGENTS.md)
+course/
