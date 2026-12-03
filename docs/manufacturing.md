@@ -236,7 +236,7 @@ From the teammates' notes of 2026-12-03 ([references.md](references.md#received-
 - **No sharp corners:** radius every corner. The end-plate CAD changes above follow this.
 - **Dowel pins get a tight tolerance.** They locate the end plates and cam ring to one another.
 - **The rotor must never touch the ring,** or it grinds itself down; tolerance its outside diameter for that. The CAD
-  of 2026-11-19 has 0.003 in between them at the top ([CAD check](functional-design.md#cad-check)).
+  of 2026-12-03 has 0.003 in between them at the top ([CAD check](functional-design.md#cad-check)).
 - **The two bearing bores must line up.** They sit close together (1.580 in apart in the CAD), so the allowed
   misalignment of the bearing type sets how tightly they are aligned
   ([bearing trade](functional-design.md#bearing-trade-study)).

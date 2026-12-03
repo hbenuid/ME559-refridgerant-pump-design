@@ -1,8 +1,9 @@
-"""The team's pump assembly (Onshape, 2026-11-19), running.
+"""The team's pump assembly (Onshape, 2026-12-03), running.
 
 Reads the assembly STEP in cad/ and adds the mechanism: the shaft, rotor, keys and inner magnet hub turn as one; the
 outer magnet hub turns with them through the magnetic coupling (1:1, slip ignored); each vane slides in its slot so
-its tip stays on the cam ring bore. The motor is drawn as one solid, so only the outer hub turns on the motor side.
+its tip stays on the cam ring bore. WEG's motor (cad/vendor/, D35) replaces the team's placeholder block, seated on
+the adapter by its C-face, feet down (cad/models/weg_motor.py). The motor is one solid, so only the outer hub turns on the motor side.
 
 The vanes are radial, and the STEP draws them all pushed in. Here each vane is placed where its 0.25 in tip radius
 touches the ring: the tip centre sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
@@ -33,8 +34,10 @@ import build123d as bd
 from cad import model, step
 from cad.build123d import configuration_sequence, gear_pair, leaves, mechanism_state
 
+from weg_motor import weg_motor
+
 HERE = Path(__file__).resolve().parent
-STEP = HERE / ".." / "2026-11-19__Mag_pump_assembly.step"
+STEP = HERE / ".." / "2026-12-03__Mag_pump_assembly.step"
 
 TURN = -1                    # -1: counterclockwise from the front cover (Q34 working assumption)
 REV_SECONDS = 3.0            # one revolution of the animation
@@ -44,7 +47,7 @@ ROTATING = {"08 Shaft", "06 Rotor", "15a Rotor Key", "15b Hub Key", "10 Inner Ma
 FRONT = {"02 Front Cover", "03 Front End Plate", "Socket head cap screw with low head 5/16-18 x 1.25"}
 
 COLOURS = {
-    "01 Housing": "#b9bec5",
+    "Housing": "#b9bec5",
     "02 Front Cover": "#c8ccd2",
     "03 Front End Plate": "#a3aab3",
     "05 Rear End Plate": "#a3aab3",
@@ -106,8 +109,8 @@ def running_pump(open_front):
     by_name = {}
     for leaf in leaves(tree):
         name = onshape_name(leaf.label)
-        if open_front and (name in FRONT or (name == "09 Bushing" and leaf.center().Y < 0)):
-            continue
+        if name == "14 Motor" or (open_front and (name in FRONT or (name == "09 Bushing" and leaf.center().Y < 0))):
+            continue                                  # the placeholder motor gives way to WEG's
         leaf.color = COLOURS.get(name, FASTENER_COLOUR)
         parts.append(leaf)
         by_name.setdefault(name, []).append(leaf)
@@ -116,8 +119,10 @@ def running_pump(open_front):
         (part,) = by_name[name]
         return part
 
-    housing, rotor, ring, shaft = one("01 Housing"), one("06 Rotor"), one("04 Cam Ring"), one("08 Shaft")
-    motor, outer_hub = one("14 Motor"), one("12 Outer Magnet Hub")
+    housing, rotor, ring, shaft = one("Housing"), one("06 Rotor"), one("04 Cam Ring"), one("08 Shaft")
+    (motor,) = weg_motor(one("13 Motor Adapter").bounding_box().max.Y)
+    parts.append(motor)
+    outer_hub = one("12 Outer Magnet Hub")
 
     # Pumping element, measured
     r_rotor = max(r for r, x, z in cylinders_along_y(rotor) if math.hypot(x, z) < 1e-3)
@@ -212,7 +217,7 @@ def draw_gif(doc, frames=45):
         im = Image.new("RGB", (560, 664), (240, 243, 247))
         im.paste(pic, (0, 70))
         d = ImageDraw.Draw(im)
-        d.text((12, 10), "Team CAD 2026-11-19, seen from the front", fill=dark, font=font)
+        d.text((12, 10), "Team CAD 2026-12-03, seen from the front", fill=dark, font=font)
         d.text((12, 40), "Cover and end plate off. 1/180 speed. Direction assumed (Q34)", fill=grey, font=small)
         d.text((12, 634), "inlet (-X)", fill=dark, font=font)
         d.text((430, 634), "outlet (+X)", fill=dark, font=font)

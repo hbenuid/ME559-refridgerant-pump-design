@@ -1,13 +1,8 @@
-"""The team's pump (Onshape, 2026-11-19) with the WEG 00236ET3E56C-S motor in place of the placeholder block.
+"""The team's pump (Onshape, 2026-12-03) with the WEG 00236ET3E56C-S motor in place of the placeholder block.
 
 The motor is the example model of D35: 2 hp, 2-pole, 56HC frame (C-face and feet), TEFC. Its STEP is WEG's, downloaded
 from AutomationDirect on 2026-12-01 and kept as received in cad/vendor/. The placeholder "14 Motor" is left out and
-the WEG motor is set on the adapter by its C-face:
-
-- its 4.500 in pilot on the shaft axis, and the flat face the pilot stands on against the adapter's motor face;
-- feet down (-Z in the assembly), so its 3/8-16 holes sit at 45°, 135°, 225° and 315°, where the adapter's holes are.
-
-The pilot and mounting face are found from the motor's geometry, not typed in.
+the WEG motor is seated on the adapter by its C-face, feet down (weg_motor.py, which pump_running.py uses too).
 
 With --check, the run also measures the fit and prints a Markdown table quoted in docs/functional-design.md (Motor):
 the motor against the adapter, the adapter screws and the outer magnet hub, and its feet against the lowest point of
@@ -25,37 +20,11 @@ from cad import model, step
 from cad.build123d import leaves
 
 from pump_running import COLOURS, FASTENER_COLOUR, onshape_name
+from weg_motor import MOTOR_LABEL, cylinders as _cylinders, weg_motor
 
 HERE = Path(__file__).resolve().parent
-TEAM_STEP = HERE / ".." / "2026-11-19__Mag_pump_assembly.step"
-MOTOR_STEP = HERE / ".." / "vendor" / "00236ET3E56C-S.STEP"
-MOTOR_LABEL = "WEG 00236ET3E56C-S"
-PILOT_IN = 4.500             # NEMA 56C pilot (AK)
+TEAM_STEP = HERE / ".." / "2026-12-03__Mag_pump_assembly.step"
 MM = 25.4
-
-
-def _cylinders(part):
-    """(face, radius, axis direction, axis point) of each cylindrical face, in mm."""
-    from OCP.BRepAdaptor import BRepAdaptor_Surface
-    from OCP.GeomAbs import GeomAbs_Cylinder
-
-    out = []
-    for f in part.faces():
-        s = BRepAdaptor_Surface(f.wrapped)
-        if s.GetType() == GeomAbs_Cylinder:
-            c = s.Cylinder()
-            d, p = c.Axis().Direction(), c.Axis().Location()
-            out.append((f, c.Radius(), (d.X(), d.Y(), d.Z()), (p.X(), p.Y(), p.Z())))
-    return out
-
-
-def pilot(motor):
-    """The pilot's axis point (y, z) and the mounting face's x, in the motor's own frame (mm). The shaft runs along +X
-    and the feet are at -Y in WEG's file."""
-    for f, r, d, p in _cylinders(motor):
-        if abs(r - PILOT_IN * MM / 2) < 0.05 and abs(abs(d[0]) - 1) < 1e-6:
-            return p[1], p[2], f.bounding_box().min.X
-    raise ValueError("no 4.500 in pilot along X in the motor STEP")
 
 
 @model
@@ -69,19 +38,7 @@ def pump_weg_motor():
         parts.append(leaf)
         if name == "13 Motor Adapter":
             adapter = leaf
-    face_y = adapter.bounding_box().max.Y                    # the adapter's motor face
-
-    motor_parts = leaves(step.read(MOTOR_STEP))
-    motor = bd.Compound(children=[p.moved(bd.Location()) for p in motor_parts])
-    py, pz, face_x = pilot(motor)
-    # Motor +X (shaft) -> assembly -Y, motor +Y (up) -> assembly +Z, motor +Z -> assembly -X
-    seat = bd.Location(bd.Plane(origin=(0, face_y, 0), x_dir=(0, -1, 0), z_dir=(-1, 0, 0)))
-    place = seat * bd.Location((-face_x, -py, -pz))
-    for i, p in enumerate(motor_parts):
-        placed = p.moved(place)
-        placed.label = MOTOR_LABEL if len(motor_parts) == 1 else f"{MOTOR_LABEL} {i + 1}"
-        placed.color = "#2f5d8a"
-        parts.append(placed)
+    parts += weg_motor(adapter.bounding_box().max.Y)        # on the adapter's motor face
     return bd.Compound(children=parts, label="pump")
 
 
