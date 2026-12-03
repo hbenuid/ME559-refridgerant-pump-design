@@ -56,7 +56,8 @@ front; the containment can and motor adapter bolt to its rear.
 - **Rejected:** investment casting gives a better surface at a much higher price per part, and every critical surface
   is machined anyway. Iron can't be die cast, a die can't form the galleries behind the front lip, and die-cast
   aluminium is ruled out on material grounds ([materials.md](materials.md#current-choices)).
-- **Material:** ductile iron EN-GJS-350-22-LT (EN 1563).
+- **Material:** ductile iron ASTM A536 Grade 60-40-18 ([D37](decisions.md), 2026-12-03). The team's notes give
+  EN-GJS-350-22-LT (EN 1563). Whether to add a −20 °F impact test to the order is [Q40](open-questions.md).
 - **CAD changes still open (tracker):** draft of 2° on external as-cast faces and 3° in pockets, only on faces
   parallel to the pull; 0.12 in machining stock on machined faces instead of draft; choose the parting line; casting
   fillets R0.12 min; even walls around the cored galleries; gates and risers on the drawing; a 15–20° lead-in chamfer
@@ -80,7 +81,10 @@ proof.
   material and machining per part than a near-net casting; the fallback if the foundry can't cast the thick centre
   sound); die-cast aluminium (the spigot would bind in the iron housing bore at 150 °F, and die-cast porosity is a
   risk in a pressure part); investment casting (dearer, for a finish that isn't needed).
-- **Material:** ductile iron EN-GJS-350-22-LT, the same as the housing.
+- **Material:** ductile iron ASTM A536 Grade 60-40-18, the same as the housing ([D37](decisions.md)). The team's
+  notes give EN-GJS-350-22-LT.
+- **Bar route reopened (check with the team):** the first rejected option above was turned down because ductile bar
+  comes only in A536 grades. With A536 chosen ([D37](decisions.md)), that reason no longer holds.
 - **CAD changes still open (tracker):** draft and parting line; the spigot O-ring groove for AS568-243 (4.109 in ID ×
   0.139 in), groove root Ø4.155 ±0.001 in, width about 0.187–0.192 in (check against the Parker O-Ring Handbook,
   ORD 5700); measure the flange-to-spigot length, expected 0.885 in, which stack S5 assumes.
@@ -104,7 +108,8 @@ anti-rotation pin hole.
 - **Rejected:** sand casting (above); powder metallurgy (needs a press of several hundred tons and two-sided
   tooling, and the porosity leaks across a sealing plate); steel plate (no graphite, so it risks galling against
   the nitrided rotor, and costs more).
-- **Material:** gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal).
+- **Material:** gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal), confirmed in
+  [D38](decisions.md).
 - **CAD changes still open:** every milled inside corner (ports, pockets, grooves, notches, slots) at least the
   cutter radius, e.g. R0.0625 in; port and groove edges on the inner face broken 0.005 in max; OD edges chamfered
   about 0.015 in × 45° for entry into bore B; a lead-in chamfer on the press-in side of the bushing bore; on 05, a
@@ -121,12 +126,12 @@ From the tracker; routes not yet written up by the team.
 
 | Part | Route and checks in the tracker |
 |---|---|
-| 04 Cam ring | Bore honed; dowel holes jig-bored; the bore is located from the dowel holes in the process plan. Material not stated. |
-| 06 Rotor | Steel, slots cut by wire EDM from the slot-root holes, which give the start points; keyway broached; gas nitrided to AMS 2759/6; grind stock ≤ 0.002 in per side after nitriding. Keyway depth 0.719 ±0.005 in to the far side of the bore. |
-| 07 Vanes, 09 Bushings | Carbon-graphite from a supplier, to confirm it can make them as drawn: vane tip R0.25 in, vane length 0.5786 ±0.0001 in; the rear bushing's flange is the shaft thrust face. Bushings are finish-bored after pressing into the end plates. |
-| 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating; shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
+| 04 Cam ring | Bore honed; dowel holes jig-bored; the bore is located from the dowel holes in the process plan. Material not stated in the tracker; set on 2026-12-03 to gray iron A48 Class 40 continuous-cast bar, the end plates' stock ([D40](decisions.md)). |
+| 06 Rotor | Steel (AISI 4140, [D41](decisions.md)), slots cut by wire EDM from the slot-root holes, which give the start points; keyway broached; gas nitrided to AMS 2759/6; grind stock ≤ 0.002 in per side after nitriding. Keyway depth 0.719 ±0.005 in to the far side of the bore. |
+| 07 Vanes, 09 Bushings | Antimony-impregnated carbon-graphite from a supplier ([D39](decisions.md), [D43](decisions.md)), to confirm it can make them as drawn: vane tip R0.25 in, vane length 0.5786 ±0.0001 in; the rear bushing's flange is the shaft thrust face. Bushings are finish-bored after pressing into the end plates. |
+| 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating ([D42](decisions.md)); shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
 | 11 Containment can | 316L, bought with the magnetic coupling: rated at least 300 psig at 150 °F, and to UL 207 ([Q28](open-questions.md)). |
-| 13 Motor adapter | Cast: draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). |
+| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). |
 
 ## Critical-to-function features
 

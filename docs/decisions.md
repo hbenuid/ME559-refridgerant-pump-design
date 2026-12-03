@@ -19,7 +19,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D13 | 2026-10-22 | Semi-hermetic: bolted housing with O-ring joints instead of a welded shell | Bolted housing decided; motor moved outside by D33 |
 | D14 | 2026-10-22 | Field-maintainable where life-cycle cost justifies it, otherwise factory-refurbishable; recyclable at end of life. A refrigeration technician does field repair. | Decided; cost data open ([Q13](open-questions.md)) |
 | D15 | 2026-10-22 | Inlet and outlet isolation valves built into the pump | Decided |
-| D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's working choice (2026-12-03) is carbon-graphite sleeve bushings |
+| D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's working choice (2026-12-03) is carbon-graphite sleeve bushings, whose material D43 sets |
 | D17 | 2026-10-22 | The 50,000 h MTBF applies to the pump mechanism only | Decided |
 | D18 | 2026-10-22 | Tooling is amortized over 5 years of production (35,000 units) | Decided |
 | D19 | 2026-10-29 | Part numbers are assembly-coded | Decided; ranges to finalize with the part list. The team's drawings use R3-00 to R3-13 instead ([Q39](open-questions.md)) |
@@ -40,6 +40,14 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D34 | 2026-11-10 | The smallest practical pump must deliver at least 85% of its swept volume at 150 °F | Decided |
 | D35 | 2026-12-01 | Motor: 2 hp, 2-pole, 3-phase induction, TEFC, NEMA 56C face, 208–230/460 V | Decided for the team's CAD size; resize if the pump shrinks ([Q33](open-questions.md)) |
 | D36 | 2026-12-03 | Vane layout: single-lobe, with an eccentric round cam ring | Decided; settles D7 |
+| D37 | 2026-12-03 | Housing and front cover: ductile iron ASTM A536 Grade 60-40-18 | Decided; replaces the team's EN-GJS-350-22-LT. Toughness at −20 °F open ([Q40](open-questions.md)) |
+| D38 | 2026-12-03 | End plates: gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal) | Decided; confirms the team's choice |
+| D39 | 2026-12-03 | Vanes: antimony-impregnated carbon-graphite | Decided; supplier grade and vane bending check open |
+| D40 | 2026-12-03 | Cam ring: gray iron ASTM A48 Class 40, continuous-cast bar, as the end plates | Decided |
+| D41 | 2026-12-03 | Rotor: AISI 4140, quenched and tempered, gas nitrided to AMS 2759/6 | Decided; rotor slot stress check open |
+| D42 | 2026-12-03 | Shaft: 17-4PH stainless (UNS S17400), condition H1025, HVOF WC-Co coating on the journals | Decided; confirms the team's choice |
+| D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
+| D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
 
 ## D1: Liquid pump
 
@@ -305,6 +313,9 @@ EN 1563 impact-tests GJS 350-22-LT at −40 °C (−40 °F), below our −20 °F
 before, and GJS 350-22-LT is then added by hand on its ranking chart, citing EN 1563. The rating is to be confirmed
 against the standard. This answers [Q23](open-questions.md#answered).
 
+Update (2026-12-03): [D37](#d37-housing-and-front-cover-in-astm-a536-60-40-18) chooses ASTM A536 60-40-18 for the
+housing instead. GJS 350-22-LT stays on the housing charts as the point the two index lines are drawn through.
+
 ## D26: PEEK wear grades in the vane screen
 
 Granta has no service-temperature data for the PEEK wear grades, so the whole-record temperature stage removes them
@@ -471,3 +482,215 @@ What it costs, and where that is handled:
   [fatigue](functional-design.md#fatigue)).
 
 The balanced layout is no longer modelled (step 2 of the order of work).
+
+## D37: Housing and front cover in ASTM A536 60-40-18
+
+Chosen on 2026-12-03. The 01 Housing and 02 Front cover are cast in ductile iron to ASTM A536, Grade 60-40-18. This
+replaces the team's working choice of EN-GJS-350-22-LT ([materials.md](materials.md#teams-choices-2026-11-30)).
+
+Why ductile iron, from the two index lines drawn in Granta on 2026-12-03
+([housing screen](materials.md#housing-screen-in-granta)):
+
+- **Wall cost.** On yield strength vs. price, only three cast steels give more strength per dollar of wall than
+  ductile iron. Steel costs more to pour and heat-treat, and if the wall is set by the thinnest section a foundry can
+  pour rather than by pressure, the cheapest metal per volume wins: ductile or gray iron.
+- **Leak before break.** Gray iron costs the same as ductile iron but falls below the leak-before-break line: a crack
+  in it is more likely to burst the housing than to leak. Ductile iron sits on the line. What lies clearly above it
+  is cast steel, which costs more, or metal too weak to use.
+
+Why this grade:
+
+- **It is the common US ductile iron grade**, and the ferritic one with the most elongation. The grade name gives
+  its minimums: 60 ksi tensile, 40 ksi yield, 18% elongation. These are higher than the LT grade's, at the same price
+  per volume.
+- The closest Granta records are EN GJS 400-18 and its LT version (check).
+
+What it gives up:
+
+- **A536 has no impact test**, so toughness at −20 °F isn't certified. Ductile iron gets more brittle as it gets
+  colder, and Granta's temperature data fails every ordinary ductile grade at −20 °F
+  ([Stage 1](materials.md#stages)). Whether to add a Charpy test at −20 °F to the order is
+  [Q40](open-questions.md).
+
+What it changes:
+
+- [D25](#d25-low-temperature-ductile-iron-in-the-housing) brought GJS 350-22-LT back into the housing screen. It
+  stays there as the reference point on the charts, but it is no longer the housing material.
+- The team rejected turning the front cover from continuous-cast ductile bar because the bar comes only in A536
+  grades ([manufacturing.md](manufacturing.md#02-front-cover)). With A536 chosen, that reason no longer holds, so the
+  bar route is open again (check with the team).
+
+## D38: End plates in gray iron A48 Class 40 bar
+
+Chosen on 2026-12-03, confirming the team's choice ([manufacturing.md](manufacturing.md#0305-end-plates)). The 03 and
+05 End plates are machined from continuous-cast gray iron bar to ASTM A48 Class 40 (Dura-Bar G2 or equal; the grade
+match to check against the maker's data).
+
+Why:
+
+- **It seals the main leak path.** The lapped inner faces run about 0.0006 in from the rotor
+  ([Q31](open-questions.md)). Continuous-cast bar has no sand-casting porosity to open up on a lapped face.
+- **Graphite at the face.** The flakes help the nitrided steel rotor and the vane ends slide under boundary
+  lubrication, and gray iron doesn't gall against nitrided steel the way a steel plate could.
+- **It grows with heat like the rest of the stack** (about 6–7 µstrain/°F,
+  [materials.md](materials.md#thermal-expansion)), so the side gap holds over −20 °F to 150 °F. Bearing bronze would
+  grow about half as much again.
+- **Common and cheap.** Gray iron is the cheapest material that passes the stack screen
+  ([Stage 6](materials.md#ranking-fatigue-strength-vs-price-stage-6)), and bar needs no pattern.
+- **Granta's record for it is EN GJL 250**, UNS F12801, the UNS number of A48 Class 40 (check): 36.3–43.5 ksi
+  tensile, 152–285 HV, galling resistance rated Excellent, 75–86.9 USD/ft³
+  ([Stage 7](materials.md#ring-track-hardness-vs-price-stage-7)). Read on 2026-12-03.
+
+Rejected: a sand-cast blank (porosity at the sealing face, a pattern), ductile iron bar (less graphite at the face),
+bearing bronze (expansion, cost).
+
+## D39: Vanes in antimony-impregnated carbon-graphite
+
+Chosen on 2026-12-03, after reading the vane screen in Granta
+([vane screen](materials.md#vane-screen-in-granta)). The 07 Vanes are carbon-graphite impregnated with antimony, in
+a carbon supplier's standard grade for vanes in liquid service. The team had chosen carbon-graphite without a grade.
+
+Why, from Granta:
+
+- **Light, so a low tip force.** Granta's metal-impregnated carbon weighs 0.0723–0.108 lb/in³ against 0.29 for M2
+  tool steel. The vane-pocket model shows the light vanes cut tip friction about threefold
+  ([functional-design.md](functional-design.md#what-it-means)).
+- **The strongest and hardest carbon.** Against the resin-impregnated and carbon/resin records it has the highest
+  fatigue strength (2.44–2.85 ksi), flexural strength (10.2–14.5 ksi) and hardness (up to 90 HV). Vanes are brittle
+  and take bending where they leave the slot, so strength is what to rank carbons on.
+- **Better against oil.** Granta rates its organic-solvent resistance Excellent, the resin grades Acceptable. That
+  matters if POE oil is added ([Q3](open-questions.md)) (check).
+
+Why not the others: resin-impregnated carbon is weaker; the PEEK wear grade costs more per volume and has no
+service-temperature rating in Granta ([D26](#d26-peek-wear-grades-in-the-vane-screen)); M2 steel is the heaviest and
+relies on oil and a hardened ring.
+
+Not from Granta, and still to check:
+
+- **The grade.** Granta's record says only "metal impregnated". Antimony is the usual metal for carbon in liquid
+  service; the grade name and its PV rating come from the carbon supplier, who also has to confirm the vanes can be
+  made as drawn ([manufacturing.md](manufacturing.md#other-made-parts)).
+- **Vane bending.** Carbon's fatigue strength is low (about 2–3 ksi), and the bending stress where the vane leaves
+  the slot isn't calculated yet. It goes in a `calcs/` script before the drawing is released.
+- **Wear in liquid R-134a** ([vane tip wear](functional-design.md#vane-tip-wear)) and the lift-off at the sealing
+  positions ([Q30](open-questions.md)), which light vanes are more prone to.
+- **End of life.** Granta marks carbon not recyclable. The vanes are a small, replaceable wear part
+  ([serviceability.md](serviceability.md)).
+
+## D40: Cam ring in gray iron A48 Class 40 bar
+
+Chosen on 2026-12-03. The 04 Cam ring is machined from the same continuous-cast gray iron bar as the end plates
+([D38](#d38-end-plates-in-gray-iron-a48-class-40-bar)): ASTM A48 Class 40 (Dura-Bar G2 or equal). Its bore is honed
+to 8–16 µin Ra ([vane tip wear](functional-design.md#vane-tip-wear)). The team's notes gave no material.
+
+Why, from Granta ([Stage 7](materials.md#ring-track-hardness-vs-price-stage-7), read on 2026-12-03):
+
+- **Harder than the vanes, so the vanes wear and the ring doesn't.** Granta's GJL 250 record (UNS F12801, A48
+  Class 40) gives 152–285 HV, against 30–90 HV for the metal-impregnated carbon vanes
+  ([D39](#d39-vanes-in-antimony-impregnated-carbon-graphite)). The vanes are the cheap, replaceable part.
+- **Galling resistance rated Excellent**, from the graphite flakes, which also help under boundary lubrication.
+- **The cheapest material in the stack screen** (75–86.9 USD/ft³), with enough fatigue strength for a ring loaded
+  mostly in compression ([Stage 6](materials.md#ranking-fatigue-strength-vs-price-stage-6)).
+- **The same expansion as the end plates and the steel rotor** (6.11–7.22 µstrain/°F), so the running clearances
+  hold over −20 °F to 150 °F. Rotary refrigerant compressors use cast iron cylinders
+  ([check against refrigerant pumps](materials.md#check-against-refrigerant-pumps)).
+- **One bar stock for three parts** (ring and both end plates), and bar has no casting porosity at the honed bore.
+
+Rejected: Class 45 (Granta GJL 300), a little harder and stronger for about 40% more per volume, strength the ring
+doesn't need; nitrided 4140, three times the price or more, needed only if the vanes were steel.
+
+## D41: Rotor in nitrided 4140
+
+Chosen on 2026-12-03. The 06 Rotor is AISI 4140 bar, quenched and tempered at a temperature above the nitriding
+cycle, then gas nitrided to AMS 2759/6. This sets the grade the team's notes left open ("steel, gas nitrided";
+[manufacturing.md](manufacturing.md#other-made-parts)).
+
+Why, from Granta ([rotor steel](materials.md#rotor-steel), read on 2026-12-03):
+
+- **Fatigue strength for the slots.** Each vane slot is bent once per revolution, about 10¹⁰ times in 50,000 h
+  ([fatigue](functional-design.md#fatigue)). Granta's 4140 (650 °C temper) gives 47.3–55 ksi at 10⁷ cycles, about
+  three times gray iron's 10.4–19.6.
+- **It expands like the iron ring and end plates** (6.39–7.5 µstrain/°F, 6.51 at 73 °F, against 6.11–7.22), so the
+  0.0006 in side gap holds over −20 °F to 150 °F. The expansion cap of [D29](#decision-log) was set
+  so 4140 passes.
+- **The most common nitriding steel in the US**, at 241–368 USD/ft³. Granta's European nitriding steel 40CrMoV13-9
+  is stronger (76.9 ksi) but costs about 20% more, machines about 30% slower and isn't stocked like 4140.
+- **Nitriding gives the hard, galling-resistant surface** that 4140 lacks on its own (Granta rates its galling
+  resistance Acceptable against gray iron's Excellent), where the rotor faces run 0.0006 in from the iron plates and
+  the carbon vanes slide in the slots.
+
+Not from Granta, to check: the nitrided case hardness and depth (AMS 2759/6 and the heat treater); that the temper
+is above the nitriding temperature (about 500–550 °C); and the slot-root bending stress, which sets the margin on
+Granta's fatigue strength.
+
+## D42: Shaft in 17-4PH H1025 with HVOF WC-Co journals
+
+Chosen on 2026-12-03, confirming the team's choice ([manufacturing.md](manufacturing.md#other-made-parts)). The 08
+Shaft is 17-4PH precipitation-hardening stainless (UNS S17400) in condition H1025, with an HVOF tungsten
+carbide-cobalt coating on the bushing journals.
+
+Why, from Granta ([shaft screen](materials.md#shaft-screen-in-granta), Stage 4 read on 2026-12-03):
+
+- **Strength and toughness.** 145–160 ksi yield, 52.8–78.6 ksi fatigue strength at 10⁷ cycles and 106–129
+  ksi·in^0.5 toughness: the highest of the three shaft steels read. The shaft is bent once per revolution by the
+  single-lobe side load ([D36](#d36-single-lobe-vane-layout)); the team's Goodman check gives a factor of 4.7.
+- **Corrosion.** Granta rates it Excellent in fresh water and lists it for corrosive liquids. If moisture gets into
+  the refrigerant, a stainless shaft doesn't rust under the bushings or the magnet hub.
+- **Expansion close to the stack** (6.94–7.3 µstrain/°F), within the [D29](#decision-log) cap.
+- **A common pump-shaft material.** It passes the shaft screen once the price cap is 2,000 USD/ft³
+  ([D30](#decision-log)).
+
+What it costs: about four times 4140 per volume (1,460–1,650 against 241–368 USD/ft³) and the slowest machining of
+the three (44 sfm). The shaft is small, so the cost per pump is still to confirm in aPriori.
+
+Not from Granta: the HVOF WC-Co coating, which gives the hard running surface the carbon bushings need; its
+thickness, finish and grind allowance go on the drawing ([manufacturing.md](manufacturing.md#other-made-parts)).
+
+Rejected: 4140 (close in fatigue strength at a quarter of the price, but rusts if moisture gets in); 416 (cheapest,
+fastest to machine, but weakest in Granta's annealed record).
+
+## D43: Bushings in antimony-impregnated carbon
+
+Chosen on 2026-12-03 for the 09 Bushings, the two flanged sleeves pressed into the end plates. They are the same
+antimony-impregnated carbon-graphite as the vanes ([D39](#d39-vanes-in-antimony-impregnated-carbon-graphite)), in the
+carbon supplier's bearing grade. This is the material for the team's sleeve bushings; whether sleeves or rolling
+bearings are used ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check against the
+supplier's rating.
+
+Why, from Granta ([bushing screen](materials.md#bushing-screen-in-granta), project `pump-bushings`, built 2026-12-03):
+
+- **Self-lubricating and forgiving.** Carbon runs in boundary lubrication and tolerates brief dry running, which a
+  liquid thinner than water often gives.
+- **Tougher than silicon carbide.** Granta gives metal-impregnated carbon 10.9–13.7 ksi·in^0.5 against 1.91–2.28 for
+  sintered SiC. SiC is about 30 times harder and the usual mag-drive bushing, but it cracks if knocked or unevenly
+  pressed, and needs a hard sleeve on the shaft and liquid always present.
+- **One material and one supplier with the vanes.**
+
+To check, not in Granta: the supplier's PV rating against the team's estimate of about 80,000–85,000 psi·ft/min;
+the running clearance at −20 °F and 150 °F, since carbon expands about 1–3 µstrain/°F inside gray iron plates
+(about 6–7) around a 17-4PH shaft (6.94–7.3), to calculate in `calcs/`; wear in liquid R-134a.
+
+Rejected: sintered silicon carbide (brittle, needs a hard shaft sleeve); bronze C93200 (expands more than the shaft,
+wants oil, and Granta's record lacks the hardness and temperature data to rank it).
+
+## D44: Motor adapter in gray iron A48 Class 30
+
+Chosen on 2026-12-03. The 13 Motor adapter is sand cast in gray iron to ASTM A48 Class 30. The team's notes give it as
+a casting with no material ([manufacturing.md](manufacturing.md#other-made-parts)).
+
+Why, from Granta ([motor adapter](materials.md#motor-adapter-stage-7), housing project Stage 7, read on 2026-12-03):
+
+- **It is a stiffness part, not a pressure part.** It holds the motor's pilot in line with the pump (position
+  Ø0.004 in, faces parallel within 0.002 in). Granta's GJL 200 record (UNS F12101, A48 Class 30) gives a Young's
+  modulus of 14.9–17.4 × 10⁶ psi, about 1.5 times A356-T6 aluminium's 10.4–10.8.
+- **The cheapest castable metal per volume** (75.9–88.3 USD/ft³, about a third of A356-T6).
+- **It expands like the housing it bolts to** (6.11–7.22 µstrain/°F), so the pilot fit holds with temperature;
+  aluminium (11.5–12.4) would not.
+- **The common material for cast motor brackets**, and easy to machine (120 sfm in Granta).
+
+What it gives up: gray iron is brittle (no impact test), which doesn't matter for a part with no pressure and low
+stress; it is about three times heavier than aluminium; and it is magnetic, so a possible drag on the outer magnet
+hub spinning inside it is to check with the coupling maker.
+
+Rejected: ductile iron A536 (one material with the housing, but its toughness isn't needed here); cast aluminium
+A356-T6 (less stiff, about three times the price per volume, and expands about twice as much as the housing).
