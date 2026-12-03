@@ -15,10 +15,14 @@ unit cost = material
           + overhead and scrap allowance
 ```
 
-No numbers yet for the parts we make. They are costed in aPriori 26 (in Citrix, [D6](decisions.md#d6-tooling)) from
-the teammates' Onshape models, exported as STEP, at 7,000/yr: material, processing and tooling per part. Bought parts
-(motor, magnetic coupling, bearings, seals, valves) use catalogue prices or quotes. Cite every source in
-[references.md](references.md).
+The repo has no numbers yet for the parts we make. They are costed in aPriori 26 (in Citrix,
+[D6](decisions.md#d6-tooling)) from the teammates' Onshape models, exported as STEP, at 7,000/yr: material, processing
+and tooling per part. Bought parts (motor, magnetic coupling, bearings, seals, valves) use catalogue prices or quotes.
+Cite every source in [references.md](references.md).
+
+The team's tracker (2026-12-03) marks the costing done: each made part (material, casting, machining, heat treat,
+in aPriori or by hand), purchased parts, assembly and test labour, and a unit cost summary with make-or-buy notes.
+Those numbers aren't in the repo yet ([references.md](references.md#team-files-not-in-the-repo)).
 
 Purchased-part prices so far, at one-off distributor prices (a quote at 7,000/yr would be lower):
 
@@ -37,7 +41,7 @@ line directly.
 | Lever | Trade |
 |---|---|
 | Process choice per part | Tooling-heavy processes (PM, die casting) give low per-part cost but high fixed cost. At 7,000/yr the break-even must be checked per part, not assumed. |
-| Vane layout ([D7](decisions.md)) | The balanced layout's non-circular ring costs more to make, but may let us use cheaper bearings and last longer. |
+| Vane layout ([D7](decisions.md), settled single-lobe in [D36](decisions.md)) | The balanced layout's non-circular ring costs more to make, but may let us use cheaper bearings and last longer. The round ring won. |
 | Part count | Combining the pump body with a housing section or side plate, and integrating bearing seats, cuts machining and assembly. |
 | Make vs. buy | Buying a standard motor, the magnetic coupling and the bearings is likely. PM rotors and rings may be bought from a PM supplier. |
 | Material matching | Matched-expansion materials may cost more per kg but allow looser machining tolerances for the same leakage. |

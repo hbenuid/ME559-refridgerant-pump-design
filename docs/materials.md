@@ -2,9 +2,10 @@
 
 Rubric: *ability to choose appropriate materials* (17.5%).
 
-Nothing is final yet. The Granta screens ([below](#selection-in-granta)) point to a leading choice for most parts,
-summarized under [Current choices](#current-choices). Candidates further down are starting points to research;
-material properties are typical values to confirm against a specific grade's data sheet.
+The Granta screens ([below](#selection-in-granta)) point to a leading choice for most parts, summarized under
+[Current choices](#current-choices). The team finalised a material for each part on 2026-11-30; those are recorded as
+the [team's choices](#teams-choices-2026-11-30), not yet as decisions. Candidates further down are starting points to
+research; material properties are typical values to confirm against a specific grade's data sheet.
 
 A material comparison document (PDF) is one of the [final deliverables](requirements.md#final-deliverables). The
 candidate tables here are its starting point.
@@ -25,6 +26,26 @@ checked against what real refrigerant pumps and compressors use.
 | Shaft | A standard steel: AISI 4140, 4340, 416 or 420 stainless, or 17-4PH | All pass the [shaft screen](#shaft-screen-in-granta) after [D29](decisions.md) and [D30](decisions.md). Steels have a true endurance limit, which a part loaded about 10¹⁰ times needs. | Fatigue check, then pick one. |
 | Containment can | Not chosen: 316 stainless or Hastelloy; carbon-fibre PEEK or ceramic | Holds the 300 psig design pressure ([D32](decisions.md)) inside the coupling's magnetic gap ([D33](decisions.md)). Metal is strong and simple but heats the liquid with eddy currents. Austenitic stainless is ruled out only in the stack. | [Q28](open-questions.md). |
 | O-rings, bearings, motor, magnetic coupling | Set by the supplier | Purchased parts; compatibility with R-134a (and POE) is checked for the parts in the liquid. The motor runs in air ([D33](decisions.md)). O-rings in HNBR or neoprene, not FKM ([candidates](#candidates-by-component)). | Confirm against compatibility charts. |
+
+### Team's choices (2026-11-30)
+
+The tracker marks "Finalise the material for every part" done on 2026-11-30, and the manufacturing notes give the
+materials of three parts ([references.md](references.md#received-2026-12-03)). Not all parts are named in the notes.
+These are working choices until each is confirmed and recorded in [decisions.md](decisions.md).
+
+| Part | Team's material | Against the leading choice above |
+|---|---|---|
+| 01 Housing | Ductile iron EN-GJS-350-22-LT (EN 1563) | The same ([D25](decisions.md)) |
+| 02 Front cover | Ductile iron EN-GJS-350-22-LT, as the housing | A new part since the screen; matches the housing |
+| 03/05 End plates | Gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal) | The same family; sets the grade that was open |
+| 04 Cam ring | Not in the notes | — |
+| 06 Rotor | Steel, gas nitrided to AMS 2759/6 (grade not in the notes) | Steel, not gray iron: the fatigue-strength side of the rotor choice |
+| 07 Vanes | Carbon-graphite (grade not in the notes) | One of the three candidates; suits oil-free running |
+| 08 Shaft | 17-4PH stainless, H1025, with HVOF WC-Co coating | On the list ([D30](decisions.md)). The coating, presumably on the journals, gives a hard running surface for the carbon bushings (check) |
+| 09 Bushings | Carbon-graphite | The sleeve option of [D16](decisions.md), which stays open |
+| 11 Containment can | 316L stainless, bought with the coupling | Metal option of [Q28](open-questions.md), which stays open |
+| 13 Motor adapter | Cast (material not in the notes) | — |
+| O-rings | EPDM "per the spec", or HNBR, to confirm with the O-ring supplier; port fittings ordered in the same compound | EPDM is not on the candidate list below, which has HNBR and neoprene ([Q37](open-questions.md)) |
 
 **Ruled out:**
 

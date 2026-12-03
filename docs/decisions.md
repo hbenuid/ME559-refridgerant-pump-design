@@ -10,7 +10,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D4 | 2026-10-22 | Hermetic construction, motor inside the shell | Shell closure refined by D13; motor moved outside by D33 |
 | D5 | 2026-10-22 | Rotor diameter fixed at 3.1 in | Constraint |
 | D6 | 2026-10-22 | Tooling: Python + CoolProp for calcs, Onshape for CAD, Markdown in this repo for documentation; aPriori for cost (2026-11-12) | Decided; analysis tools per step proposed ([below](#d6-tooling)) |
-| D7 | — | Vane layout: single-lobe eccentric vs. balanced double-lobe | **Open**: trade study in [functional-design.md](functional-design.md#vane-layout-trade-study); the team's CAD of 2026-11-19 is single-lobe |
+| D7 | — | Vane layout: single-lobe eccentric vs. balanced double-lobe | Decided in D36 (2026-12-03): single-lobe. Trade study in [functional-design.md](functional-design.md#vane-layout-trade-study) |
 | D8 | — | Lubrication assumption: oil-free vs. oil present | **Open** ([Q3](open-questions.md)) |
 | D9 | 2026-10-22 | The fluid is liquid at all times over −20 °F to 150 °F | Decided (course guidance) |
 | D10 | 2026-10-22 | Size the smallest practical pump; flow follows from the geometry | Decided; values open ([Q2](open-questions.md)) |
@@ -19,10 +19,10 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D13 | 2026-10-22 | Semi-hermetic: bolted housing with O-ring joints instead of a welded shell | Bolted housing decided; motor moved outside by D33 |
 | D14 | 2026-10-22 | Field-maintainable where life-cycle cost justifies it, otherwise factory-refurbishable; recyclable at end of life. A refrigeration technician does field repair. | Decided; cost data open ([Q13](open-questions.md)) |
 | D15 | 2026-10-22 | Inlet and outlet isolation valves built into the pump | Decided |
-| D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's CAD of 2026-11-19 uses sleeve bushings |
+| D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's working choice (2026-12-03) is carbon-graphite sleeve bushings |
 | D17 | 2026-10-22 | The 50,000 h MTBF applies to the pump mechanism only | Decided |
 | D18 | 2026-10-22 | Tooling is amortized over 5 years of production (35,000 units) | Decided |
-| D19 | 2026-10-29 | Part numbers are assembly-coded | Decided; ranges to finalize with the part list |
+| D19 | 2026-10-29 | Part numbers are assembly-coded | Decided; ranges to finalize with the part list. The team's drawings use R3-00 to R3-13 instead ([Q39](open-questions.md)) |
 | D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided |
 | D21 | 2026-10-29 | Materials are chosen with Ashby's method in Granta EduPack 2026 R1, Level 3 database | Decided |
 | D22 | 2026-11-03 | Granta screens use only numeric requirements as Limit stages, passing on the whole record; no hand-picked families | Decided |
@@ -39,6 +39,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D33 | 2026-11-05 | Magnetic drive: a standard motor outside the housing drives the pump through a magnetic coupling | Decided; containment can open ([Q28](open-questions.md)) |
 | D34 | 2026-11-10 | The smallest practical pump must deliver at least 85% of its swept volume at 150 °F | Decided |
 | D35 | 2026-12-01 | Motor: 2 hp, 2-pole, 3-phase induction, TEFC, NEMA 56C face, 208–230/460 V | Decided for the team's CAD size; resize if the pump shrinks ([Q33](open-questions.md)) |
+| D36 | 2026-12-03 | Vane layout: single-lobe, with an eccentric round cam ring | Decided; settles D7 |
 
 ## D1: Liquid pump
 
@@ -238,6 +239,10 @@ Starting layout, to finalize once the part list exists:
 | R3-200 | Pumping cartridge |
 | R3-300 | Motor |
 | R3-900 | Off-the-shelf parts |
+
+Update (2026-12-03): the team's tracker and first drawings number parts R3-00 to R3-13, after the Onshape part names
+(R3-00 assembly, R3-01 housing … R3-13 motor adapter), not in these ranges. Which scheme stands is to ask the team
+([Q39](open-questions.md)).
 
 ## D20: Fasteners in the BOM
 
@@ -439,3 +444,30 @@ doesn't rely on the service factor.
 If the pump shrinks to the smallest practical size ([Q33](open-questions.md)), it needs 0.20–0.82 hp. A 2 hp motor
 would then run at 10–41% load, where its efficiency and power factor fall. A smaller motor in the same 56C frame
 (about 1 hp) would do the job. Only the catalog number would change, not the adapter.
+
+## D36: Single-lobe vane layout
+
+Settles [D7](#decision-log). The pump has one eccentric round cam ring, and each end plate has one inlet and one outlet
+port. The team's CAD, process plans, tolerance stacks and first drawings are all single-lobe
+([CAD check](functional-design.md#cad-check), [process routes](manufacturing.md#process-routes),
+[tolerance analysis](manufacturing.md#tolerance-analysis)). Confirmed on 2026-12-03.
+
+Why, from the [trade study](functional-design.md#vane-layout-trade-study):
+
+- **A cheap ring.** A round bore is bored and honed, and the team locates it from the ring's two dowel holes. A
+  balanced ring needs a non-circular profile: profile grinding, jig grinding or wire EDM, then finishing.
+- **Simpler end plates and housing.** One inlet and one outlet port, with no passages cross-connecting two of each.
+- **Fewer vane load cycles.** Each vane strokes once per revolution, half as often as in a balanced pump
+  ([fatigue](functional-design.md#fatigue)).
+
+What it costs, and where that is handled:
+
+- **A steady side load on the bearings.** The trade study's estimate is about 300 lbf per inch of rotor length at
+  95 psi. The bushings carry it in liquid R-134a, so the bearing type ([D16](#decision-log), still open) and its load and
+  PV check (step 5 of the [order of work](functional-design.md#order-of-work)) matter more than they would in a
+  balanced pump.
+- **Rotating bending in the shaft.** The fixed-direction load bends the turning shaft, fully reversed, once per
+  revolution. The team's Goodman check gives a factor of 4.7 (team's number, not reproduced;
+  [fatigue](functional-design.md#fatigue)).
+
+The balanced layout is no longer modelled (step 2 of the order of work).
