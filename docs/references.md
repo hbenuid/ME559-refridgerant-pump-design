@@ -67,10 +67,14 @@ Add each source when it is first used, and say what it's used for. Mark anything
   30,000 psi, used as the yardstick for the can in the [CAD check](functional-design.md#cad-check) (check).
 - NEMA MG 1, *Motors and Generators*. The 56C face: 4.500 in pilot (AK), 5.875 in bolt circle (AJ), 0.625 in shaft
   (U). Used to identify the motor in the [CAD check](functional-design.md#cad-check) (check).
+- SAE J1926-1, straight-thread O-ring ports, and the standard tap drills for UN threads: 1-5/16-12 (the −16 port) takes
+  a 1-15/64 in (1.234 in) drill and 1-5/8-12 (the −20 port) a 1-35/64 in (1.547 in) drill. Used to read the housing
+  ports in the [CAD check](functional-design.md#cad-check). From memory, not yet checked against the standard or a
+  tap drill chart (check).
 - build123d, a Python CAD library on the OpenCascade kernel (<https://github.com/gumyr/build123d>). Reads the STEP
   files in [calcs/cad_check.py](../calcs/cad_check.py).
-- text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11. A second STEP reader for the
-  [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
+- text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11, and 0.11.21 on 2026-12-03. A second
+  STEP reader for the [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
 
 ## Motor catalogs
 
@@ -168,6 +172,10 @@ tracker and marked as the team's.
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
+- *Mag_pump_assembly*, exported 2026-12-03 (Onshape's time stamp 2026-12-03T18:43:24Z), the latest: the assembly only
+  ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)). Measured by
+  [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check), with
+  what changed since 2026-11-19. Used by the text-to-cad models in [cad/models/](../cad/models/).
 - *Mag_pump_assembly*, exported 2026-11-19: the assembly
   ([cad/2026-11-19__Mag_pump_assembly.step](../cad/2026-11-19__Mag_pump_assembly.step)) and one STEP per part
   ([cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/)). Measured by
@@ -185,7 +193,10 @@ Makers' models of purchased parts, kept as received in [cad/vendor/](../cad/vend
   is invalid. Its size matches AutomationDirect's 2D drawing of the part
   (<https://cdn.automationdirect.com/static/drawings/2d/00236ET3E56C-S.pdf>, 2022-12-13): 13.90 in long, 7.33 in
   high, 56HC frame with C-face and feet. Placed on the team's adapter by
-  [cad/models/motor_fit.py](../cad/models/motor_fit.py) ([motor fit](functional-design.md#fit-on-the-teams-adapter)).
+  [cad/models/weg_motor.py](../cad/models/weg_motor.py), which [cad/models/motor_fit.py](../cad/models/motor_fit.py)
+  ([motor fit](functional-design.md#fit-on-the-teams-adapter)) and
+  [cad/models/pump_running.py](../cad/models/pump_running.py) ([running motion](functional-design.md#running-motion))
+  both use.
 
 ## To consult
 

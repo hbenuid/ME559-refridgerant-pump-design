@@ -1,13 +1,15 @@
 """Check the team's CAD against the design docs.
 
 Reads the Onshape assembly snapshot in cad/ and measures the parts that set how the pump works: rotor, cam ring,
-vanes, side gaps, kidney ports, under-vane grooves, housing ports, bushings, containment can, magnetic coupling and
-motor face. From those sizes it works out the eccentricity, the swept volume and flow (calcs/displacement.py), the
-containment can's stress at the design pressure (calcs/pressure_cases.py), which parts share volume, and whether each
-bolted joint has a screw in every hole.
+vanes, side gaps, kidney ports, under-vane grooves, draft on the end plates, housing ports, bushings, containment can,
+magnetic coupling and motor face. From those sizes it works out the eccentricity, the swept volume and flow
+(calcs/displacement.py), the containment can's stress at the design pressure (calcs/pressure_cases.py), which parts
+share volume, whether each bolted joint has a screw in every hole, and how tight each dowel sits in its holes.
 
-Parts are found by their Onshape names and features by their geometry. The shaft axis is Y and the rotor centre is at
-X = Z = 0. Angles are measured from +Z (the top, where the rotor comes closest to the ring) towards +X.
+Parts are found by their Onshape names, with or without the leading part number, and features by their geometry. The
+shaft axis is Y and the rotor centre is at X = Z = 0. Angles are measured from +Z (the top, where the rotor comes
+closest to the ring) towards +X. Ports and grooves are measured where the end plate meets the ring and rotor (its
+sealing face), so draft on their walls doesn't move them.
 
 The can stresses are thin-shell and flat-plate hand formulas (Roark, Table 11.2 cases 10a and 10b), not FEA.
 
@@ -22,13 +24,14 @@ from collections import defaultdict
 from pathlib import Path
 
 import build123d as bd
-from OCP.BRepAdaptor import BRepAdaptor_Surface
-from OCP.GeomAbs import GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
+from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane
 
 from displacement import ROTOR_DIA_IN, gpm, single_lobe_in3
 from pressure_cases import DESIGN_PSIG
+from vane_pocket_model import SLOT_GAP_IN
 
-STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-11-19__Mag_pump_assembly.step"
+STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-03__Mag_pump_assembly.step"
 MM = 25.4                    # build123d works in mm; everything printed is in inches
 TOL = 1e-4                   # in, for matching radii and positions
 SLIP_RPM = 3450              # a 2-pole induction motor under load (Q4)
@@ -47,23 +50,46 @@ def angle(x, z):
     return math.degrees(math.atan2(x, z)) % 360
 
 
+def apart(solid, least=0.05):
+    """Distances between parallel flat walls along Y (slots, keyways), more than `least` in apart."""
+    walls = [(f, n) for f, n in planes(solid) if abs(n[1]) < 1e-6]
+    out = []
+    for i, (f, n) in enumerate(walls):
+        for g, k in walls[i + 1:]:
+            if abs(n[0] * k[0] + n[2] * k[2]) > 0.9999:
+                d = abs((g.center().X - f.center().X) * n[0] + (g.center().Z - f.center().Z) * n[2]) / MM
+                if d > least:
+                    out.append(d)
+    return out
+
+
 def ybox(solid):
     bb = solid.bounding_box()
     return bb.min.Y / MM, bb.max.Y / MM
 
 
-def cylinders(solid):
+def cylinders(solid, cones_at=None):
+    """Cylindrical faces. With cones_at (a Y in inches), drafted walls too: cones along Y, with their radius at
+    that Y."""
     out = []
     for f in solid.faces():
         s = BRepAdaptor_Surface(f.wrapped)
-        if s.GetType() != GeomAbs_Cylinder:
+        if s.GetType() == GeomAbs_Cylinder:
+            c = s.Cylinder()
+            r = c.Radius() / MM
+        elif s.GetType() == GeomAbs_Cone and cones_at is not None:
+            c = s.Cone()
+            if abs(c.Axis().Direction().Y()) < 0.999:
+                continue
+            v = (cones_at - c.Location().Y() / MM) * c.Axis().Direction().Y()   # along the cone's axis
+            r = c.RefRadius() / MM + v * math.tan(c.SemiAngle())
+        else:
             continue
-        c = s.Cylinder()
         d, p = c.Axis().Direction(), c.Axis().Location()
         bb, cen = f.bounding_box(), f.center()
         along_y, along_x = abs(d.Y()) > 0.999, abs(d.X()) > 0.999
         out.append({
-            "r": c.Radius() / MM,
+            "r": r,
             "along_y": along_y,
             "along_x": along_x,
             "oblique": not (along_y or along_x or abs(d.Z()) > 0.999),
@@ -75,6 +101,26 @@ def cylinders(solid):
             "mid": angle(cen.X, cen.Z),
             "cx": cen.X / MM,
         })
+    return out
+
+
+def sealing_face(plate, y):
+    """The end plate's flat face at Y = y that closes the ring and rotor: the largest face there."""
+    return max((f for f, n in planes(plate) if abs(n[1]) > 0.999 and abs(f.center().Y / MM - y) < TOL),
+               key=lambda f: f.area)
+
+
+def face_arcs(face):
+    """Circular edges of a face, with the same keys as cylinders() for the ones that matter here."""
+    out = []
+    for e in face.edges():
+        c = BRepAdaptor_Curve(e.wrapped)
+        if c.GetType() != GeomAbs_Circle:
+            continue
+        circ, t0, t1 = c.Circle(), c.FirstParameter(), c.LastParameter()
+        p, mid = circ.Location(), c.Value((t0 + t1) / 2)
+        out.append({"r": circ.Radius() / MM, "along_y": True, "x": p.X() / MM, "z": p.Z() / MM,
+                    "span": math.degrees(t1 - t0), "mid": angle(mid.X(), mid.Z())})
     return out
 
 
@@ -99,6 +145,23 @@ def arcs(faces):
     return sorted(out)
 
 
+def join(arc_list, gap):
+    """Arcs at one radius joined across gaps narrower than `gap` degrees, such as a notch cut through a port's edge."""
+    out = list(arc_list)
+    i = 0
+    while len(out) > 1 and i < len(out):
+        (s0, e0, w0), (s1, e1, w1) = out[i], out[(i + 1) % len(out)]
+        between = (s1 - e0) % 360
+        if between < gap:
+            out[i] = (s0, e1, w0 + between + w1)
+            del out[(i + 1) % len(out)]
+            out.sort()
+            i = 0
+        else:
+            i += 1
+    return out
+
+
 def lands(arc_list):
     """Gaps between consecutive arcs, as (centre, width) in degrees."""
     out = []
@@ -117,8 +180,17 @@ def side(a):
     return "+X" if 0 < a < 180 else "−X"
 
 
+def base(name):
+    """A part name without its leading Onshape part number: "01 Housing" and "Housing" are both "Housing"."""
+    return re.sub(r"^\d+[a-z]? ", "", name)
+
+
+def named(parts, name):
+    return [s for n, ss in parts.items() if base(n) == base(name) for s in ss]
+
+
 def one(parts, name):
-    found = parts[name]
+    found = named(parts, name)
     if len(found) != 1:
         raise ValueError(f"expected one {name!r}, found {len(found)}")
     return found[0]
@@ -159,15 +231,16 @@ def pumping_element(parts):
     m["seal_gap"] = m["r_bore"] - m["e"] - m["r_rotor"]
     m["max_protrusion"] = m["r_bore"] + m["e"] - m["r_rotor"]
 
-    # end plates must close the ring faces, and their port edges follow the ring bore
+    # end plates must close the ring faces, and their port edges follow the ring bore where they meet it
     assert abs(ybox(front)[1] - gy0) < 1e-5 and abs(ybox(rear)[0] - gy1) < 1e-5, "end plates don't touch the ring"
-    for plate in (front, rear):
-        edge = [c for c in cylinders(plate) if c["along_y"] and abs(c["r"] - m["r_bore"]) < TOL]
+    m["face_y"] = {"front": gy0, "rear": gy1}
+    for plate, y in ((front, gy0), (rear, gy1)):
+        edge = [c for c in face_arcs(sealing_face(plate, y)) if abs(c["r"] - m["r_bore"]) < TOL]
         assert edge and all(abs(math.hypot(c["x"], c["z"]) - m["e"]) < TOL for c in edge), "ports don't follow bore"
     m["gap_front"] = ry0 - gy0
     m["gap_rear"] = gy1 - ry1
 
-    vanes = parts["07 Vane"]
+    vanes = named(parts, "07 Vane")
     m["z"] = len(vanes)
     v = vanes[0]
     big = sorted(((f, n) for f, n in planes(v) if abs(n[1]) < 0.5), key=lambda fn: fn[0].area)[-2:]
@@ -184,6 +257,8 @@ def pumping_element(parts):
     m["h_vane"] = max(max(proj), ax + m["r_tip"]) - min(proj)
     vy0, vy1 = ybox(v)
     m["L_vane"] = vy1 - vy0
+    m["vane_angle"] = math.degrees(2 * math.asin(m["t_vane"] / (2 * m["r_rotor"])))   # a vane's width at the rim
+    m["slot_w"] = min(apart(rotor))
     m["vane_end_gap"] = (m["ring_t"] - m["L_vane"]) / 2
     m["pitch"] = 360 / m["z"]
 
@@ -193,35 +268,95 @@ def pumping_element(parts):
     return m
 
 
-def plate_porting(plate, r_rotor):
-    """Kidney ports (arcs at the rotor radius) and under-vane groove (shallow arcs inside it) of one end plate."""
-    cyl = cylinders(plate)
-    ports = arcs([c for c in cyl if on_axis(c) and abs(c["r"] - r_rotor) < TOL])
-    groove = [c for c in cyl if on_axis(c) and 0.6 < c["r"] < r_rotor - 0.1 and c["y1"] - c["y0"] < 0.1]
+def plate_porting(plate, r_rotor, face_y, vane_angle):
+    """Kidney ports (arcs at the rotor radius) and under-vane groove (shallow arcs inside it) of one end plate, as they
+    meet its sealing face. The groove's spans come from its inner edge, which the notches to the ports don't break."""
+    edges = [c for c in face_arcs(sealing_face(plate, face_y)) if on_axis(c)]
+    ports = join(arcs([c for c in edges if abs(c["r"] - r_rotor) < TOL]), vane_angle)    # a notch is no land
+    groove = [c for c in edges if 0.6 < c["r"] < r_rotor - 0.1]
     r_out = max(c["r"] for c in groove)
     r_in = min(c["r"] for c in groove)
-    outer = [c for c in groove if abs(c["r"] - r_out) < TOL]
-    return ports, arcs(outer), r_in, r_out, outer[0]["y1"] - outer[0]["y0"]
+    walls = [c for c in cylinders(plate, cones_at=face_y)
+             if on_axis(c) and abs(c["r"] - r_out) < TOL and c["y1"] - c["y0"] < 0.1]
+    return ports, arcs([c for c in groove if abs(c["r"] - r_in) < TOL]), r_in, r_out, walls[0]["y1"] - walls[0]["y0"]
+
+
+def port_lands(plate, face_y, ports, m):
+    """Each land between two ports at the sealing face, as (centre, width, width left between the tips of any relief
+    notches cut into it from the ports). A notch shows as face corners inside the land, out by the rotor's rim."""
+    face = sealing_face(plate, face_y)
+    corners = [(math.hypot(v.X, v.Z) / MM, angle(v.X, v.Z)) for v in face.vertices()]
+    r_lo, r_hi = m["r_rotor"] - 0.05, m["r_bore"] + m["e"] + TOL
+    out = []
+    for (_, e0, _), (s1, _, _) in zip(ports, ports[1:] + ports[:1]):
+        width = (s1 - e0) % 360
+        inside = [(a - e0) % 360 for r, a in corners if r_lo < r < r_hi and 1e-3 < (a - e0) % 360 < width - 1e-3]
+        from_a = max([d for d in inside if d < width / 2], default=0.0)
+        from_b = max([width - d for d in inside if d >= width / 2], default=0.0)
+        out.append(((e0 + width / 2) % 360, width, width - from_a - from_b))
+    return out
+
+
+def plate_draft(plate, face_y, m, r_groove_out):
+    """Draft of every port, groove and notch wall that meets the sealing face, as (kind, angle, draft in degrees).
+    The plate's rim, the bushing bore and the dowel holes are left out."""
+    rim = max(c["r"] for c in cylinders(plate) if on_axis(c))
+    out = []
+    for f in plate.faces():
+        bb = f.bounding_box()
+        if min(abs(bb.min.Y / MM - face_y), abs(bb.max.Y / MM - face_y)) > TOL:
+            continue
+        s = BRepAdaptor_Surface(f.wrapped)
+        kind = s.GetType()
+        if kind == GeomAbs_Plane:
+            n = s.Plane().Axis().Direction()
+            if abs(n.Y()) > 0.999:
+                continue
+            draft = math.degrees(math.asin(min(1.0, abs(n.Y()))))
+        elif kind in (GeomAbs_Cylinder, GeomAbs_Cone):
+            c = s.Cylinder() if kind == GeomAbs_Cylinder else s.Cone()
+            p, r = c.Axis().Location(), c.Radius() if kind == GeomAbs_Cylinder else c.RefRadius()
+            off = math.hypot(p.X(), p.Z()) / MM
+            if (off < TOL and (r / MM > rim - TOL or r / MM < 0.6)) or off > m["e"] + TOL:
+                continue
+            draft = 0.0 if kind == GeomAbs_Cylinder else abs(math.degrees(c.SemiAngle()))
+        else:
+            continue
+        cen = f.center()
+        rc = math.hypot(cen.X, cen.Z) / MM
+        where = "groove" if rc < r_groove_out + TOL else "port" if rc > m["r_rotor"] - 0.05 else "notch"
+        out.append((where, round(angle(cen.X, cen.Z)), round(draft, 1)))
+    return sorted(out)
 
 
 def porting(parts, m):
-    front = plate_porting(one(parts, "03 Front End Plate"), m["r_rotor"])
-    rear = plate_porting(one(parts, "05 Rear End Plate"), m["r_rotor"])
+    plates = {"front": one(parts, "03 Front End Plate"), "rear": one(parts, "05 Rear End Plate")}
+    front, rear = (plate_porting(plates[k], m["r_rotor"], m["face_y"][k], m["vane_angle"])
+                   for k in ("front", "rear"))
     flat = lambda p: [round(x, 1) for arc in p[0] + p[1] for x in arc] + [round(x, 4) for x in p[2:]]
     assert flat(front) == flat(rear), "front and rear end plates are ported differently"
     ports, g_arcs, r_in, r_out, depth = front
-    seal = lands(ports)
+    seal = [port_lands(plates[k], m["face_y"][k], ports, m) for k in ("front", "rear")]
+    assert [[round(x, 1) for x in land] for land in seal[0]] == [[round(x, 1) for x in land] for land in seal[1]], \
+        "front and rear end plates are notched differently"
+    seal = seal[0]
+    draft = [plate_draft(plates[k], m["face_y"][k], m, r_out) for k in ("front", "rear")]
+    assert draft[0] == draft[1], "front and rear end plates are drafted differently"
     housing = one(parts, "01 Housing")
     hc = cylinders(housing)
+    flange_y = min(c["y0"] for c in hc if on_axis(c) and c["r"] == max(c["r"] for c in hc if on_axis(c)))
     hports = {}
     for s in ("−X", "+X"):
         faces = [c for c in hc if c["along_x"] and (c["cx"] < 0) == (s == "−X")]
-        hports[s] = (2 * min(c["r"] for c in faces), 2 * max(c["r"] for c in faces))
+        steps = sorted({round(2 * c["r"], 4) for c in faces})
+        ends = [f for f, n in planes(housing) if abs(n[0]) > 0.999 and (f.center().X < 0) == (s == "−X")]
+        end = max(ends, key=lambda f: abs(f.center().X)).bounding_box()
+        hports[s] = (steps, end.min.Y / MM, end.max.Y / MM)
     drains = [c for c in hc if c["oblique"]]
     return {
         "ports": ports, "seal": seal, "groove_arcs": g_arcs, "groove_lands": lands(g_arcs),
-        "groove_r": (r_in, r_out), "groove_depth": depth,
-        "housing_ports": hports,
+        "groove_r": (r_in, r_out), "groove_depth": depth, "draft": draft[0],
+        "housing_ports": hports, "flange_y": flange_y,
         "drains": (len(drains), 2 * drains[0]["r"] if drains else 0,
                    min(c["y0"] for c in drains) if drains else 0, max(c["y1"] for c in drains) if drains else 0,
                    sorted("−X" if c["cx"] < 0 else "+X" for c in drains)),
@@ -230,7 +365,7 @@ def porting(parts, m):
 
 def drive(parts):
     m = {}
-    bushings = parts["09 Bushing"]
+    bushings = named(parts, "09 Bushing")
     bc = cylinders(bushings[0])
     m["bushings"] = len(bushings)
     m["bush_bore"] = 2 * min(c["r"] for c in bc)
@@ -326,6 +461,35 @@ def fasteners(parts):
     return sorted(rows, key=lambda row: row[1])
 
 
+def dowels(parts):
+    """For each dowel type and each part it enters: where the pins are, the pin and hole diameters, and how far the
+    pin goes in."""
+    cache = {name: [cylinders(s) for s in solids] for name, solids in parts.items() if "dowel" not in name.lower()}
+    rows, where = defaultdict(list), defaultdict(list)
+    for name, pins in parts.items():
+        if "dowel" not in name.lower():
+            continue
+        for pin in pins:
+            shank = max((c for c in cylinders(pin) if c["along_y"]), key=lambda c: c["y1"] - c["y0"])
+            where[name].append((math.hypot(shank["x"], shank["z"]), angle(shank["x"], shank["z"])))
+            py0, py1 = ybox(pin)
+            for pname, per_solid in cache.items():
+                for cyls in per_solid:
+                    for h in cyls:
+                        if (h["along_y"] and not on_axis(h) and h["r"] < shank["r"] + 0.01
+                                and math.hypot(h["x"] - shank["x"], h["z"] - shank["z"]) < 0.005
+                                and h["y0"] < py1 and h["y1"] > py0):
+                            rows[(name, pname)].append((2 * shank["r"], 2 * h["r"],
+                                                        min(py1, h["y1"]) - max(py0, h["y0"]), h["y0"]))
+    out = []
+    for (name, pname), found in rows.items():
+        assert len({tuple(round(x, 4) for x in f) for f in found}) == 1, f"{name} sits differently in {pname}"
+        radius = sum(r for r, _ in where[name]) / len(where[name])
+        at = f"{radius:.3f} at " + ", ".join(f"{a:.0f}°" for _, a in sorted(where[name], key=lambda w: w[1]))
+        out.append((name, len(found), at, pname) + found[0])
+    return [row[:-1] for row in sorted(out, key=lambda row: (row[0], row[-1]))]
+
+
 def overlaps(parts):
     solids = [(name, s) for name, ss in parts.items() for s in ss]
     boxes = [s.bounding_box() for _, s in solids]
@@ -343,7 +507,7 @@ def overlaps(parts):
                 continue
             names = tuple(sorted((solids[i][0], solids[j][0])))
             text = " ".join(names).lower()
-            if "14 motor" in text:
+            if "Motor" in map(base, names):
                 kind = "Motor drawn as a solid block with no tapped holes (expected)"
             elif "screw" in text:
                 kind = "Screw drawn at full size in a tapped hole (expected)"
@@ -390,6 +554,8 @@ def main(path):
     print(f"| Vane thickness × height × length | {pe['t_vane']:.4f} × {pe['h_vane']:.3f} × {pe['L_vane']:.4f} "
           f"| displacement.py placeholder t = 0.10 |")
     print(f"| Vane tip radius | {pe['r_tip']:.3f} | — |")
+    print(f"| Rotor slot width, vane-to-slot clearance | {pe['slot_w']:.4f}, {pe['slot_w'] - pe['t_vane']:.4f} | "
+          f"Model {SLOT_GAP_IN} at 68 °F |")
     held = pe['h_vane'] - pe['max_protrusion']
     print(f"| Vane left in its slot at full protrusion | {held:.3f} ({held / pe['h_vane']:.0%} of its height) | — |")
     print(f"| Slot-root holes | {pe['slot_root_holes']} × {pe['slot_root_d']:.3f} dia at radius "
@@ -407,21 +573,33 @@ def main(path):
     print("|---|---|")
     for s, e, span in po["ports"]:
         print(f"| Kidney port, {side((s + span / 2) % 360)} side | {s:.0f}° to {e:.0f}° ({span:.0f}°) |")
-    for c, w in po["seal"]:
-        ok = "wider" if w > pe["pitch"] else "**narrower**"
-        print(f"| Sealing land at {c:.0f}° | {w:.0f}°, {ok} than one vane pitch ({pe['pitch']:.1f}°) |")
+    r_far = pe["r_bore"] + pe["e"]                       # where a vane is thinnest in angle
+    opening = pe["pitch"] - math.degrees(2 * math.asin(pe["t_vane"] / (2 * r_far)))
+    for c, w, plain in po["seal"]:
+        edges = "plain edges" if w - plain < 0.05 else f"{plain:.1f}° between the tips of relief notches cut into it"
+        fit = (f"sealed for {plain - opening:.1f}° as it crosses" if plain >= opening
+               else f"**open to both ports for {opening - plain:.1f}°**")
+        print(f"| Sealing land at {c:.0f}° | {w:.1f}°, {edges}, against a pocket opening of up to {opening:.1f}° "
+              f"(one {pe['pitch']:.1f}° pitch less a vane's thickness): {fit} |")
     r_in, r_out = po["groove_r"]
     print(f"| Under-vane groove | {2 * r_in:.3f} to {2 * r_out:.3f} dia, {po['groove_depth']:.3f} deep; slot-root "
           f"holes at radius {pe['slot_root_radius']:.3f} sit over it |")
     for arc in po["groove_arcs"]:
         s, e, span = arc
-        seals = [f"{c:.0f}°" for c, _ in po["seal"] if covers(arc, c)]
+        seals = [f"{c:.0f}°" for c, _, _ in po["seal"] if covers(arc, c)]
         where = f"covers the sealing lands at {', '.join(seals)}" if seals else "covers no sealing land"
         print(f"| Groove arc, {side((s + span / 2) % 360)} side | {s:.0f}° to {e:.0f}° ({span:.0f}°), {where} |")
     for c, w in po["groove_lands"]:
         print(f"| Groove break at {c:.0f}° | {w:.0f}° |")
-    for s, (bore, face) in po["housing_ports"].items():
-        print(f"| Housing port, {s} side | bore {bore:.3f} dia, largest step {face:.3f} dia |")
+    drafted = [w for w in po["draft"] if w[2] > 0]
+    plain = ", ".join(f"the {kind} wall at {a}°" for kind, a, d in po["draft"] if d == 0)
+    angles = "/".join(f"{d:g}°" for d in sorted({d for _, _, d in drafted})) or "none"
+    print(f"| Draft on the port, groove and notch walls at the sealing face | " + (
+        f"{angles} on {len(drafted)} of {len(po['draft'])} walls" + (f"; none on {plain}" if plain else "")
+        if drafted else f"none on any of the {len(po['draft'])} walls") + " |")
+    for s, (steps, y0, y1) in po["housing_ports"].items():
+        print(f"| Housing port, {s} side | bore {steps[0]:.3f} dia, spot face {steps[1]:.3f}, boss {steps[-1]:.3f} "
+              f"wide from Y {y0:.2f} to {y1:.2f} (the rear flange starts at {po['flange_y']:.2f}) |")
     n, d, y0, y1, sides = po["drains"]
     print(f"| Drilled holes from the can space to the side passages | {n} × {d:.3f} dia, Y {y0:.2f} to {y1:.2f}, "
           f"on the {' and '.join(sides)} sides |")
@@ -471,6 +649,12 @@ def main(path):
     print("|---|---|---|---|---|")
     for name, pname, d, holes, placed in fasteners(parts):
         print(f"| {name} | {pname} | {d:.3f} | {holes} | {placed} |")
+
+    print("\n### Dowels\n")
+    print("| Dowel | Pins | Radius and angle | Into | Pin dia | Hole dia | Interference | Length in the hole |")
+    print("|---|---|---|---|---|---|---|---|")
+    for name, n, at, pname, d_pin, d_hole, engaged in dowels(parts):
+        print(f"| {name} | {n} | {at} | {pname} | {d_pin:.4f} | {d_hole:.4f} | {d_pin - d_hole:.4f} | {engaged:.3f} |")
 
     print("\n### Parts that share volume\n")
     print("| Parts | Pairs | in³ each | What it is |")

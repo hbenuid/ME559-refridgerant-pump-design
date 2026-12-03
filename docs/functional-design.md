@@ -359,20 +359,83 @@ of each other at both 0.0005 and 0.001 in.
 
 ## CAD check
 
-The team's first full assembly came out of Onshape on 2026-11-19:
-[cad/2026-11-19__Mag_pump_assembly.step](../cad/2026-11-19__Mag_pump_assembly.step), with one STEP per part in
-[cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/). It replaced an export from earlier the
-same day that had the same parts but was missing screws. [calcs/cad_check.py](../calcs/cad_check.py) reads the assembly
-and measures it; every number in this section comes from that script. Lengths are in inches. The shaft axis is Y, and
-angles run from the top (+Z), where the rotor comes closest to the ring, towards +X.
+The team's latest assembly came out of Onshape on 2026-12-03:
+[cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step). It replaces the first full
+assembly of 2026-11-19 ([cad/2026-11-19__Mag_pump_assembly.step](../cad/2026-11-19__Mag_pump_assembly.step), with one
+STEP per part in [cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/)), which stays in `cad/`
+for comparison. [calcs/cad_check.py](../calcs/cad_check.py) reads the assembly and measures it; every number in this
+section comes from that script, run on the 2026-12-03 file unless it says otherwise. Lengths are in inches. The shaft
+axis is Y, and angles run from the top (+Z), where the rotor comes closest to the ring, towards +X.
+
+### Changes since the 2026-11-19 snapshot
+
+Measured by the script on both files (`uv run calcs/cad_check.py cad/2026-11-19__Mag_pump_assembly.step` for the
+older one):
+
+| Item | 2026-11-19 | 2026-12-03 |
+|---|---|---|
+| Kidney ports | 30° to 150° and 210° to 330° (120° each) | 25° to 155° and 205° to 335° (130° each) |
+| Sealing lands at 0° and 180° | 60.0°, with a relief notch cut into each end: 50.0° between the notch tips | 50.0°, plain edges |
+| Under-vane groove | Arcs of 240° and 100°, breaks at 215° and 325° | Arcs of 230° and 110°, breaks at 210° and 330° |
+| Draft on the end plates' port, groove and notch walls | None | 5° on 17 of 20 walls |
+| Vane thickness; rotor slot width | 0.1250; 0.1254 | 0.1248; 0.1252 (the clearance stays 0.0004) |
+| Housing port bosses | Round: Y −1.20 to 1.20 (−X), −1.03 to 1.03 (+X) | Run back to the rear flange at Y 1.64 |
+| Dowel between the cartridge and the housing | None | One 3/16 × 0.5 in pin at the top, into the rear end plate and the housing |
+| Housing's part name | 01 Housing | Housing |
+
+Everything else measures the same: rotor, ring, side gaps, bushings, shaft, can, hubs, adapter, motor block, screws and
+the front cover clash. The rotor and vanes are drawn turned to a different angle, which changes nothing. The new export
+is the assembly only, with no STEP per part. The size is unchanged, so the [motor sizing](#motor), run at the CAD size
+of 2026-11-19, still holds, and so does the [motor fit](#fit-on-the-teams-adapter).
+
+The team's task tracker of 2026-12-03 ([references.md](references.md#received-2026-12-03)) listed these changes
+before the STEP came in. Against the STEP:
+
+- **Anti-rotation pin** (done 2026-11-29): in the STEP. The tracker has a press hole in the housing and a clearance
+  hole in the rear end plate, but the STEP draws both at 0.1873 in, a press fit on the 0.1877 in pin (point 7 below).
+- **Vane thickness** (done 2026-11-30): 0.1248 in, so the slot becomes 0.1252 in, a result of tolerance stack S4. The
+  STEP matches.
+- **End-plate land** (done 2026-11-30): relief notches removed and the land cut from 60° to 50°, keeping the effective
+  sealing land the same. The STEP matches: a plain 50° land in place of a 60° land with a 5° notch at each end
+  ([Q36](open-questions.md)).
+- **Rotor hub ring dropped** (done 2026-11-30): Onshape wouldn't model its 0.0003 in step. Neither snapshot has it.
+- **Materials** finalised for every part (done 2026-11-30): none is assigned in the STEP
+  ([materials.md](materials.md#teams-choices-2026-11-30)).
+- **Not in the tracker:** the 5° draft on the end plates, which their chosen bar-stock route doesn't need (point 5
+  below), and the housing's port bosses run back to the flange.
+
+Still to do in the tracker, and where the STEP stands:
+
+- Insert the cover O-ring (AS568-243) and the can O-ring from standard content, each mated into its groove. Not in
+  the STEP yet.
+- Add the hub nut and washer, and a shoulder or spacer at Y 2.20 in ([Q35](open-questions.md)). Not in the STEP yet.
+- Cut the inner magnet hub's keyway, 0.125 in wide to Z 0.3175 in. The inner hub is unchanged in the STEP.
+- Change the motor adapter's full-thread depth from 0.68 to 0.64 in (fastener calculation). The adapter is unchanged
+  in the STEP.
+- Measure the cover's flange-to-spigot length (0.885 in expected, assumed in stack S5) and the rotor keyway depth
+  (0.719 in to the far side of the bore, on drawing R3-06).
+- Run interference detection with standard content included: only the intended press fits should show, and the
+  can screw heads should clear the outer magnet hub. On the 2026-12-03 STEP the can screw heads clear the outer hub
+  at every point of the turn checked, but the front cover still clashes with the housing
+  ([running motion](#running-motion)).
+- Get mass properties of every made part for the title blocks; the cam ring (1.0 lb) and rotor (1.1 lb) are
+  estimates.
+- The manufacturability changes in [process routes](manufacturing.md#process-routes): draft, parting lines,
+  fillets, chamfers and grooves.
+- Recheck displacement and flow if the chamber changes. The tracker has 0.795 in³/rev and 10.5 GPM, against the
+  0.754 in³/rev measured in both snapshots ([Q33](open-questions.md)).
+
+Of the [fixes for the team](#for-the-team-to-fix-in-the-cad), the tracker covers the O-rings and the materials. It
+doesn't mention the front cover clash, the can end, the outer hub keyway or the motor model; the can now comes with
+the coupling ([Q28](open-questions.md)), and the housing gets a lead-in chamfer at the front of its Ø4.375 in bore for
+the cover O-ring.
 
 ### Parts
 
-20 distinct parts, 45 in all. No part has a material assigned in the file.
+21 distinct parts, 46 in all. No part has a material assigned in the file.
 
 | Part | Count |
 |---|---|
-| 01 Housing | 1 |
 | 02 Front Cover | 1 |
 | 03 Front End Plate | 1 |
 | 04 Cam Ring | 1 |
@@ -388,7 +451,9 @@ angles run from the top (+Z), where the rotor comes closest to the ring, towards
 | 14 Motor | 1 |
 | 15a Rotor Key | 1 |
 | 15b Hub Key | 1 |
+| Hardened ground machine dowel pin 3/16 x 0.5 | 1 |
 | Hardened ground machine dowel pin 3/16 x 1.5 | 2 |
+| Housing | 1 |
 | Socket head cap screw 1/4-20 x 0.5 | 6 |
 | Socket head cap screw 3/8-16 x 1 | 8 |
 | Socket head cap screw with low head 5/16-18 x 1.25 | 6 |
@@ -404,8 +469,9 @@ angles run from the top (+Z), where the rotor comes closest to the ring, towards
 | Rotor to ring at the top | 0.0030 | Model and displacement.py take 0 |
 | Vane stroke (2e) and largest protrusion | 0.1400, 0.1430 | — |
 | Vanes | 7, pitch 51.4° | Model swept 6–12; reference 8 |
-| Vane thickness × height × length | 0.1250 × 0.400 × 0.5786 | displacement.py placeholder t = 0.10 |
+| Vane thickness × height × length | 0.1248 × 0.400 × 0.5786 | displacement.py placeholder t = 0.10 |
 | Vane tip radius | 0.250 | — |
+| Rotor slot width, vane-to-slot clearance | 0.1252, 0.0004 | Model 0.0005 at 68 °F |
 | Vane left in its slot at full protrusion | 0.257 (64% of its height) | — |
 | Slot-root holes | 7 × 0.188 dia at radius 1.130 | — |
 | Ring thickness | 0.5800 | — |
@@ -416,21 +482,23 @@ angles run from the top (+Z), where the rotor comes closest to the ring, towards
 
 ### Ports and under-vane grooves
 
-The front and rear end plates match.
+The front and rear end plates match. Ports and grooves are measured where each end plate meets the ring and rotor (its
+sealing face): further into the plate the draft moves the walls, but it doesn't move the edges that set the timing.
 
 | Item | CAD |
 |---|---|
-| Kidney port, +X side | 30° to 150° (120°) |
-| Kidney port, −X side | 210° to 330° (120°) |
-| Sealing land at 180° | 60°, wider than one vane pitch (51.4°) |
-| Sealing land at 0° | 60°, wider than one vane pitch (51.4°) |
+| Kidney port, +X side | 25° to 155° (130°) |
+| Kidney port, −X side | 205° to 335° (130°) |
+| Sealing land at 180° | 50.0°, plain edges, against a pocket opening of up to 47.2° (one 51.4° pitch less a vane's thickness): sealed for 2.8° as it crosses |
+| Sealing land at 0° | 50.0°, plain edges, against a pocket opening of up to 47.2° (one 51.4° pitch less a vane's thickness): sealed for 2.8° as it crosses |
 | Under-vane groove | 2.060 to 2.460 dia, 0.060 deep; slot-root holes at radius 1.130 sit over it |
-| Groove arc, −X side | 220° to 320° (100°), covers no sealing land |
-| Groove arc, +X side | 330° to 210° (240°), covers the sealing lands at 180°, 0° |
-| Groove break at 325° | 10° |
-| Groove break at 215° | 10° |
-| Housing port, −X side | bore 1.547 dia, largest step 2.400 dia |
-| Housing port, +X side | bore 1.234 dia, largest step 2.050 dia |
+| Groove arc, −X side | 215° to 325° (110°), covers no sealing land |
+| Groove arc, +X side | 335° to 205° (230°), covers the sealing lands at 180°, 0° |
+| Groove break at 330° | 10° |
+| Groove break at 210° | 10° |
+| Draft on the port, groove and notch walls at the sealing face | 5° on 17 of 20 walls; none on the groove wall at 205°, the port wall at 25°, the port wall at 335° |
+| Housing port, −X side | bore 1.547 dia, spot face 2.300, boss 2.400 wide from Y -1.20 to 1.64 (the rear flange starts at 1.64) |
+| Housing port, +X side | bore 1.234 dia, spot face 1.950, boss 2.050 wide from Y -1.02 to 1.64 (the rear flange starts at 1.64) |
 | Drilled holes from the can space to the side passages | 2 × 0.125 dia, Y 1.29 to 2.04, on the +X and −X sides |
 
 ### Shaft, bushings, coupling and motor
@@ -468,23 +536,35 @@ A flat end reaches the yield stress at 0.106 in thick with a fixed edge, or 0.13
 
 | Screw | Through | Hole dia | Holes | Screws placed |
 |---|---|---|---|---|
-| Socket head cap screw 3/8-16 x 1 | 01 Housing | 0.406 | 4 | 4 |
 | Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 0.344 | 6 | 6 |
 | Socket head cap screw 1/4-20 x 0.5 | 11 Containment CAN | 0.281 | 6 | 6 |
 | Socket head cap screw 3/8-16 x 1 | 13 Motor Adapter | 0.406 | 4 | 4 |
+| Socket head cap screw 3/8-16 x 1 | Housing | 0.406 | 4 | 4 |
+
+### Dowels
+
+| Dowel | Pins | Radius and angle | Into | Pin dia | Hole dia | Interference | Length in the hole |
+|---|---|---|---|---|---|---|---|
+| Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 1.300 at 0° | 05 Rear End Plate | 0.1877 | 0.1873 | 0.0004 | 0.200 |
+| Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 1.300 at 0° | Housing | 0.1877 | 0.1873 | 0.0004 | 0.300 |
+| Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 1.940 at 160°, 345° | 03 Front End Plate | 0.1877 | 0.1875 | 0.0002 | 0.460 |
+| Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 1.940 at 160°, 345° | 04 Cam Ring | 0.1877 | 0.1875 | 0.0002 | 0.580 |
+| Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 1.940 at 160°, 345° | 05 Rear End Plate | 0.1877 | 0.1875 | 0.0002 | 0.460 |
 
 ### Parts that share volume
 
 | Parts | Pairs | in³ each | What it is |
 |---|---|---|---|
-| 01 Housing / 02 Front Cover | 1 | 0.16380 | **Clash**: 0.0625 in deep on the radius, from 4.375 to 4.500 in diameter, Y -1.640 to -1.452 in |
-| 01 Housing / Socket head cap screw 1/4-20 x 0.5 | 6 | 0.00668 | Screw drawn at full size in a tapped hole (expected) |
-| 01 Housing / Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.01175 | Screw drawn at full size in a tapped hole (expected) |
+| 02 Front Cover / Housing | 1 | 0.16380 | **Clash**: 0.0625 in deep on the radius, from 4.375 to 4.500 in diameter, Y -1.640 to -1.452 in |
 | 03 Front End Plate / Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 0.00003 | Dowel press fit (expected) |
 | 04 Cam Ring / Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 0.00003 | Dowel press fit (expected) |
+| 05 Rear End Plate / Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 0.00002 | Dowel press fit (expected) |
 | 05 Rear End Plate / Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 0.00002 | Dowel press fit (expected) |
 | 13 Motor Adapter / Socket head cap screw 3/8-16 x 1 | 4 | 0.01962 | Screw drawn at full size in a tapped hole (expected) |
 | 14 Motor / Socket head cap screw 3/8-16 x 1 | 4 | 0.05459 | Motor drawn as a solid block with no tapped holes (expected) |
+| Hardened ground machine dowel pin 3/16 x 0.5 / Housing | 1 | 0.00003 | Dowel press fit (expected) |
+| Housing / Socket head cap screw 1/4-20 x 0.5 | 6 | 0.00668 | Screw drawn at full size in a tapped hole (expected) |
+| Housing / Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.01175 | Screw drawn at full size in a tapped hole (expected) |
 
 ### Running motion
 
@@ -492,66 +572,100 @@ A flat end reaches the yield stress at 0.106 in thick with a fixed edge, or 0.13
 keys and inner magnet hub turn as one. The outer hub follows them through the coupling, with slip ignored. Each vane
 slides in its slot so its tip stays on the ring. The STEP draws every vane pushed fully in, so the model moves each
 one out until its tip touches the ring. The rotor turns counterclockwise seen from the front, so the −X port is the
-inlet, as [Q34](open-questions.md) assumes. [figures/pump_running.gif](figures/pump_running.gif) shows one turn at
-1/180 of real speed, with the front cover and front end plate left off.
+inlet, as [Q34](open-questions.md) assumes. WEG's motor ([D35](decisions.md),
+[references.md](references.md#vendor-cad)) replaces the team's placeholder block, seated on the adapter as in the
+[motor fit](#fit-on-the-teams-adapter). It is one solid, so its shaft and key stay still while the outer hub turns.
+[figures/pump_running.gif](figures/pump_running.gif) shows one turn of the 2026-12-03 snapshot at 1/180 of real speed,
+with the front cover and front end plate left off.
 
-text-to-cad's interference check, run as built and at six points in the turn, finds no moving part sharing volume with
-another. No vane cuts into the ring or the rotor, and the shaft, rotor and hubs clear the bushings, end plates and
-can. Only the fixed overlaps in the table above remain. The check treats every part as rigid and exact: it says
-nothing about bushing running clearance, deflection or thermal growth.
+text-to-cad's interference check, run on the 2026-12-03 snapshot with WEG's motor, as built and at six points in the
+turn, finds no moving part sharing volume with another. No vane cuts into the ring or the rotor, and the shaft, rotor
+and hubs clear the bushings, end plates and can. 30 fixed overlaps remain, the same at every point: the 25 in the table
+above that don't involve the placeholder motor, the four adapter screws drawn full size in the motor's tapped holes,
+and the motor's shaft key in the outer hub's plain bore (the missing keyway). The check treats every part as rigid and
+exact: it says nothing about bushing running clearance, deflection or thermal growth.
 
 ### What it means
 
-1. **The pump is bigger than the smallest practical one.** The CAD is a single-lobe pump: a round ring offset by
-   e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per turn, 11.75 GPM at 3600 RPM or 11.26 GPM
-   at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap, and
-   [D10](decisions.md) asks for the smallest practical pump. The size needs a reason or a cut
+1. **The pump is bigger than the smallest practical one.** The size hasn't changed since 2026-11-19. The CAD is a
+   single-lobe pump: a round ring offset by e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per
+   turn, 11.75 GPM at 3600 RPM or 11.26 GPM at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a
+   0.0005 in side gap, and [D10](decisions.md) asks for the smallest practical pump. The size needs a reason or a cut
    ([Q33](open-questions.md)).
 2. **The side gaps are close to the model's reference.** They are 0.0006 in per side at the rotor and 0.0007 in at the
    vane ends, against 0.0005 in in the model. With the switching feed the model passes up to about 0.001 in at its
    reference size, but it hasn't been run at the CAD's size yet. Holding 0.0006 in still means ground or lapped faces
    ([Q31](open-questions.md)).
-3. **The under-vane groove looks like the fix for vane lift-off.** Each end plate's groove is split into a 240° arc on
-   the +X side, which runs under both sealing lands, and a 100° arc in the middle of the −X port. Each arc is joined to
-   the port on its side by a shallow notch (seen in the faces, not measured). If +X is the outlet, every vane crossing
-   a sealing land has outlet pressure under it, which is the change the model suggested ([Q30](open-questions.md)).
-   The file doesn't say which port is the inlet or which way the rotor turns ([Q34](open-questions.md)).
-4. **The ports seal.** Each end plate has two 120° kidney ports. The 60° land between them is wider than the 51.4°
-   vane pitch, so a vane always separates inlet from outlet. The housing ports have a 1.547 in bore on −X and a
-   1.234 in bore on +X; the larger one is probably the inlet (check). Their stepped bores may be SAE straight-thread
-   O-ring ports (check with the team; [Q14](open-questions.md), [Q29](open-questions.md)).
-5. **The vanes differ from the model's.** The CAD has 7 vanes, 0.125 in thick and 0.400 in tall, with a 0.25 in tip
-   radius. The model's reference has 8, and `displacement.py` uses 0.10 in as a placeholder thickness. At full
-   protrusion, 0.257 in of each vane (64%) is still in its slot.
-6. **The bearings are sleeves, and the coupling hangs outboard.** Two flanged sleeve bushings in the end plates carry
+3. **The lands are now plain, with no relief notches.** Each end plate has two 130° kidney ports with a 50° land
+   between them. A pocket between two vanes opens over at most 47.2° (one 51.4° vane pitch less a vane's thickness),
+   so no pocket ever opens to both ports at once, and it is closed off for 2.8° as it crosses a land. The 2026-11-19
+   plates had the same 50° between the tips of a relief notch at each end of a 60° land, so the timing hasn't
+   changed. What has changed is that a pocket now opens to the next port all at once, not gradually through a notch,
+   so its pressure can jump ([Q36](open-questions.md)). Plain edges with a short closed stretch are what the
+   vane-pocket model assumes (1°), so it can be run at this land.
+4. **The under-vane groove switch moved with the ports.** Each end plate's groove is split into a 230° arc on the +X
+   side, which runs under both sealing lands, and a 110° arc on the −X side. The 230° arc ends exactly at the −X port's
+   edges (205° and 335°), as it did before the ports widened. Each arc is joined to the port on its side by a shallow
+   notch. If +X is the outlet, every vane crossing a sealing land has outlet pressure under it, which is the change the
+   model suggested ([Q30](open-questions.md)). The file doesn't say which port is the inlet or which way the rotor
+   turns ([Q34](open-questions.md)).
+5. **The end plates have draft their route doesn't need.** 17 of the 20 port, groove and notch walls that meet the
+   sealing face now have 5° draft. The team's chosen route for the end plates is continuous-cast bar with the ports
+   and grooves milled, which needs no draft or parting line
+   ([process routes](manufacturing.md#process-routes)). Draft only belongs on a cast plate, the team's alternate
+   route, and there three walls of each plate would still lack it: the port ends at 25° and 335° and the groove end
+   at 205°. Draft doesn't move the edges at the sealing face, so it doesn't change the port timing (check with the
+   team which route the CAD follows).
+6. **The housing ports fit SAE O-ring ports.** The bores are 1.547 in on −X and 1.234 in on +X, each with a shallow
+   spot face. Those are the tap drills for 1-5/8-12 and 1-5/16-12 threads, the SAE −20 and −16 straight-thread O-ring
+   port sizes (check), and the team's housing drawing plan calls for SAE J1926-1 ports
+   ([drawing plan](manufacturing.md#teams-drawing-plan), [Q14](open-questions.md), [Q29](open-questions.md)). The
+   larger one is probably the inlet (check). The bosses around them now run back into the rear flange, which should
+   stiffen them against pipe loads (check with the team why).
+7. **A dowel now fixes the cartridge's angle in the housing.** A 3/16 × 0.5 in pin at the top, 1.300 in from the axis,
+   goes 0.200 in into the rear end plate and 0.300 in into the housing, so the cartridge's ports stay lined up with the
+   housing's side passages. In the 2026-11-19 file nothing set that angle. The pin is drawn 0.0004 in larger than its
+   hole in both parts, but the tracker has a clearance hole in the rear end plate. The cartridge is meant to come out
+   on site as one part ([serviceability.md](serviceability.md)), so the plate's hole should be the clearance size the
+   tracker gives it (check with the team; a STEP file carries no fits).
+8. **The vanes differ from the model's.** The CAD has 7 vanes, 0.1248 in thick and 0.400 in tall, with a 0.25 in tip
+   radius. The model's reference has 8, and `displacement.py` uses 0.10 in as a placeholder thickness. The slots are
+   0.1252 in, so the vane-to-slot clearance is 0.0004 in, a little under the model's 0.0005 in. At full protrusion,
+   0.257 in of each vane (64%) is still in its slot.
+9. **The bearings are sleeves, and the coupling hangs outboard.** Two flanged sleeve bushings in the end plates carry
    a 0.625 in shaft with 0.0015 in diametral clearance. Their centres are 1.580 in apart, and the inner magnet hub's
    centre is 2.035 in beyond the rear bushing. This is the sleeve option of [D16](decisions.md), and these lengths go
    into step 5 of the [order of work](#order-of-work).
-7. **The containment can's flat end is far too thin.** The end is 0.040 in thick, the same as the wall. The tube is
-   fine at 300 psig (9,300 psi hoop stress). The flat end isn't: the hand formulas give 209,306 psi at the edge if it's
-   held fixed and 345,355 psi at the centre if it's simply supported, about 7 and 11.5 times the yield of annealed 316
-   stainless. That is far above the strength of every can material on the list ([materials.md](materials.md))
-   (check). A flat end needs 0.106–0.136 in just to reach yield, before any safety factor. A hemispherical end of the
-   same 0.040 in would see 4,650 psi. There is 0.560 in of room between the inner hub and the can end, so a thicker
-   flat end can grow inwards. A domed end bulges outwards, where there is only 0.100 in before the outer hub, so it
-   needs a deeper outer hub ([Q28](open-questions.md)).
-8. **The coupling can't be checked yet.** The hubs are plain solids with no magnets drawn. The radial gap from the
-   inner hub to the outer hub's bore is 0.250 in (0.070 in inside the can and 0.140 in outside it), and the hubs
-   overlap axially for 1.150 in. Torque comes in step 6.
-9. **The motor is a NEMA 56C face motor.** The adapter has a 4.500 in pilot and a 5.875 in bolt circle, and the motor
-   shaft is 0.625 in, matching NEMA 56C (check). That is the standard motor of [D33](decisions.md).
-10. **The can space drains to both sides.** Two 0.125 in holes run from the space behind the rear end plate to the side
+10. **The containment can's flat end is far too thin.** The end is 0.040 in thick, the same as the wall. The tube is
+    fine at 300 psig (9,300 psi hoop stress). The flat end isn't: the hand formulas give 209,306 psi at the edge if
+    it's held fixed and 345,355 psi at the centre if it's simply supported, about 7 and 11.5 times the yield of
+    annealed 316 stainless. That is far above the strength of every can material on the list
+    ([materials.md](materials.md)) (check). A flat end needs 0.106–0.136 in just to reach yield, before any safety
+    factor. A hemispherical end of the same 0.040 in would see 4,650 psi. There is 0.560 in of room between the inner
+    hub and the can end, so a thicker flat end can grow inwards. A domed end bulges outwards, where there is only
+    0.100 in before the outer hub, so it needs a deeper outer hub ([Q28](open-questions.md)).
+11. **The coupling can't be checked yet.** The hubs are plain solids with no magnets drawn. The radial gap from the
+    inner hub to the outer hub's bore is 0.250 in (0.070 in inside the can and 0.140 in outside it), and the hubs
+    overlap axially for 1.150 in. Torque comes in step 6.
+12. **The motor is a NEMA 56C face motor.** The adapter has a 4.500 in pilot and a 5.875 in bolt circle, and the motor
+    shaft is 0.625 in, matching NEMA 56C (check). That is the standard motor of [D33](decisions.md).
+13. **The can space drains to both sides.** Two 0.125 in holes run from the space behind the rear end plate to the side
     passages, one on each side. With one side at outlet pressure, liquid flows from the outlet through the can space
     to the inlet. That cools the can and bushings but costs volumetric efficiency; the model treats the space as a
     dead end ([Q32](open-questions.md)).
-11. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its effect
+14. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its effect
     isn't modelled.
 
 ### For the team to fix in the CAD
 
-- **Front cover clash:** a 4.500 in diameter band on the cover sits inside the housing's 4.375 in bore, between
-  Y −1.640 and −1.452 in, 0.0625 in deep on the radius. It may be a groove drawn as a solid ring.
-- **Can end:** thicken it or dome it (point 7).
+- **Front cover clash:** still there on 2026-12-03. A 4.500 in diameter band on the cover sits inside the housing's
+  4.375 in bore, between Y −1.640 and −1.452 in, 0.0625 in deep on the radius. It may be a groove drawn as a solid
+  ring.
+- **Can end:** thicken it or dome it (point 10).
+- **Anti-rotation pin hole in the rear end plate:** drawn at the housing's press size; the tracker has a clearance
+  hole, which lets the cartridge come out on site (point 7).
+- **End-plate draft:** take it out for the bar-stock route, or add it to the three walls without it if the plates are
+  cast (point 5).
 - **Materials:** none is assigned to any part.
 - **Outer hub keyway:** the motor's 0.625 in shaft carries a 3/16 in key; the hub's bore needs a keyway and a set
   screw ([motor fit](#fit-on-the-teams-adapter)).
@@ -560,61 +674,30 @@ nothing about bushing running clearance, deflection or thermal growth.
 - **Not drawn:** magnets, O-rings and seals. The front cover and the can flange are bolted to the housing with no seal
   drawn at either joint.
 
-### Changes since the 2026-11-19 snapshot
-
-From the team's task tracker of 2026-12-03 ([references.md](references.md#received-2026-12-03)). No new STEP has
-come in, so none of this is measured yet. The next snapshot gets the same check.
-
-Done in Onshape:
-
-- **Anti-rotation pin** (2026-11-29): the pin, its press hole in the housing and its clearance hole in the rear end
-  plate.
-- **Vane thickness** (2026-11-30): 0.1248 in, so the slot becomes 0.1252 in, a result of tolerance stack S4. The
-  check above used 0.125 in for both.
-- **End-plate land** (2026-11-30): relief notches removed and the land cut from 60° to 50°, keeping the effective
-  sealing land the same ([Q36](open-questions.md)).
-- **Rotor hub ring dropped** (2026-11-30): Onshape wouldn't model its 0.0003 in step. To revisit only if needed.
-- **Materials** finalised for every part (2026-11-30), though the tracker doesn't say they are assigned in the
-  model ([materials.md](materials.md#teams-choices-2026-11-30)).
-
-Still to do, from the tracker:
-
-- Insert the cover O-ring (AS568-243) and the can O-ring from standard content, each mated into its groove.
-- Add the hub nut and washer, and a shoulder or spacer at Y 2.20 in ([Q35](open-questions.md)).
-- Cut the inner magnet hub's keyway, 0.125 in wide to Z 0.3175 in.
-- Change the motor adapter's full-thread depth from 0.68 to 0.64 in (fastener calculation).
-- Measure the cover's flange-to-spigot length (0.885 in expected, assumed in stack S5) and the rotor keyway depth
-  (0.719 in to the far side of the bore, on drawing R3-06).
-- Run interference detection with standard content included: only the intended press fits should show, and the
-  can screw heads should clear the outer magnet hub.
-- Get mass properties of every made part for the title blocks; the cam ring (1.0 lb) and rotor (1.1 lb) are
-  estimates.
-- The manufacturability changes in [process routes](manufacturing.md#process-routes): draft, parting lines,
-  fillets, chamfers and grooves.
-- Recheck displacement and flow if the chamber changes. The tracker has 0.795 in³/rev and 10.5 GPM, against the
-  0.754 in³/rev measured above ([Q33](open-questions.md)).
-
-Of the fixes listed above, the tracker covers the O-rings and the materials. It doesn't mention the front cover
-clash, the can end, the outer hub keyway or the motor model; the can now comes with the coupling
-([Q28](open-questions.md)), and the housing gets a lead-in chamfer at the front of its Ø4.375 in bore for the cover
-O-ring.
-
 ### How it was checked
 
-- **By hand:** swept volume 2 × 0.070 × 0.5788 × (π × 3.240 − 7 × 0.125) = 0.754 in³; hoop stress
-  300 × 1.240 / 0.040 = 9,300 psi; flat end with a fixed edge 3 × 300 × 1.220² / (4 × 0.040²) = 209,306 psi. All match
-  the script. `displacement.py` takes the ring as D_r + 2e = 3.240 in rather than the CAD's 3.246 in, so its swept
-  volume is very slightly low.
-- **With a second STEP reader:** text-to-cad's `cad` tool (2026-11-19) gave the same sizes and the same overlap
-  volumes. Both use the OpenCascade kernel, so this checks the script's logic, not the kernel.
+- **By hand:** swept volume 2 × 0.070 × 0.5788 × (π × 3.240 − 7 × 0.1248) = 0.754 in³; largest pocket opening
+  51.43° − 2 asin(0.1248 / (2 × 1.693)) = 47.2°, at the ring's largest radius 1.623 + 0.070 = 1.693 in; hoop stress
+  300 × 1.240 / 0.040 = 9,300 psi; flat end with a fixed edge 3 × 300 × 1.220² / (4 × 0.040²) = 209,306 psi. All
+  match the script. `displacement.py` takes the ring as D_r + 2e = 3.240 in rather than the CAD's 3.246 in, so its
+  swept volume is very slightly low.
+- **Against the first version of the script:** the ports and grooves are now read at the sealing face so that draft
+  can't move them. Run on the 2026-11-19 file, this gives the same ports, lands, groove arcs and breaks as the first
+  version of the script did, and also finds the relief notches at the port ends, which the first version missed.
+- **With a second STEP reader:** text-to-cad's `cad` tool gave the same sizes and the same overlap volumes on
+  2026-11-19, and on 2026-12-03 its interference check found the same overlapping pairs as the table above, apart
+  from the motor ([running motion](#running-motion)). Both use the OpenCascade kernel, so this checks the script's
+  logic, not the kernel.
 - **Built into the script:** it stops with an error if the rotor isn't 3.1 in, if the end plates don't close the ring
-  faces, if the ports don't follow the ring bore, or if the two end plates are ported differently.
+  faces, if the ports don't follow the ring bore, if the two end plates are ported or drafted differently, or if a
+  dowel sits differently in the same part.
 - **Validation:** none yet. The can formulas are to be checked against Roark.
 
 ### Not checked
 
 - Which port is the inlet and which way the rotor turns ([Q34](open-questions.md)).
-- Tolerances and surface finish: a STEP file has none, so the 0.0006 in gaps are nominal.
+- Tolerances and surface finish: a STEP file has none, so the 0.0006 in gaps and the dowel fits are nominal.
+- Which end-plate features are cast and which are machined.
 - The can by FEA (step 8). The real edge of the can end lies between the two plate cases above.
 - The front cover, housing and bolts at 300 psig.
 - Magnet torque (step 6).
@@ -642,7 +725,7 @@ the cost difference of the non-circular ring at 7,000/yr (see [manufacturing.md]
 ## Bearing trade study
 
 Decision [D16](decisions.md) is open. Liquid R-134a (0.11–0.29 cSt) gives almost no lubricating film, so the bearing
-choice largely sets wear life. The team's CAD of 2026-11-19 uses two flanged sleeve bushings
+choice largely sets wear life. The team's CAD of 2026-12-03 uses two flanged sleeve bushings
 ([CAD check](#cad-check)).
 
 | Factor | Product-lubricated sleeve (carbon-graphite or SiC) | Rolling-element (hybrid ceramic) |
@@ -694,7 +777,7 @@ housing closes the pressure boundary, so the pump has no shaft seal.
 | Magnets | Neodymium magnets lose strength when hot, so the grade is checked against the hottest liquid. The inner rotor's magnets are encapsulated so refrigerant and oil never touch them. |
 | Service | The motor changes on site without opening the refrigerant circuit ([serviceability.md](serviceability.md)). |
 
-The team's CAD of 2026-11-19 has a NEMA 56C face motor, a 0.040 in can with a flat end that is too thin for 300 psig,
+The team's CAD of 2026-12-03 has a NEMA 56C face motor, a 0.040 in can with a flat end that is too thin for 300 psig,
 and no magnets drawn yet ([CAD check](#cad-check)).
 
 The team's spec for the coupling vendor (tracker, 2026-12-03; team's figures, not reproduced): slip torque at least
@@ -745,7 +828,8 @@ What it means:
 #### Fit on the team's adapter
 
 WEG's STEP of the 00236ET3E56C-S ([references.md](references.md#vendor-cad)) is placed on the adapter of the team's
-CAD of 2026-11-19 in place of the placeholder block, by its pilot and mounting face, feet down. Measured by
+CAD of 2026-12-03 in place of the placeholder block, by its pilot and mounting face, feet down (the same result as on
+the CAD of 2026-11-19). Measured by
 [cad/models/motor_fit.py](../cad/models/motor_fit.py) (`cad run cad/models/motor_fit.py --check`), with an exact
 interference check of the whole assembly:
 
