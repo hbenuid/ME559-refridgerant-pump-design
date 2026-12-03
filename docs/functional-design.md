@@ -121,11 +121,11 @@ with an industry-standard option, is in [D6](decisions.md#d6-tooling).
 | Step | Work | Uses | Status |
 |---|---|---|---|
 | 1 | Ideal flow (Level 0) | — | Done |
-| 2 | Vane-pocket model (Level 1). Add the balanced layout, then choose the layout ([D7](decisions.md)) | Step 1 | Single-lobe done; balanced layout next |
+| 2 | Vane-pocket model (Level 1). Add the balanced layout, then choose the layout ([D7](decisions.md)) | Step 1 | Single-lobe done; layout chosen single-lobe in [D36](decisions.md), so the balanced layout isn't modelled |
 | 3 | Vane forces and wear (Level 2): fix the lift-off ([Q30](open-questions.md)), then PV and wear life | Step 2 | Started |
 | 4 | Port pressure drop, by hand ([Q29](open-questions.md)) | Flow from step 2 | Not started |
-| 5 | Bearing load and life ([D16](decisions.md), [bearing trade](#bearing-trade-study)) | Side load from steps 2–3 | Not started |
-| 6 | Magnetic coupling: start-up torque at −20 °F, breakaway torque, and eddy-current heat if the can is metal ([Q28](open-questions.md), [Q22](open-questions.md)) | Torque from steps 2–3 | Not started |
+| 5 | Bearing load and life ([D16](decisions.md), [bearing trade](#bearing-trade-study)) | Side load from steps 2–3 | Not started here. The team has bushing PV estimates ([bearing trade](#bearing-trade-study)) |
+| 6 | Magnetic coupling: start-up torque at −20 °F, breakaway torque, and eddy-current heat if the can is metal ([Q28](open-questions.md), [Q22](open-questions.md)) | Torque from steps 2–3 | Not started here. The team has a slip torque spec ([magnetic drive](#magnetic-drive)) |
 | 7 | Relief valve set point and size, by hand ([Q27](open-questions.md)) | Flow from step 2, [calcs/pressure_cases.py](../calcs/pressure_cases.py) | Not started |
 | 8 | FEA (Level 3) | Final part shapes and sizes from steps 2–7 | Planned |
 | 9 | CFD (Level 4) | Only if a step above can't answer a question | — |
@@ -560,6 +560,45 @@ nothing about bushing running clearance, deflection or thermal growth.
 - **Not drawn:** magnets, O-rings and seals. The front cover and the can flange are bolted to the housing with no seal
   drawn at either joint.
 
+### Changes since the 2026-11-19 snapshot
+
+From the team's task tracker of 2026-12-03 ([references.md](references.md#received-2026-12-03)). No new STEP has
+come in, so none of this is measured yet. The next snapshot gets the same check.
+
+Done in Onshape:
+
+- **Anti-rotation pin** (2026-11-29): the pin, its press hole in the housing and its clearance hole in the rear end
+  plate.
+- **Vane thickness** (2026-11-30): 0.1248 in, so the slot becomes 0.1252 in, a result of tolerance stack S4. The
+  check above used 0.125 in for both.
+- **End-plate land** (2026-11-30): relief notches removed and the land cut from 60° to 50°, keeping the effective
+  sealing land the same ([Q36](open-questions.md)).
+- **Rotor hub ring dropped** (2026-11-30): Onshape wouldn't model its 0.0003 in step. To revisit only if needed.
+- **Materials** finalised for every part (2026-11-30), though the tracker doesn't say they are assigned in the
+  model ([materials.md](materials.md#teams-choices-2026-11-30)).
+
+Still to do, from the tracker:
+
+- Insert the cover O-ring (AS568-243) and the can O-ring from standard content, each mated into its groove.
+- Add the hub nut and washer, and a shoulder or spacer at Y 2.20 in ([Q35](open-questions.md)).
+- Cut the inner magnet hub's keyway, 0.125 in wide to Z 0.3175 in.
+- Change the motor adapter's full-thread depth from 0.68 to 0.64 in (fastener calculation).
+- Measure the cover's flange-to-spigot length (0.885 in expected, assumed in stack S5) and the rotor keyway depth
+  (0.719 in to the far side of the bore, on drawing R3-06).
+- Run interference detection with standard content included: only the intended press fits should show, and the
+  can screw heads should clear the outer magnet hub.
+- Get mass properties of every made part for the title blocks; the cam ring (1.0 lb) and rotor (1.1 lb) are
+  estimates.
+- The manufacturability changes in [process routes](manufacturing.md#process-routes): draft, parting lines,
+  fillets, chamfers and grooves.
+- Recheck displacement and flow if the chamber changes. The tracker has 0.795 in³/rev and 10.5 GPM, against the
+  0.754 in³/rev measured above ([Q33](open-questions.md)).
+
+Of the fixes listed above, the tracker covers the O-rings and the materials. It doesn't mention the front cover
+clash, the can end, the outer hub keyway or the motor model; the can now comes with the coupling
+([Q28](open-questions.md)), and the housing gets a lead-in chamfer at the front of its Ø4.375 in bore for the cover
+O-ring.
+
 ### How it was checked
 
 - **By hand:** swept volume 2 × 0.070 × 0.5788 × (π × 3.240 − 7 × 0.125) = 0.754 in³; hoop stress
@@ -582,7 +621,8 @@ nothing about bushing running clearance, deflection or thermal growth.
 
 ## Vane layout trade study
 
-Decision [D7](decisions.md) is open. The team's CAD of 2026-11-19 is single-lobe ([CAD check](#cad-check)).
+Settled on 2026-12-03: single-lobe ([D36](decisions.md), which settles [D7](decisions.md)). The team's CAD, process
+plans and drawings are all single-lobe ([CAD check](#cad-check)). The table stays as the record of the trade.
 
 | Factor | Single-lobe (eccentric round ring) | Balanced double-lobe (elliptical cam ring) |
 |---|---|---|
@@ -617,6 +657,24 @@ choice largely sets wear life. The team's CAD of 2026-11-19 uses two flanged sle
 | Cost | Low: pressed bushings. | Higher: hybrid ceramic bearings are premium parts. |
 | Serviceability | Can be built into the replaceable cartridge, or pressed in and out. | Standard catalogue parts, easy to stock and swap. |
 
+**Team's working choice (2026-12-03).** Two flanged carbon-graphite sleeve bushings, pressed into the end plates
+and finish-bored after pressing, running on a 17-4PH shaft with an HVOF WC-Co coating. The rear bushing's flange is
+the shaft's thrust face. The team puts the bushing PV at about 80,000–85,000 psi·ft/min and is getting supplier
+ratings (tracker; team's figures, not reproduced). D16 stays open until that is checked.
+
+**Team notes on the bearings** ([references.md](references.md#received-2026-12-03)):
+
+- **Alignment.** The two bearings sit close together (1.580 in between centres in the CAD), so a small offset between
+  their bores is a large angle. Each bearing type allows a different misalignment, and that sets how tightly the
+  two bores are aligned. The bores are in separate end plates doweled to the cam ring, so the dowels and the
+  [tolerance stacks](manufacturing.md#tolerance-analysis) (S3) carry it.
+- **Load and speed.** Size the bearings for radial load and speed: for a sleeve, its PV.
+- **Axial location.** Fix the shaft axially at one bearing and let it float at the other; pressure on both sides
+  can centre a floating shaft. A spring at the floating bearing gives it travel, so the question is how much travel
+  it needs. The team's design has one thrust face, on the rear flange ([Q35](open-questions.md)).
+- **Thermal growth.** The rotor and shaft grow and shrink with temperature, but the notes rate this as less
+  important for this assignment than tolerances.
+
 To research: refrigerant-lubricated bearings in oil-free refrigeration compressors, and carbon-graphite bushing PV
 data from suppliers.
 
@@ -638,6 +696,12 @@ housing closes the pressure boundary, so the pump has no shaft seal.
 
 The team's CAD of 2026-11-19 has a NEMA 56C face motor, a 0.040 in can with a flat end that is too thin for 300 psig,
 and no magnets drawn yet ([CAD check](#cad-check)).
+
+The team's spec for the coupling vendor (tracker, 2026-12-03; team's figures, not reproduced): slip torque at least
+60 in·lbf with a soft starter, or at least 90 in·lbf starting direct on line; a 316L can rated at least 300 psig at
+150 °F and to UL 207 ([Q7](open-questions.md), [Q28](open-questions.md)); the can's seal diameter to confirm. For
+scale, the model's highest running peak at the CAD size is 23.9 in·lbf and the motor gives about 36 in·lbf at full
+load ([motor](#motor)), so the spec is set by starting, not running.
 
 ### Motor
 
@@ -666,7 +730,8 @@ What it means:
 
 1. **2 hp has margin for what the model leaves out.** The model has no bushing friction, no eddy-current loss in a
    metal can ([Q28](open-questions.md)) and no start-up. At 65% load the motor can take those. A 1.5 hp motor would
-   already be at 87% on the modelled losses alone.
+   already be at 87% on the modelled losses alone. The team's tracker puts it at 92% (2026-12-03; team's figure, not
+   reproduced), and has the team still to confirm the 2 hp motor.
 2. **Steel vanes with the outlet feed set the motor size.** Light vanes or the switching feed bring the pump down to
    0.81 hp, 40% of the motor ([Q30](open-questions.md)).
 3. **The motor is oversized if the pump shrinks.** At the smallest sizes a 2 hp motor runs at 10–41% load, where
@@ -710,7 +775,8 @@ What it means:
    room to move the hub toward the motor (check).
 5. **The screws can't bottom out.** They reach 0.500 in into holes drilled 0.866 in deep. 0.500 in is 1.33 times the
    screw diameter, which is enough for steel and short of the 1.5 times often used for cast iron (check the motor's
-   end bell material and thread depth).
+   end bell material and thread depth). The team's fastener calculation flags the same joint and needs the motor
+   drawing to clear it (tracker, 2026-12-03).
 6. **The pump can't stand on the motor's feet.** The housing and the adapter flange reach 3.875 in below the shaft
    axis, 0.374 in below the bottom of the feet. On a flat base the pump would hit first. It needs a spacer of at
    least 3/8 in under the motor feet, or a foot on the pump itself ([Q15](open-questions.md)).
@@ -752,7 +818,7 @@ parts ([materials.md](materials.md#fatigue)).
 
 | Part | Cyclic load | Likely crack site |
 |---|---|---|
-| Shaft | Rotating bending from the hydraulic side load (single-lobe) and coupling magnetic pull. Torque ripple at z per rev. | Shoulders, keyway, magnet-rotor fit |
+| Shaft | Rotating bending from the hydraulic side load (single-lobe) and coupling magnetic pull. Torque ripple at z per rev. The team's Goodman check gives a factor of 4.7, to redo if any shaft diameter or fillet changes (tracker, 2026-12-03; not reproduced). | Shoulders (team: fillets r ≥ 0.03 in), keyway, magnet-rotor fit |
 | Vanes | Bending from Δp across the vane as it crosses the sealing arcs, tip contact load, centrifugal load. 1 or 2 cycles per rev. | Where the vane leaves the slot |
 | Rotor | Vanes load the slot walls each rev. | Slot root corners |
 | Cam ring | Vane tips pass 6.5–8.6 × 10¹⁰ times (6–8 vanes): contact (surface) fatigue | Ring bore surface (pitting, spalling) |
@@ -765,7 +831,9 @@ parts ([materials.md](materials.md#fatigue)).
 
 From the teammates' *Formulas and Calculations* (2026-11-05, [references.md](references.md#team-notes)), with numbers
 from [calcs/vane_kinematics.py](../calcs/vane_kinematics.py). The 3.22 in cam bore is illustrative (a round ring with
-e = 0.06 in); the layout and vane count are still open ([D7](decisions.md)).
+e = 0.06 in). The layout is now single-lobe ([D36](decisions.md)), and the team's CAD has 7 vanes and a 3.246 in bore
+([CAD check](#cad-check)). The team's tracker (2026-12-03) puts the peak vane tip PV at about 332,000 psi·ft/min
+(team's figure, not reproduced), with supplier ratings for the carbon vanes still to get.
 
 | Diameter | D (in) | Surface speed (ft/min) | Surface speed (m/s) | Centripetal acceleration (g) |
 |---|---|---|---|---|

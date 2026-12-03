@@ -63,7 +63,7 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [calcs/](calcs/) | Python calculations, run with uv (below). Every number in the docs should trace back to a script here |
 | [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/` |
 | [data/granta/](data/granta/) | Granta EduPack Pass/Fail tables, one per selection project ([materials.md](docs/materials.md#selection-in-granta)) |
-| [notes/](notes/) | Teammates' notes as received (Word). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
+| [notes/](notes/) | Teammates' notes as received (Word, PDF) and dated snapshots of the team task tracker (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
 | [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), and `drawings/` review PDFs, all from text-to-cad. `vendor/` holds makers' STEPs of purchased parts, as received |
 
 CAD lives in Onshape (link TBD) and Onshape is the master. STEP and PDF snapshots go in `cad/`. Design studies, FEA

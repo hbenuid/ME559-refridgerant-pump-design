@@ -97,8 +97,11 @@ load, so every value here is to check against the makers' data sheets. Used for 
 
 ## Team notes
 
-Word documents from teammates, received 2026-11-05 and kept as-is in [notes/](../notes/). Their numbers are
-reproduced in [calcs/pressure_cases.py](../calcs/pressure_cases.py) and
+Teammates' notes, kept as received in [notes/](../notes/).
+
+### Received 2026-11-05
+
+Word documents. Their numbers are reproduced in [calcs/pressure_cases.py](../calcs/pressure_cases.py) and
 [calcs/vane_kinematics.py](../calcs/vane_kinematics.py).
 
 - *Formulas and Calculations* ([notes/formulas-and-calculations.docx](../notes/formulas-and-calculations.docx)):
@@ -114,6 +117,52 @@ reproduced in [calcs/pressure_cases.py](../calcs/pressure_cases.py) and
   range (−20 °F to 50 °F at the inlet), outlet temperature rise, and the 263 psig idle pressure behind the 300 psig
   rating. Used in [requirements.md](requirements.md#real-fluid-check) and
   [D32](decisions.md#d32-design-pressure-300-psig-from-the-idle-case).
+
+### Received 2026-12-03
+
+Three PDFs and the team's task tracker. The PDFs are the teammates' own notes, not course guidance. None of their
+numbers is reproduced in `calcs/` yet; the docs mark them as the team's.
+
+- *Bearings and Rotor Notes* ([notes/bearings-and-rotor-notes.pdf](../notes/bearings-and-rotor-notes.pdf)), one
+  page: tolerance the rotor so it never touches the ring; align the two bearings closely, since they sit close
+  together; size bearings for radial load and speed; fix the shaft axially at one bearing and let it float at the
+  other, with spring travel if needed; thermal expansion and thermal analysis matter less for this assignment than
+  tolerances; true position needs basic dimensions tied to a datum. Used in the
+  [bearing trade study](functional-design.md#bearing-trade-study), [Q35](open-questions.md) and
+  [manufacturing.md](manufacturing.md#drawing-practice-team-notes).
+- *Notes from Class* ([notes/notes-from-class.pdf](../notes/notes-from-class.pdf)), one page: drawing practice
+  (casting tolerance charts, an 8-sheet drawing for injection-molded parts and the same for investment-cast parts,
+  datums, radiused corners, continuous features, no ambiguity, "double dimensioning?", the envelope rule and
+  flatness, thermal expansion), a tolerance analysis spreadsheet that checks whether parts collide, the "SKF blue
+  book", and tight tolerances on dowel pins. Used in
+  [manufacturing.md](manufacturing.md#drawing-practice-team-notes).
+- *Manufacturing Processes and Materials* ([notes/manufacturing-processes.pdf](../notes/manufacturing-processes.pdf)),
+  received as "FINAL_ Manufacturing Processes": for 01 Housing, 02 Front Cover and 03/05 End Plates, the function,
+  process route, rejected alternatives and material, plus CAD changes still to make on the end plates. The "Why is
+  Route 1 better" line under the end plates is blank, and page 3 is empty. Used in
+  [manufacturing.md](manufacturing.md#process-routes) and [materials.md](materials.md#teams-choices-2026-11-30).
+- *R3 Vane Pump – Team Task Tracker*, snapshot of 2026-12-03
+  ([notes/team-task-tracker-2026-12-03.xlsx](../notes/team-task-tracker-2026-12-03.xlsx)): 77 tasks in ten groups,
+  13 marked done, each with notes and sometimes an owner. The changelog sheet is empty. Two drawings (R3-04 cam ring
+  and R3-06 rotor) are noted "Done Dec 1" but not ticked. Used across the docs: changes since the
+  [CAD check](functional-design.md#changes-since-the-2026-11-19-snapshot), the
+  [team's materials](materials.md#teams-choices-2026-11-30), [process routes](manufacturing.md#process-routes),
+  [tolerance analysis](manufacturing.md#tolerance-analysis), the [drawing plan](manufacturing.md#teams-drawing-plan),
+  [economics.md](economics.md#cost-model-structure), [D36](decisions.md), and
+  [Q2, Q7, Q14, Q27, Q28, Q31, Q33 and Q35–Q39](open-questions.md).
+
+### Team files not in the repo
+
+The tracker cites these. They aren't available to the repo (2026-12-03), so their results are quoted from the
+tracker and marked as the team's.
+
+- *R3_Tolerance_Analysis.xlsx*: stacks S1–S8, one sheet per stack.
+- The tolerance analysis document, first version 2026-12-01.
+- The GD&T evaluation workbook, first pass 2026-11-30.
+- Drawings R3-04 Cam Ring and R3-06 Rotor, Rev A reference PDFs, 2026-12-01.
+- The fastener and thread calculations.
+- The shaft fatigue (Goodman) check.
+- The part cost estimates and unit cost summary.
 
 ## Team CAD
 
@@ -149,6 +198,15 @@ Makers' models of purchased parts, kept as received in [cad/vendor/](../cad/vend
   Component failure-rate models for the MTBF prediction ([D12](decisions.md)). Overview:
   <https://reliabilityeducation.com/intro-nswc.html>
 - ISO 281, *Rolling bearings: Dynamic load ratings and rating life*. Defines L10.
+- The "SKF blue book", named in the team's class notes ([team notes](#received-2026-12-03)): an SKF bearing
+  catalogue. Which book and edition is to check. For bearing misalignment limits and axial location (fixed and
+  floating bearings).
+- Standards and specs named in the team's notes and tracker ([team notes](#received-2026-12-03)), none checked
+  yet: ASME Y14.5-2018 (dimensioning and tolerancing, the team's drawing standard); EN 1563 (ductile iron,
+  EN-GJS-350-22-LT); ASTM A48 (gray iron, Class 40) and Dura-Bar G2 (continuous-cast gray iron bar); ASTM A536
+  (ductile iron, no low-temperature impact grade); AMS 2759/6 (gas nitriding, rotor); SAE J1926-1 (straight-thread
+  O-ring ports); AS568 (O-ring sizes); Parker O-Ring Handbook ORD 5700 (groove sizes); UL 207 (refrigerant-containing
+  components, strength test).
 - API Standard 610, *Centrifugal Pumps for Petroleum, Petrochemical and Natural Gas Industries*. Minimum bearing L10
   of 25,000 h at rated conditions and 16,000 h at maximum loads. Taken from secondary sources so far (e.g.
   <https://www.reliableplant.com/Articles/Print/22602>); check the standard text.
