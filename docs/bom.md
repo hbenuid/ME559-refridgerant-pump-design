@@ -1,0 +1,176 @@
+# Bill of materials
+
+The BOM for the assembly drawing R3-00, in the drawing's format: item number, part number, description and quantity.
+It goes in the upper-left corner of the sheet, with the item numbers as balloons on the exploded view
+([final deliverables](requirements.md#final-deliverables)).
+
+[calcs/bom.py](../calcs/bom.py) builds it from the team's locked CAD of 2026-12-08 ([D45](decisions.md)). The script
+counts each part in the STEP and stops if a part in the file has no row, so the BOM can't miss a part. First written
+2026-12-08.
+
+- **Part numbers** are the team's R3-xx, after the Onshape part names. Bought parts, fasteners and consumables carry
+  on from R3-16 ([D46](decisions.md)).
+- **Descriptions** give the material and process chosen in [D37–D44](decisions.md) for the parts we make. Bought parts
+  get the maker's part number where one is chosen. Fasteners get their standard designation and torque
+  ([D20](decisions.md)).
+- **Screws** are alloy steel ASTM A574, black oxide ([D47](decisions.md)).
+- **Onshape is the master.** The drawing's BOM table fills itself from each part's *Part number* and *Description*
+  properties. The team enters the values below in Onshape. The four rows not in the model (items 23 to 26) are added
+  to the table by hand. The extra 4 screws of item 22 are added too, unless the team draws them.
+
+## BOM
+
+From `uv run calcs/bom.py`. The CAD has 22 distinct parts, 43 in all, and every one has a row.
+
+| ITEM NO. | PART NUMBER | DESCRIPTION | QTY. |
+|---|---|---|---|
+| 1 | R3-01 | Housing. Ductile iron ASTM A536 60-40-18, green-sand cast, machined | 1 |
+| 2 | R3-02 | Front cover. Ductile iron ASTM A536 60-40-18, green-sand cast, machined | 1 |
+| 3 | R3-03 | Front end plate. Gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal), machined, sealing face lapped | 1 |
+| 4 | R3-04 | Cam ring. Gray iron ASTM A48 Class 40, continuous-cast bar, bored and honed | 1 |
+| 5 | R3-05 | Rear end plate. Gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal), machined, sealing face lapped | 1 |
+| 6 | R3-06 | Rotor. AISI 4140 quenched and tempered, slots wire EDM, gas nitrided to AMS 2759/6, ground | 1 |
+| 7 | R3-07 | Vane. Antimony-impregnated carbon-graphite, molded and ground | 7 |
+| 8 | R3-08 | Shaft. 17-4PH stainless (UNS S17400) H1025, turned and ground, HVOF WC-Co on the journals | 1 |
+| 9 | R3-09 | Bushing. Antimony-impregnated carbon-graphite, pressed in and finish-bored | 2 |
+| 10 | R3-10 | Inner magnet hub, magnets encapsulated. Bought with the magnetic coupling | 1 |
+| 11 | R3-11 | Containment can, 316L, rated 300 psig at 150 °F, UL 207. Bought with the magnetic coupling | 1 |
+| 12 | R3-12 | Outer magnet hub, 3/16 keyway and set screw for the motor shaft. Bought with the magnetic coupling | 1 |
+| 13 | R3-13 | Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast, machined | 1 |
+| 14 | R3-14 | Motor. WEG 00236ET3E56C-S: 2 hp, 2-pole, 3-phase, TEFC, NEMA 56C face | 1 |
+| 15 | R3-15a | Rotor key. Square key 3/16 x 3/16 x 1/2, round ends, from key stock | 1 |
+| 16 | R3-15b | Hub key. Square key 1/8 x 1/8 x 1, round ends, from key stock | 1 |
+| 17 | R3-16 | Dowel pin 3/16 x 1-1/2, hardened and ground, alloy steel, ASME B18.8.2 | 2 |
+| 18 | R3-17 | Dowel pin 3/16 x 1/2, hardened and ground, alloy steel, ASME B18.8.2 | 1 |
+| 19 | R3-18 | O-ring AS568-243 (4.109 ID x 0.139 CS), front cover | 1 |
+| 20 | R3-19 | Socket head cap screw 1/4-20 UNC-3A x 1/2, ASTM A574, black oxide. Torque 165 in·lbf (14 ft·lbf) | 6 |
+| 21 | R3-20 | Low-head socket head cap screw 5/16-18 UNC-3A x 1-1/4, alloy steel, black oxide. Torque 345 in·lbf (29 ft·lbf) | 6 |
+| 22 | R3-21 | Socket head cap screw 3/8-16 UNC-3A x 1, ASTM A574, black oxide. Torque 610 in·lbf (51 ft·lbf) | 8 |
+| 23 | R3-22 | O-ring, containment can seal. Size and compound per the can maker | 1 |
+| 24 | R3-23 | Hex jam nut 3/8-24 UNF, inner magnet hub | 1 |
+| 25 | R3-24 | Flat washer 3/8 SAE (ASME B18.22.1 Type A narrow), inner magnet hub | 1 |
+| 26 | R3-25 | Assembly oil, POE refrigeration oil ISO VG 32. Thin coat on O-rings, vanes, rotor slots, bushings and journals at assembly | A/R |
+
+A/R: as required.
+
+### Rows not in the CAD
+
+The locked CAD leaves these out. They are listed because the pump can't be assembled without them. They get a
+balloon only if the team draws them. Until then they stay on the
+[known issues](functional-design.md#known-issues-in-the-locked-design).
+
+| Item | Part number | What |
+|---|---|---|
+| 22 | R3-21 | 4 drawn (housing to adapter); 4 not drawn (adapter to motor) |
+| 23 | R3-22 | Not drawn, and no groove for it in the housing or the can |
+| 24 | R3-23 | Not drawn |
+| 25 | R3-24 | Not drawn |
+| 26 | R3-25 | Consumable |
+
+## Screw torques
+
+Every screw is torqued to a preload of 75% of its proof load, the usual target for a joint that is taken apart and
+reused (Shigley Eq. 8-31). The pump is opened for service, so that applies. Torque is T = K × F × d with K = 0.20 for
+as-received oiled threads (Shigley Eq. 8-27). For A574 the proof stress is 140,000 psi and the minimum tensile
+strength 180,000 psi, up to 1/2 in (Fastenal's table, check against A574).
+
+Two checks follow, because every screw threads into cast iron:
+
+- **Stripping.** The iron's threads must hold more than the screw can carry, so a screw tightened too hard breaks
+  instead of stripping a casting. The shear area of the tapped thread follows FED-STD-H28 (as in Machinery's
+  Handbook), with the thread limits of a class 3A screw in a class 2B hole. The iron's shear strength is taken as
+  0.9 × tensile for ductile iron (Ductile Iron Society) and 40/31 × tensile for gray iron (Shigley Table A-24). Both
+  ratios are typical values, not spec minimums (check).
+- **Joint separation at 300 psig** ([D32](decisions.md)). The pressure on the sealed area, shared by the screws, is
+  set against the preload. All of the pressure load is put on the screws, which overstates it.
+
+From `uv run calcs/bom.py`:
+
+| Screw | Through | Threads into | Iron's shear strength, psi | Thread engaged, in | Stress area, in² | Preload, lbf | Torque | Strip load / screw breaking load | Preload / pressure load per screw |
+|---|---|---|---|---|---|---|---|---|---|
+| Socket head cap screw 1/4-20 x 0.5 | 11 Containment CAN | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.400 | 0.0318 | 3,341 | 165 in·lbf (14 ft·lbf) | 11,904 / 5,728 = 2.08 | 6.5 (516 lbf each) |
+| Socket head cap screw 3/8-16 x 1 | 01 Housing | 13 Motor Adapter (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
+| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.490 | 0.0524 | 5,505 | 345 in·lbf (29 ft·lbf) | 18,427 / 9,437 = 1.95 | 7.3 (752 lbf each) |
+| Motor screws (not in CAD) | 13 Motor Adapter | 14 Motor (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
+
+The front cover is sealed at the housing bore, Ø4.375 in (15.03 in²). The can's seal isn't drawn, so the area inside
+its bolt circle, Ø3.626 in (10.32 in²), is used as an upper bound.
+
+What it means:
+
+- **The screw sizes suit their loads.** At 300 psig each cover screw carries 752 lbf and each can screw 516 lbf, about
+  a seventh and a sixth of their preload. The joints stay closed with a wide margin.
+- **No casting strips before its screw breaks.** The margin is smallest for the 3/8-16 screws in gray iron (the
+  adapter, and probably the motor's end shield), at 1.17. Both have only 0.500 in of thread. That is still above 1,
+  but it rests on a typical shear strength, so it is the first number to confirm.
+- **The 5/16-18 screws have low heads.** A low head may be rated below a full A574 head. If the maker's rating is
+  lower, cut the 345 in·lbf in proportion (check).
+- **Not checked:** the pressure under the screw heads on the iron (no washers are used), and the motor's end-shield
+  material, taken as gray iron like the adapter (check).
+- **Validation:** none yet. Compare with a maker's torque chart for A574 screws, and with the team's own fastener
+  calculations when they reach the repo ([references.md](references.md#team-files-not-in-the-repo)).
+
+### Motor screw length
+
+The motor screws aren't drawn, so the script picks their length. It takes the shortest standard screw whose thread in
+the motor passes the strip check and stays clear of the last 5 threads of the motor's 0.866 in drilled hole. Those
+last threads are incomplete because of the tap's chamfer. The hole's depth was measured on WEG's STEP
+([motor fit](functional-design.md#fit-on-the-teams-adapter)).
+
+| Screw length, in | Thread in the motor, in | Strip load / screw breaking load | Within the full thread |
+|---|---|---|---|
+| 3/4 | 0.250 | 0.59 | yes |
+| 7/8 | 0.375 | 0.88 | yes |
+| 1 | 0.500 | 1.17 | yes |
+
+The adapter's motor flange is 0.500 in thick, which leaves 0.553 in of full thread. 3/8-16 × 1 is the same screw as
+the housing-to-adapter joint, so both share item 22.
+
+## Hub nut and washer
+
+Nothing holds the inner magnet hub on the shaft in the CAD. The tracker has a hub nut and washer as an open item
+([Q35](open-questions.md)). The shaft ends in 0.350 in of 3/8-24 thread, from Y 3.480 to 3.830 in, just behind the
+hub's end face at Y 3.450 in.
+
+| Stack on the hub face | Height, in | Fits the thread | Thread left beyond the nut, in |
+|---|---|---|---|
+| SAE washer + jam nut | 0.307 | yes | +0.073 |
+| SAE washer + full hex nut | 0.417 | no | -0.037 |
+
+Heights are the largest allowed (ASME B18.2.2 and B18.22.1, check). A full nut would hang off the end of the thread,
+so the BOM takes a jam nut. The shaft end is 0.180 in from the inside of the can's end, so the nut clears the can.
+
+The nut sits in liquid R-134a inside the can. How it is locked, and so its torque, are still open
+([Q21](open-questions.md), [Q35](open-questions.md)). Mechanical locking is preferred to thread locker inside the
+housing. Until that's settled, item 24 has no torque.
+
+## Consumables
+
+| Item | Consumable | Where | Why |
+|---|---|---|---|
+| 26 | POE refrigeration oil, ISO VG 32 | A thin coat on the O-rings, vanes, rotor slots, bushings and shaft journals at assembly | Wets the parts that would otherwise run dry on the first turn. POE is the oil used with R-134a, and the team expects to add a lubricant ([Q3](open-questions.md)). Grade to confirm (check). |
+
+No thread locker and no grease. The screws outside the housing are held by their preload. Inside, the hub nut is to
+be locked mechanically ([Q21](open-questions.md)). Grease could wash out into the refrigerant.
+
+## Still open in the BOM
+
+| Item | What's missing | Where it's tracked |
+|---|---|---|
+| 10, 11, 12 | Coupling maker and part numbers | [D33](decisions.md), [Q28](open-questions.md) |
+| 15, 16 | Key material: 1018 or 316 key stock, both read in Granta but not chosen | [materials.md](materials.md#standard-parts-in-granta-reference-only) |
+| 19, 23 | O-ring compound (EPDM or HNBR); can O-ring size | [Q37](open-questions.md), [Q28](open-questions.md) |
+| 24, 25 | Hub nut locking, material and torque | [Q21](open-questions.md), [Q35](open-questions.md) |
+| 26 | Whether oil goes in, and its grade | [Q3](open-questions.md), [Q21](open-questions.md) |
+| 20, 21, 22 | A574 values, iron shear strengths and the low-head rating | Marked (check) above |
+
+## How it was checked
+
+- **By hand**, for the 1/4-20 can screw: stress area π/4 × (0.250 − 0.9743/20)² = 0.0318 in²; preload 0.75 × 0.0318
+  × 140,000 = 3,341 lbf; torque 0.20 × 3,341 × 0.250 = 167 in·lbf, rounded to 165. Strip area π × 20 × 0.400 ×
+  0.2419 × (1/40 + 0.57735 × (0.2419 − 0.2224)) = 0.2204 in², × 54,000 psi = 11,904 lbf. Cover load 300 × 15.03 / 6 =
+  752 lbf. All match the script.
+- **Built into the script:** it stops if a part in the CAD has no BOM row, if a row names a part that isn't in the
+  CAD, or if no standard motor screw length passes.
+- **Measured from the CAD:** keys 0.1874 × 0.1874 × 0.500 in and 0.1250 × 0.1250 × 1.000 in. Those are standard
+  3/16 in and 1/8 in keys, the sizes for the 0.625 in and 0.500 in shaft steps they sit on (ANSI B17.1, check).
