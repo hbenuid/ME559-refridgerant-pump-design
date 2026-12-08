@@ -153,6 +153,14 @@ installed on one team member's machine only, not for the whole team.
 
 Onshape stays the master. A study chosen here goes back to the team for Onshape, and the next snapshot is checked.
 
+Update (2026-12-08): OpenFOAM v2606 runs step 9 (CFD) from the command line, as proposed above. It is the macOS
+build from [openfoam-app](https://github.com/gerlero/openfoam-app), installed with Homebrew
+(`brew install --cask gerlero/openfoam/openfoam`) on one team member's machine only. A study is a script,
+`calcs/cfd_<topic>.py`, that builds the case from the team's STEP, meshes it with snappyHexMesh, solves it and prints
+Markdown tables. The case and raw results go in `tmp/` (ignored), and the pictures in `docs/figures/cfd/`. PyVista
+joined the uv environment to draw them. The first study is the
+[port passages](functional-design.md#cfd-port-passages).
+
 ## D9: Liquid at all times
 
 Per course guidance, the R-134a is treated as liquid over the whole −20 °F to 150 °F range, even though real R-134a

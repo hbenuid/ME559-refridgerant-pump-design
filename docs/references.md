@@ -73,6 +73,16 @@ Add each source when it is first used, and say what it's used for. Mark anything
   tap drill chart (check).
 - build123d, a Python CAD library on the OpenCascade kernel (<https://github.com/gumyr/build123d>). Reads the STEP
   files in [calcs/cad_check.py](../calcs/cad_check.py).
+- OpenFOAM v2606 (<https://www.openfoam.com>), in the macOS build of openfoam-app 2.3.0
+  (<https://github.com/gerlero/openfoam-app>). Meshes (snappyHexMesh) and solves (simpleFoam, k-ω SST) the
+  [CFD of the port passages](functional-design.md#cfd-port-passages) in [calcs/cfd_ports.py](../calcs/cfd_ports.py).
+- Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. *AIAA Journal*,
+  32(8), 1598–1605. The k-ω SST turbulence model used in the [CFD](functional-design.md#cfd-port-passages).
+- PyVista (<https://pyvista.org>), on VTK. Reads the OpenFOAM results and draws the
+  [CFD](functional-design.md#cfd-port-passages) pictures in `docs/figures/cfd/`.
+- Loss coefficients for the CFD hand check: 0.5 for a sharp-edged entry and 1.0 for an exit into a large space, with
+  the Blasius friction factor 0.316 Re^−0.25 for a smooth pipe, as in standard fluid mechanics texts (for example
+  White, *Fluid Mechanics*, chapter 6). From memory, not yet checked against the book (check).
 - text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11, and 0.11.21 on 2026-12-03. A second
   STEP reader for the [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
 - Fastenal, *Mechanical Properties of Inch Fasteners* (rev. 2009-08-25,
