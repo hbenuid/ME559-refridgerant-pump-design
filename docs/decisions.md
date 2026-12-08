@@ -13,7 +13,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D7 | — | Vane layout: single-lobe eccentric vs. balanced double-lobe | Decided in D36 (2026-12-03): single-lobe. Trade study in [functional-design.md](functional-design.md#vane-layout-trade-study) |
 | D8 | — | Lubrication assumption: oil-free vs. oil present | **Open** ([Q3](open-questions.md)) |
 | D9 | 2026-10-22 | The fluid is liquid at all times over −20 °F to 150 °F | Decided (course guidance) |
-| D10 | 2026-10-22 | Size the smallest practical pump; flow follows from the geometry | Decided; values open ([Q2](open-questions.md)) |
+| D10 | 2026-10-22 | Size the smallest practical pump; flow follows from the geometry | Decided; the size is locked at the team's CAD by D45 (2026-12-08), larger than the smallest ([Q2](open-questions.md)) |
 | D11 | 2026-10-22 | MTBF is read literally, as a constant failure rate | Superseded by D12 |
 | D12 | 2026-10-22 | MTBF is handled per industry practice: component failure-rate prediction, plus wear-out and fatigue parts sized to outlast 50,000 h | Decided |
 | D13 | 2026-10-22 | Semi-hermetic: bolted housing with O-ring joints instead of a welded shell | Bolted housing decided; motor moved outside by D33 |
@@ -38,7 +38,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D32 | 2026-11-05 | The design pressure is 300 psig, set by a pump standing idle at 150 °F | Decided |
 | D33 | 2026-11-05 | Magnetic drive: a standard motor outside the housing drives the pump through a magnetic coupling | Decided; containment can open ([Q28](open-questions.md)) |
 | D34 | 2026-11-10 | The smallest practical pump must deliver at least 85% of its swept volume at 150 °F | Decided |
-| D35 | 2026-12-01 | Motor: 2 hp, 2-pole, 3-phase induction, TEFC, NEMA 56C face, 208–230/460 V | Decided for the team's CAD size; resize if the pump shrinks ([Q33](open-questions.md)) |
+| D35 | 2026-12-01 | Motor: 2 hp, 2-pole, 3-phase induction, TEFC, NEMA 56C face, 208–230/460 V | Decided; the CAD size it was chosen for is locked (D45) |
 | D36 | 2026-12-03 | Vane layout: single-lobe, with an eccentric round cam ring | Decided; settles D7 |
 | D37 | 2026-12-03 | Housing and front cover: ductile iron ASTM A536 Grade 60-40-18 | Decided; replaces the team's EN-GJS-350-22-LT. Toughness at −20 °F open ([Q40](open-questions.md)) |
 | D38 | 2026-12-03 | End plates: gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal) | Decided; confirms the team's choice |
@@ -48,6 +48,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D42 | 2026-12-03 | Shaft: 17-4PH stainless (UNS S17400), condition H1025, HVOF WC-Co coating on the journals | Decided; confirms the team's choice |
 | D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
 | D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
+| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now |
 
 ## D1: Liquid pump
 
@@ -169,6 +170,11 @@ that can be made reliably and still pump with reasonable volumetric efficiency, 
 minimizes material, motor size and power, which is the strongest economic argument available. The likely binding
 limit is leakage: it doesn't shrink with displacement, so a very small pump in a very thin liquid loses most of its
 flow to leakage. See [functional-design.md](functional-design.md#sizing).
+
+Update (2026-12-08): the team has locked the physical design at its CAD size, 0.754 in³/rev and 11.75 GPM
+([D45](#d45-physical-design-locked-at-the-2026-12-08-cad)). That is larger than the smallest practical pump, which
+the vane-pocket model puts at 2.0–4.8 GPM. The sizing work stays as the record of how far the pump could shrink in a
+later design ([Q2](open-questions.md)).
 
 ## D11: Literal MTBF (superseded)
 
@@ -456,6 +462,9 @@ If the pump shrinks to the smallest practical size ([Q33](open-questions.md)), i
 would then run at 10–41% load, where its efficiency and power factor fall. A smaller motor in the same 56C frame
 (about 1 hp) would do the job. Only the catalog number would change, not the adapter.
 
+Update (2026-12-08): the size is locked at the team's CAD ([D45](#d45-physical-design-locked-at-the-2026-12-08-cad)),
+so the pump won't shrink and the 2 hp motor stands.
+
 ## D36: Single-lobe vane layout
 
 Settles [D7](#decision-log). The pump has one eccentric round cam ring, and each end plate has one inlet and one outlet
@@ -694,3 +703,34 @@ hub spinning inside it is to check with the coupling maker.
 
 Rejected: ductile iron A536 (one material with the housing, but its toughness isn't needed here); cast aluminium
 A356-T6 (less stiff, about three times the price per volume, and expands about twice as much as the housing).
+
+## D45: Physical design locked at the 2026-12-08 CAD
+
+Decided by the team on 2026-12-08. The physical design is locked for now: the parts, their geometry and the pump's
+size are those of the team's Onshape model as exported on 2026-12-08
+([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step),
+[CAD check](functional-design.md#cad-check)). The model isn't being changed to fix what the CAD check found.
+
+What is locked:
+
+- **The size.** Single-lobe, e = 0.070 in, L = 0.579 in, 7 vanes: 0.754 in³/rev, 11.75 GPM ideal at 3600 RPM. This
+  answers [Q33](open-questions.md): the CAD's size is the chosen size, not a placeholder. It is larger than the
+  smallest practical pump that [D10](#d10-smallest-practical-pump) asks for, which the vane-pocket model puts at
+  2.0–4.8 GPM ([smallest practical pump](functional-design.md#smallest-practical-pump-from-the-model)).
+- **The parts and layout** of the 2026-12-08 snapshot, with the castings drafted as drawn.
+
+The analysis, tolerances, cost and docs carry on, on this geometry.
+
+What it means:
+
+- The CAD check's findings stay in the model as
+  [known issues](functional-design.md#known-issues-in-the-locked-design): casting rounds of R0.1 in against the
+  tracker's R0.12 in, no lead-in chamfer at the cover O-ring's bore, no can O-ring groove, the flat 0.040 in can end
+  (a stand-in for the bought can), bottom bolt ears 1.013 in below the motor feet, and ring dowels loose in every
+  part. The cover O-ring and the vanes are only drawn out of place, which changes no part.
+- The 2 hp motor of [D35](#d35-motor) stands. It runs at up to 65% load at this size
+  ([motor](functional-design.md#motor)).
+- The 85% pass mark of [D34](#d34-volumetric-efficiency-pass-mark-85-at-150-f) now applies to this pump. Checking it
+  at the CAD's 0.0006 in side gap is still to do ([Q31](open-questions.md)).
+
+Locked for now: reopening the physical design takes a new entry that supersedes this one.

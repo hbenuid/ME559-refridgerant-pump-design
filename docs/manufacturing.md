@@ -69,9 +69,9 @@ front; the containment can and motor adapter bolt to its rear.
 - **In the CAD of 2026-12-08** ([CAD check](functional-design.md#cad-check)): drafted, with the parting line at the
   rear face that the adapter bolts to. Every external as-cast wall draws to the rear: the body at 6°, the port bosses
   at 3°, the flange and its new bolt ears at 2°. The galleries draw the other way at 6°, from the core, but two
-  gallery end walls at the bottom have none. Still open: the casting rounds are R0.1, not R0.12; no lead-in chamfer
-  on the Ø4.375 in bore; no can O-ring groove. The port spot faces are gone, and the boss faces are wider than they
-  were.
+  gallery end walls at the bottom have none. Left as they are by the design lock ([D45](decisions.md)): the casting
+  rounds are R0.1, not R0.12; no lead-in chamfer on the Ø4.375 in bore; no can O-ring groove. The port spot faces
+  are gone, and the boss faces are wider than they were.
 
 ### 02 Front cover
 
