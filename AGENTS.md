@@ -32,6 +32,8 @@ file wins.
 - 50,000 h MTBF in continuous running, in a basement in Arizona.
 - 7,000 units a year over 5 years (D18).
 - A standard motor outside the housing drives the pump through a magnetic coupling (D33).
+- The physical design is locked for now at the team's CAD of 2026-12-08, size included: 0.754 in³/rev, 11.75 GPM
+  (D45). Record what the CAD check finds as known issues, not as changes for the team.
 
 ## Where things go
 

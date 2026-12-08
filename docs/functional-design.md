@@ -404,7 +404,8 @@ has the same volume as in the assembly, to 0.0001 in³. It leaves out the bought
 and its can ([magnetic drive](#magnetic-drive)), the motor ([D35](decisions.md)), and the screws, pins and O-ring.
 
 **Against the team's task tracker** of 2026-12-03 ([references.md](references.md#received-2026-12-03)), the open items
-stand like this in the 2026-12-08 STEP:
+stand like this in the 2026-12-08 STEP. The team has since locked the physical design at this snapshot
+([D45](decisions.md)), so those not done stay as they are:
 
 - Cover O-ring (AS568-243) into its groove: drawn, and the groove is the tracker's (root Ø4.155, 0.188 wide), but
   the O-ring is mated off centre (point 3 below).
@@ -697,11 +698,11 @@ New on 2026-12-08:
 
 Unchanged since 2026-12-03:
 
-12. **The pump is bigger than the smallest practical one.** The CAD is a single-lobe pump: a round ring offset by
-    e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per turn, 11.75 GPM at 3600 RPM or
-    11.26 GPM at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap, and
-    [D10](decisions.md) asks for the smallest practical pump. The size needs a reason or a cut
-    ([Q33](open-questions.md)).
+12. **The size is locked, and it is bigger than the smallest practical pump.** The CAD is a single-lobe pump: a
+    round ring offset by e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per turn, 11.75 GPM at
+    3600 RPM or 11.26 GPM at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap,
+    and [D10](decisions.md) asked for the smallest practical pump, but the team has locked the physical design at
+    this size ([D45](decisions.md), [Q33](open-questions.md#answered)).
 13. **The side gaps are close to the model's reference.** They are 0.0006 in per side at the rotor and 0.0007 in at
     the vane ends, against 0.0005 in in the model. With the switching feed the model passes up to about 0.001 in at
     its reference size, but it hasn't been run at the CAD's size yet. Holding 0.0006 in still means ground or lapped
@@ -745,27 +746,30 @@ Unchanged since 2026-12-03:
 22. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its
     effect isn't modelled.
 
-### For the team to fix in the CAD
+### Known issues in the locked design
 
-- **Cover O-ring:** mate it to the groove's centre (point 3).
-- **Vanes:** limit each vane's slide in its slot, or mate its tip to the ring, so the assembly passes an interference
-  check (point 4).
-- **Casting rounds:** R0.1 everywhere; the tracker's minimum is R0.12 (point 2).
-- **Lead-in chamfer** of 15–20° at the front of the housing's Ø4.375 bore (point 2).
-- **Can O-ring:** draw it, and its face groove in the housing's rear face or the can's flange.
-- **Side screw heads:** a spot face where the two screws beside the ports sit on the boss round (point 6).
+The team locked the physical design at this snapshot on 2026-12-08 ([D45](decisions.md)), so the model isn't being
+changed for these. They are listed so the analysis, the report and any later revision account for them.
+
+In the parts:
+
+- **Casting rounds** are R0.1 everywhere, under the tracker's R0.12 minimum (point 2).
+- **No lead-in chamfer** at the front of the housing's Ø4.375 bore, where the cover O-ring goes in (point 2).
+- **No can O-ring**, and no face groove for one in the housing or the can.
+- **The two side screw heads** sit on the boss round, and a port fitting may block a hex key (point 6).
 - **Mounting:** the bottom ears hang 1.013 below the motor feet (point 5).
-- **Pins:** choose which part holds each ring dowel, and make the anti-rotation pin's hole in the rear end plate the
-  clearance size the tracker gives (point 8).
-- **Hub nut and washer** on the shaft's Ø0.375 end.
-- **Materials:** none is assigned to any part.
-- **Outer hub keyway:** the motor's 0.625 in shaft carries a 3/16 in key; the hub's bore needs a keyway and a set
-  screw ([motor fit](#fit-on-the-teams-adapter)).
-- **Motor:** WEG's STEP of the chosen motor can replace the placeholder block, with the four motor screws
-  ([cad/vendor/](../cad/vendor/), [D35](decisions.md)).
-- **Can:** the bought can's own drawing, once the coupling maker is chosen; the drawn flat end is far too thin
-  (point 18).
-- **Not drawn:** magnets.
+- **Pins:** the ring dowels are loose in every part, and the anti-rotation pin is a press fit in the rear end plate
+  where the tracker has a clearance hole (point 8).
+- **Outer hub:** its bore has no keyway for the motor's 3/16 in key ([motor fit](#fit-on-the-teams-adapter)).
+- **The can's flat end** is far too thin for 300 psig; the drawn can stands in for the bought one (point 18).
+
+Only in how the model is drawn, with no part changed:
+
+- **The cover O-ring** is mated half out of its groove (point 3).
+- **The vanes** are drawn in and out of their slots (point 4).
+- **Not drawn:** the hub nut and washer, the magnets, the motor screws, and WEG's motor in place of the placeholder
+  block ([cad/vendor/](../cad/vendor/), [D35](decisions.md)).
+- **No material** is assigned to any part in the file; they are chosen in [D37](decisions.md)–[D44](decisions.md).
 
 ### How it was checked
 
@@ -913,8 +917,9 @@ What it means:
    reproduced), and has the team still to confirm the 2 hp motor.
 2. **Steel vanes with the outlet feed set the motor size.** Light vanes or the switching feed bring the pump down to
    0.81 hp, 40% of the motor ([Q30](open-questions.md)).
-3. **The motor is oversized if the pump shrinks.** At the smallest sizes a 2 hp motor runs at 10–41% load, where
-   efficiency and power factor fall. A 1 hp motor in the same frame fits then ([Q33](open-questions.md)).
+3. **The motor would be oversized if the pump shrank.** At the smallest sizes a 2 hp motor runs at 10–41% load,
+   where efficiency and power factor fall, and a 1 hp motor in the same frame would fit. The size is locked at the
+   team's CAD ([D45](decisions.md)), so the 2 hp motor stands.
 4. **The pump turns 1.4–2.0% slower than 3600 RPM** at the CAD's heaviest load, and flows that much less
    ([Q4](open-questions.md)).
 5. **The coupling's torque is set by the pump, not the motor.** The motor gives about 36 in·lbf at full load. The

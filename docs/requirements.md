@@ -38,7 +38,7 @@ How we read the brief, as of 2026-11-05. The reasoning for each line is in [deci
 | Temperature | The refrigerant temperature, and the fluid is **liquid at all times** across it ([D9](decisions.md)). |
 | Design pressure | **300 psig**, set by a pump standing idle at 150 °F (263 psig, rounded up). The running maximum is the 150 psig outlet ([D32](decisions.md), [real-fluid check](#real-fluid-check)). |
 | System | Standalone pump. There is no refrigeration loop to size against. |
-| Flow rate | Not given. We design the **smallest practical pump**, and the flow follows from that geometry ([D10](decisions.md)). |
+| Flow rate | Not given. We design the **smallest practical pump**, and the flow follows from that geometry ([D10](decisions.md)). On 2026-12-08 the team locked the physical design at its CAD size, larger than the smallest: 0.754 in³/rev, 11.75 GPM ideal at 3600 RPM ([D45](decisions.md)). |
 | Construction | **Sealless, magnetic drive**: the pump sits in a bolted housing with O-ring joints, and a standard motor outside drives it through a magnetic coupling across a containment can. There is no shaft seal, and the housing can be opened for service ([D13](decisions.md), [D33](decisions.md)). Until D33 the motor ran inside the housing ([D4](decisions.md)). |
 | Serviceability | Field-repairable by a refrigeration technician where life-cycle cost favours it; otherwise refurbished by the manufacturer; recyclable at end of life ([D14](decisions.md), [serviceability.md](serviceability.md)). |
 | Lubrication | Open ([Q3](open-questions.md)). The team expects to add a lubricant; type, amount and ratio aren't chosen. |
