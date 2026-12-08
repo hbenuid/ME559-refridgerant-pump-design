@@ -1,12 +1,13 @@
-"""The team's pump assembly (Onshape, 2026-12-03), running.
+"""The team's pump assembly (Onshape, 2026-12-08), running.
 
 Reads the assembly STEP in cad/ and adds the mechanism: the shaft, rotor, keys and inner magnet hub turn as one; the
 outer magnet hub turns with them through the magnetic coupling (1:1, slip ignored); each vane slides in its slot so
 its tip stays on the cam ring bore. WEG's motor (cad/vendor/, D35) replaces the team's placeholder block, seated on
 the adapter by its C-face, feet down (cad/models/weg_motor.py). The motor is one solid, so only the outer hub turns on the motor side.
 
-The vanes are radial, and the STEP draws them all pushed in. Here each vane is placed where its 0.25 in tip radius
-touches the ring: the tip centre sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
+The vanes are radial. The 2026-12-03 STEP draws them all pushed in; the 2026-12-08 one draws four too deep and two out
+into the ring. Here each vane is moved along its slot to where its 0.25 in tip radius touches the ring: the tip centre
+sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
 from the STEP, as calcs/cad_check.py measures them.
 
 Direction of turn: counterclockwise seen from the front cover (-Y), so the chambers grow on the -X side. That follows
@@ -37,7 +38,7 @@ from cad.build123d import configuration_sequence, gear_pair, leaves, mechanism_s
 from weg_motor import weg_motor
 
 HERE = Path(__file__).resolve().parent
-STEP = HERE / ".." / "2026-12-03__Mag_pump_assembly.step"
+STEP = HERE / ".." / "2026-12-08__Mag_pump_assembly.step"
 
 TURN = -1                    # -1: counterclockwise from the front cover (Q34 working assumption)
 REV_SECONDS = 3.0            # one revolution of the animation
@@ -48,6 +49,7 @@ FRONT = {"02 Front Cover", "03 Front End Plate", "Socket head cap screw with low
 
 COLOURS = {
     "Housing": "#b9bec5",
+    "01 Housing": "#b9bec5",
     "02 Front Cover": "#c8ccd2",
     "03 Front End Plate": "#a3aab3",
     "05 Rear End Plate": "#a3aab3",
@@ -65,6 +67,7 @@ COLOURS = {
     "15b Hub Key": "#59636e",
 }
 FASTENER_COLOUR = "#2b2e33"
+O_RING_COLOUR = "#1d1f22"
 
 
 def onshape_name(label):
@@ -109,9 +112,11 @@ def running_pump(open_front):
     by_name = {}
     for leaf in leaves(tree):
         name = onshape_name(leaf.label)
-        if name == "14 Motor" or (open_front and (name in FRONT or (name == "09 Bushing" and leaf.center().Y < 0))):
+        o_ring = name.startswith("O-ring")            # the cover's O-ring, on the front cover's spigot
+        if name == "14 Motor" or (open_front and (name in FRONT or o_ring
+                                                  or (name == "09 Bushing" and leaf.center().Y < 0))):
             continue                                  # the placeholder motor gives way to WEG's
-        leaf.color = COLOURS.get(name, FASTENER_COLOUR)
+        leaf.color = O_RING_COLOUR if o_ring else COLOURS.get(name, FASTENER_COLOUR)
         parts.append(leaf)
         by_name.setdefault(name, []).append(leaf)
 
@@ -119,7 +124,8 @@ def running_pump(open_front):
         (part,) = by_name[name]
         return part
 
-    housing, rotor, ring, shaft = one("Housing"), one("06 Rotor"), one("04 Cam Ring"), one("08 Shaft")
+    housing = one("01 Housing" if "01 Housing" in by_name else "Housing")     # "Housing" in the 2026-12-03 file
+    rotor, ring, shaft = one("06 Rotor"), one("04 Cam Ring"), one("08 Shaft")
     (motor,) = weg_motor(one("13 Motor Adapter").bounding_box().max.Y)
     parts.append(motor)
     outer_hub = one("12 Outer Magnet Hub")
@@ -162,8 +168,11 @@ def running_pump(open_front):
         u = (snap(math.sin(math.radians(theta0))), 0.0, snap(math.cos(math.radians(theta0))))
         label = f"vane_{i}"
         slide = bd.Axis((tx, 0, tz), u)
-        stroke = 2 * math.hypot(ring_x, ring_z)       # 2e
-        guide = bd.LinearJoint(label, rotor, axis=slide, linear_range=(-1.0, stroke + 1.0))
+        e = math.hypot(ring_x, ring_z)
+        # The tip centre runs from reach - e to reach + e; the slide is measured from where the STEP draws the vane,
+        # which need not be pushed fully in (the 2026-12-08 file draws some deeper than the slot, some out)
+        guide = bd.LinearJoint(label, rotor, axis=slide,
+                               linear_range=(reach - e - drawn - 1.0, reach + e - drawn + 1.0))
         # The STEP places the rotor turned about Y, so the vane's frame takes the rotor's orientation
         bd.RigidJoint(label, vane, rotor.location * bd.Location(guide.relative_axis.position))
         as_built = tip_centre_radius(theta0, ring_x, ring_z, reach) - drawn
@@ -217,7 +226,7 @@ def draw_gif(doc, frames=45):
         im = Image.new("RGB", (560, 664), (240, 243, 247))
         im.paste(pic, (0, 70))
         d = ImageDraw.Draw(im)
-        d.text((12, 10), "Team CAD 2026-12-03, seen from the front", fill=dark, font=font)
+        d.text((12, 10), f"Team CAD {STEP.name[:10]}, seen from the front", fill=dark, font=font)
         d.text((12, 40), "Cover and end plate off. 1/180 speed. Direction assumed (Q34)", fill=grey, font=small)
         d.text((12, 634), "inlet (-X)", fill=dark, font=font)
         d.text((430, 634), "outlet (+X)", fill=dark, font=font)

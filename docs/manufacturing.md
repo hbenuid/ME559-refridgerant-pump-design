@@ -66,6 +66,12 @@ front; the containment can and motor adapter bolt to its rear.
   about Ø3.25 in, face finish Ra 32 µin or better, to confirm against the coupling maker's flange).
 - **The tracker disagrees with itself on the can O-ring groove.** The task above cuts it in the housing's rear face.
   The tracker's general note assumes it is cut in the purchased can's flange, and adds it to the housing only if not.
+- **In the CAD of 2026-12-08** ([CAD check](functional-design.md#cad-check)): drafted, with the parting line at the
+  rear face that the adapter bolts to. Every external as-cast wall draws to the rear: the body at 6°, the port bosses
+  at 3°, the flange and its new bolt ears at 2°. The galleries draw the other way at 6°, from the core, but two
+  gallery end walls at the bottom have none. Still open: the casting rounds are R0.1, not R0.12; no lead-in chamfer
+  on the Ø4.375 in bore; no can O-ring groove. The port spot faces are gone, and the boss faces are wider than they
+  were.
 
 ### 02 Front cover
 
@@ -88,6 +94,10 @@ proof.
 - **CAD changes still open (tracker):** draft and parting line; the spigot O-ring groove for AS568-243 (4.109 in ID ×
   0.139 in), groove root Ø4.155 ±0.001 in, width about 0.187–0.192 in (check against the Parker O-Ring Handbook,
   ORD 5700); measure the flange-to-spigot length, expected 0.885 in, which stack S5 assumes.
+- **In the CAD of 2026-12-08** ([CAD check](functional-design.md#cad-check)): the flange rim has 2° draft, parting at
+  the flange's rear face, and the spigot is machined all over. The O-ring groove is in, root Ø4.155 in and
+  0.188 in wide, and the flange-to-spigot length is 0.885 in. The O-ring is drawn half out of its groove. The front
+  edge's round is R0.1, under the tracker's R0.12.
 
 ### 03/05 End plates
 
@@ -119,6 +129,8 @@ anti-rotation pin hole.
   pockets 0.25 in deep) can be milled with the smallest cutter radius.
 - **Done 2026-11-30 (tracker):** relief notches removed and the land changed from 60° to 50°
   ([Q36](open-questions.md)).
+- **Done in the CAD of 2026-12-08:** the draft is out of the end plates, as the bar route wants
+  ([CAD check](functional-design.md#cad-check)).
 
 ### Other made parts
 
@@ -131,7 +143,7 @@ From the tracker; routes not yet written up by the team.
 | 07 Vanes, 09 Bushings | Antimony-impregnated carbon-graphite from a supplier ([D39](decisions.md), [D43](decisions.md)), to confirm it can make them as drawn: vane tip R0.25 in, vane length 0.5786 ±0.0001 in; the rear bushing's flange is the shaft thrust face. Bushings are finish-bored after pressing into the end plates. |
 | 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating ([D42](decisions.md)); shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
 | 11 Containment can | 316L, bought with the magnetic coupling: rated at least 300 psig at 150 °F, and to UL 207 ([Q28](open-questions.md)). |
-| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). |
+| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). In the CAD of 2026-12-08 ([CAD check](functional-design.md#cad-check)): drafted, with the outside at 6° and the ears at 3°, parting at the face that bolts to the housing. The bore and the four side windows draw the other way, so they come from a core. The housing screws thread 0.500 in through its four new bolt ears. Rounds R0.1, under the tracker's R0.12. |
 
 ## Critical-to-function features
 
@@ -248,7 +260,7 @@ From the teammates' notes of 2026-12-03 ([references.md](references.md#received-
 - **No sharp corners:** radius every corner. The end-plate CAD changes above follow this.
 - **Dowel pins get a tight tolerance.** They locate the end plates and cam ring to one another.
 - **The rotor must never touch the ring,** or it grinds itself down; tolerance its outside diameter for that. The CAD
-  of 2026-12-03 has 0.003 in between them at the top ([CAD check](functional-design.md#cad-check)).
+  of 2026-12-08 has 0.003 in between them at the top ([CAD check](functional-design.md#cad-check)).
 - **The two bearing bores must line up.** They sit close together (1.580 in apart in the CAD), so the allowed
   misalignment of the bearing type sets how tightly they are aligned
   ([bearing trade](functional-design.md#bearing-trade-study)).

@@ -1,4 +1,4 @@
-"""The team's pump (Onshape, 2026-12-03) with the WEG 00236ET3E56C-S motor in place of the placeholder block.
+"""The team's pump (Onshape, 2026-12-08) with the WEG 00236ET3E56C-S motor in place of the placeholder block.
 
 The motor is the example model of D35: 2 hp, 2-pole, 56HC frame (C-face and feet), TEFC. Its STEP is WEG's, downloaded
 from AutomationDirect on 2026-12-01 and kept as received in cad/vendor/. The placeholder "14 Motor" is left out and
@@ -23,7 +23,7 @@ from pump_running import COLOURS, FASTENER_COLOUR, onshape_name
 from weg_motor import MOTOR_LABEL, cylinders as _cylinders, weg_motor
 
 HERE = Path(__file__).resolve().parent
-TEAM_STEP = HERE / ".." / "2026-12-03__Mag_pump_assembly.step"
+TEAM_STEP = HERE / ".." / "2026-12-08__Mag_pump_assembly.step"
 MM = 25.4
 
 
@@ -96,9 +96,14 @@ def check():
     rows.append(("Motor's tapped holes (0.3125 in tap drill)", "Count, circle, angles", fmt(m_holes)))
     rows.append(("Adapter's clearance holes (0.406 in)", "Count, circle, angles", fmt(a_holes)))
     hole_depth = max(h[3] for h in m_holes) - face
-    reach = max(s.bounding_box(optimal=True).max.Y / MM for s in screws if s.center().Y / MM > face - 1) - face
-    rows.append(("Adapter screws 3/8-16 × 1 into the motor", "Thread engagement; drilled depth",
-                 f"{reach:.3f} in ({reach / 0.375:.2f} × diameter); {hole_depth:.3f} in"))
+    into_motor = [s for s in screws if s.center().Y / MM > face - 1]
+    if into_motor:
+        reach = max(s.bounding_box(optimal=True).max.Y / MM for s in into_motor) - face
+        rows.append(("Adapter screws 3/8-16 × 1 into the motor", "Thread engagement; drilled depth",
+                     f"{reach:.3f} in ({reach / 0.375:.2f} × diameter); {hole_depth:.3f} in"))
+    else:
+        rows.append(("Adapter screws into the motor", "Drawn; motor's drilled depth",
+                     f"none drawn; {hole_depth:.3f} in"))
 
     tip = motor.bounding_box(optimal=True).min.Y / MM
     bore = [f for f, r, d, p in _cylinders(hub) if abs(2 * r / MM - 0.625) < 0.002]
