@@ -6,6 +6,11 @@ magnetic coupling and motor face. From those sizes it works out the eccentricity
 (calcs/displacement.py), the containment can's stress at the design pressure (calcs/pressure_cases.py), which parts
 share volume, whether each bolted joint has a screw in every hole, and how tight each dowel sits in its holes.
 
+For the sand-cast parts (housing, front cover, motor adapter: docs/manufacturing.md, process routes) it lists the
+draft on every wall along the pull (Y), which way each wall draws, the walls with no draft, and the radius of every
+round, to set against the team's casting rules. It also measures the front cover's O-ring gland: squeeze, stretch,
+groove fill and where the O-ring sits in its groove.
+
 Parts are found by their Onshape names, with or without the leading part number, and features by their geometry. The
 shaft axis is Y and the rotor centre is at X = Z = 0. Angles are measured from +Z (the top, where the rotor comes
 closest to the ring) towards +X. Ports and grooves are measured where the end plate meets the ring and rotor (its
@@ -13,9 +18,10 @@ sealing face), so draft on their walls doesn't move them.
 
 The can stresses are thin-shell and flat-plate hand formulas (Roark, Table 11.2 cases 10a and 10b), not FEA.
 
-Prints Markdown tables quoted in docs/functional-design.md (CAD check). Takes a few seconds.
+Prints Markdown tables quoted in docs/functional-design.md (CAD check). Takes about a minute. With --parts, it also
+compares the team's parts-only export with the assembly, part by part.
 
-    uv run calcs/cad_check.py [assembly.step]
+    uv run calcs/cad_check.py [assembly.step] [--parts parts.step]
 """
 import math
 import re
@@ -25,13 +31,16 @@ from pathlib import Path
 
 import build123d as bd
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
-from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane
+from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane, GeomAbs_Sphere, GeomAbs_Torus
 
 from displacement import ROTOR_DIA_IN, gpm, single_lobe_in3
 from pressure_cases import DESIGN_PSIG
 from vane_pocket_model import SLOT_GAP_IN
 
-STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-03__Mag_pump_assembly.step"
+STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-08__Mag_pump_assembly.step"
+CAST = ("01 Housing", "02 Front Cover", "13 Motor Adapter")    # sand cast (docs/manufacturing.md, process routes)
+WALL = math.sin(math.radians(15))    # a face whose normal is within 15° of square to the pull (Y) is a wall
+ROUND_MAX = 0.6                      # in: a part-cylinder smaller than this is a round, not a feature
 MM = 25.4                    # build123d works in mm; everything printed is in inches
 TOL = 1e-4                   # in, for matching radii and positions
 SLIP_RPM = 3450              # a 2-pole induction motor under load (Q4)
@@ -95,6 +104,10 @@ def cylinders(solid, cones_at=None):
             "oblique": not (along_y or along_x or abs(d.Z()) > 0.999),
             "x": p.X() / MM if along_y else None,     # axis position, for cylinders along Y
             "z": p.Z() / MM if along_y else None,
+            "ay": p.Y() / MM if along_x else None,    # axis position, for cylinders along X
+            "az": p.Z() / MM if along_x else None,
+            "x0": bb.min.X / MM,
+            "x1": bb.max.X / MM,
             "y0": bb.min.Y / MM,
             "y1": bb.max.Y / MM,
             "span": math.degrees(s.LastUParameter() - s.FirstUParameter()),
@@ -200,9 +213,9 @@ def load(path):
     asm = bd.import_step(str(path))
     parts = defaultdict(list)
     for solid in asm.leaves:
-        # Onshape names reach the file with "_" for spaces and for the point in "1.5"
+        # Onshape names reach the file with "_" for spaces, brackets and the point in "1.5"
         name = re.sub(r"(?<=\d)_(?=\d)", ".", solid.label).replace("_", " ")
-        parts[name].append(solid)
+        parts[" ".join(name.split())].append(solid)
     return dict(parts)
 
 
@@ -344,15 +357,25 @@ def porting(parts, m):
     assert draft[0] == draft[1], "front and rear end plates are drafted differently"
     housing = one(parts, "01 Housing")
     hc = cylinders(housing)
-    flange_y = min(c["y0"] for c in hc if on_axis(c) and c["r"] == max(c["r"] for c in hc if on_axis(c)))
+    # the rear flange's front face: the frontmost flat face square to Y that reaches the housing's widest point
+    hb = housing.bounding_box()
+    reach = max(hb.max.X, -hb.min.X, hb.max.Z, -hb.min.Z) / MM - 0.1
+    flange_y = min(f.center().Y / MM for f, n in planes(housing) if abs(n[1]) > 0.999 and max(
+        f.bounding_box().max.X, -f.bounding_box().min.X, f.bounding_box().max.Z, -f.bounding_box().min.Z) / MM > reach)
     hports = {}
     for s in ("−X", "+X"):
         faces = [c for c in hc if c["along_x"] and (c["cx"] < 0) == (s == "−X")]
-        steps = sorted({round(2 * c["r"], 4) for c in faces})
-        ends = [f for f, n in planes(housing) if abs(n[0]) > 0.999 and (f.center().X < 0) == (s == "−X")]
-        end = max(ends, key=lambda f: abs(f.center().X)).bounding_box()
-        hports[s] = (steps, end.min.Y / MM, end.max.Y / MM)
-    drains = [c for c in hc if c["oblique"]]
+        through = [c for c in faces if c["span"] > 359 and math.hypot(c["ay"], c["az"]) < TOL]   # bore, spot face
+        bore = min(through, key=lambda c: c["r"])
+        steps = sorted({round(2 * c["r"], 4) for c in through})
+        boss = 2 * max(c["r"] for c in faces)
+        mouth = max(abs(c["x0"] if s == "−X" else c["x1"]) for c in through)     # the port's outer end
+        ends = [f for f, n in planes(housing) if abs(n[0]) > 0.999 and (f.center().X < 0) == (s == "−X")
+                and abs(abs(f.center().X) / MM - mouth) < 0.05]                  # the boss face round it
+        end = max(ends, key=lambda f: abs(f.center().X))
+        eb = end.bounding_box()
+        hports[s] = (steps, boss, bore["x1"] - bore["x0"], abs(end.center().X) / MM, eb.min.Y / MM, eb.max.Y / MM)
+    drains = [c for c in hc if c["oblique"] and c["span"] > 359]       # drilled holes, not rounds
     return {
         "ports": ports, "seal": seal, "groove_arcs": g_arcs, "groove_lands": lands(g_arcs),
         "groove_r": (r_in, r_out), "groove_depth": depth, "draft": draft[0],
@@ -378,6 +401,13 @@ def drive(parts):
     journal = max(c["r"] for c in cylinders(shaft) if on_axis(c) and c["r"] <= m["bush_bore"] / 2)
     m["journal"] = 2 * journal
     m["bush_clearance"] = m["bush_bore"] - m["journal"]
+    steps = []                                         # (dia, y0, y1) front to rear, split faces joined
+    for c in sorted((c for c in cylinders(shaft) if on_axis(c)), key=lambda c: c["y0"]):
+        if steps and abs(steps[-1][0] - 2 * c["r"]) < TOL and c["y0"] - steps[-1][2] < 0.01:
+            steps[-1] = (steps[-1][0], steps[-1][1], c["y1"])
+        else:
+            steps.append((2 * c["r"], c["y0"], c["y1"]))
+    m["shaft_steps"] = steps
 
     can = one(parts, "11 Containment CAN")
     cc = [c for c in cylinders(can) if on_axis(c)]
@@ -432,7 +462,9 @@ def can_stress(m):
 
 
 def fasteners(parts):
-    """For each screw type, the part it passes through, that part's matching holes, and the screws in them."""
+    """For each screw type: the part it passes through, that part's matching holes and the circle they sit on, the
+    screws in them, and the part it threads into: its tap-drill hole, how much of the screw's length lies in that hole,
+    and how deep the hole is drilled."""
     cache = {name: [cylinders(s) for s in solids] for name, solids in parts.items()
              if "screw" not in name.lower() and "dowel" not in name.lower()}
     rows = []
@@ -441,23 +473,28 @@ def fasteners(parts):
             continue
         shank_r = min(c["r"] for c in cylinders(screws[0]) if c["along_y"])
         found = defaultdict(set)
-        hole_r = {}
+        hole_r, tapped = {}, {}
         for i, s in enumerate(screws):
             sc = next(c for c in cylinders(s) if c["along_y"] and abs(c["r"] - shank_r) < TOL)
             sy0, sy1 = ybox(s)
             for pname, per_solid in cache.items():
                 for cyls in per_solid:
                     for h in cyls:
-                        if (h["along_y"] and not on_axis(h) and shank_r < h["r"] <= shank_r + 0.06
-                                and math.hypot(h["x"] - sc["x"], h["z"] - sc["z"]) < 0.005
-                                and h["y0"] < sy1 and h["y1"] > sy0):
+                        if not (h["along_y"] and not on_axis(h) and h["y0"] < sy1 and h["y1"] > sy0
+                                and math.hypot(h["x"] - sc["x"], h["z"] - sc["z"]) < 0.005):
+                            continue
+                        if shank_r < h["r"] <= shank_r + 0.06:
                             found[pname].add(i)
                             hole_r[pname] = (h["r"], h["y0"])
+                        elif 0.6 * shank_r < h["r"] < shank_r and i not in tapped:
+                            tapped[i] = (pname, 2 * h["r"], min(sy1, h["y1"]) - max(sy0, h["y0"]), h["y1"] - h["y0"])
         for pname, placed in found.items():
             r, y0 = hole_r[pname]
             holes = {(round(h["x"], 3), round(h["z"], 3)) for cyls in cache[pname] for h in cyls
                      if h["along_y"] and abs(h["r"] - r) < TOL and abs(h["y0"] - y0) < TOL}
-            rows.append((name, pname, 2 * r, len(holes), len(placed)))
+            circle = 2 * sum(math.hypot(x, z) for x, z in holes) / len(holes)
+            into = next((tapped[i] for i in sorted(placed) if i in tapped), ("none: no tapped hole", 0, 0, 0))
+            rows.append((name, pname, 2 * r, circle, len(holes), len(placed)) + into)
     return sorted(rows, key=lambda row: row[1])
 
 
@@ -507,26 +544,129 @@ def overlaps(parts):
                 continue
             names = tuple(sorted((solids[i][0], solids[j][0])))
             text = " ".join(names).lower()
+            shared = bd.Compound(pieces)
+            cy0, cy1 = ybox(shared)
             if "Motor" in map(base, names):
                 kind = "Motor drawn as a solid block with no tapped holes (expected)"
             elif "screw" in text:
-                kind = "Screw drawn at full size in a tapped hole (expected)"
+                screw = solids[i][1] if "screw" in solids[i][0].lower() else solids[j][1]
+                head = max((c for c in cylinders(screw) if c["along_y"]), key=lambda c: c["r"])
+                if cy0 > head["y0"] - TOL and cy1 < head["y1"] + TOL:
+                    c = shared.center()
+                    kind = (f"**Clash**: the screw head sits {cy1 - cy0:.4f} in into the part, "
+                            f"{math.hypot(c.X, c.Z) / MM:.3f} in from the axis")
+                else:
+                    kind = "Screw drawn at full size in a tapped hole (expected)"
             elif "dowel" in text:
                 kind = "Dowel press fit (expected)"
+            elif "o-ring" in text:
+                kind = "O-ring drawn at its free size (see the O-ring gland)"
             else:
-                shared = bd.Compound(pieces)
                 radii = [c["r"] for c in cylinders(shared) if on_axis(c)]
-                cy0, cy1 = ybox(shared)
-                depth = max(radii) - min(radii) if len(radii) > 1 else float("nan")
-                kind = (f"**Clash**: {depth:.4f} in deep on the radius, from {2 * min(radii):.3f} to "
-                        f"{2 * max(radii):.3f} in diameter, Y {cy0:.3f} to {cy1:.3f} in")
+                where = f"Y {cy0:.3f} to {cy1:.3f} in"
+                if len(radii) > 1:
+                    kind = (f"**Clash**: {max(radii) - min(radii):.4f} in deep on the radius, from "
+                            f"{2 * min(radii):.3f} to {2 * max(radii):.3f} in diameter, {where}")
+                else:
+                    r = [math.hypot(v.X, v.Z) / MM for v in shared.vertices()]
+                    kind = f"**Clash**: from {min(r):.3f} to {max(r):.3f} in from the axis, {where}"
             found[(names, kind)].append(vol)
     return found
 
 
+def cast_part(solid):
+    """Walls of a cast part and their draft, and its rounds.
+
+    A wall is a flat or conical face, or a cylinder along Y, whose outward normal is within 15° of square to the
+    pull (Y). Its draft is the angle of that normal off square, and it draws towards +Y if the normal leans to -Y (the
+    pattern can leave it by moving towards +Y), and the other way round. Rounds are tori, spheres and part-cylinders
+    under 0.6 in radius. Left out: blends (B-spline faces, whose draft varies across them), holes and bores across
+    the pull (ports, drillings), and the curved ends of bosses."""
+    drafted, plain, rounds = defaultdict(list), defaultdict(int), defaultdict(int)
+    for f in solid.faces():
+        s = BRepAdaptor_Surface(f.wrapped)
+        t = s.GetType()
+        if t in (GeomAbs_Torus, GeomAbs_Sphere):
+            r = s.Torus().MinorRadius() if t == GeomAbs_Torus else s.Sphere().Radius()
+            rounds[round(r / MM, 3)] += 1
+            continue
+        if t == GeomAbs_Cylinder:
+            r = s.Cylinder().Radius() / MM
+            if math.degrees(s.LastUParameter() - s.FirstUParameter()) < 359:
+                if r < ROUND_MAX:
+                    rounds[round(r, 3)] += 1
+                continue
+            if abs(s.Cylinder().Axis().Direction().Y()) < 0.999:
+                continue
+            plain[f"Ø{2 * r:.3f}"] += 1
+            continue
+        if t not in (GeomAbs_Plane, GeomAbs_Cone):
+            continue
+        if t == GeomAbs_Cone and abs(s.Cone().Axis().Direction().Y()) < 0.999:
+            continue
+        n = f.normal_at()                                # outward, at the middle of the face
+        if abs(n.Y) > WALL:
+            continue
+        if abs(n.Y) < 1e-6:
+            c = f.center()
+            plain[f"flat, {math.hypot(c.X, c.Z) / MM:.2f} from the axis"] += 1
+            continue
+        bb, c = f.bounding_box(), f.center()
+        drafted[(round(math.degrees(math.asin(abs(n.Y))), 1), "+Y" if n.Y < 0 else "−Y")].append(
+            (math.hypot(c.X, c.Z) / MM, bb.min.Y / MM, bb.max.Y / MM))
+    return drafted, plain, rounds
+
+
+def oring_gland(parts):
+    """The front cover's O-ring in its groove and the housing bore it seals against."""
+    rings = [s for n, ss in parts.items() if n.lower().startswith("o-ring") for s in ss]
+    if not rings:
+        return None
+    ring = rings[0]
+    t = BRepAdaptor_Surface(ring.faces()[0].wrapped).Torus()
+    R, r = t.MajorRadius() / MM, t.MinorRadius() / MM
+    ring_y = t.Location().Y() / MM
+    cover, housing = one(parts, "02 Front Cover"), one(parts, "01 Housing")
+    cc = [c for c in cylinders(cover) if on_axis(c)]
+    root = min((c for c in cc if c["r"] > 1.0), key=lambda c: c["r"])
+    spigot = max((c for c in cc if c["r"] > root["r"]), key=lambda c: c["y1"] - c["y0"])
+    bore = min((c for c in cylinders(housing) if on_axis(c) and c["r"] > spigot["r"] - TOL), key=lambda c: c["r"])
+    width = root["y1"] - root["y0"]
+    depth = bore["r"] - root["r"]                    # gland depth: groove root to the bore
+    return {
+        "name": next(n for n in parts if n.lower().startswith("o-ring")),
+        "cs": 2 * r, "id": 2 * (R - r), "root": 2 * root["r"], "spigot": 2 * spigot["r"], "bore": 2 * bore["r"],
+        "width": width, "depth": depth, "squeeze": 1 - depth / (2 * r), "stretch": root["r"] / (R - r) - 1,
+        "fill": math.pi * r**2 / (width * depth), "gap": bore["r"] - spigot["r"],
+        "groove_y": (root["y0"], root["y1"]), "ring_y": ring_y,
+        "offset": ring_y - (root["y0"] + root["y1"]) / 2,
+        "flange_to_end": ybox(cover)[1] - spigot["y0"],   # the flange face the spigot starts from, to its end
+    }
+
+
+def housing_seal_faces(parts):
+    """Is there a lead-in chamfer at the front of the housing's cartridge bore, and what on-axis features cut its rear
+    face (where a face groove for the can O-ring would go)?"""
+    housing = one(parts, "01 Housing")
+    y0, y1 = ybox(housing)
+    bore = min((c for c in cylinders(housing) if on_axis(c) and c["y0"] - y0 < 0.25 and c["r"] > 1.0),
+               key=lambda c: c["r"])                 # the cartridge bore, behind any chamfer; not an outside face
+    lead = []                                        # cones at the bore's mouth, as (angle to the axis, length)
+    for f in housing.faces():
+        s = BRepAdaptor_Surface(f.wrapped)
+        if s.GetType() == GeomAbs_Cone and abs(s.Cone().Axis().Direction().Y()) > 0.999:
+            p, bb = s.Cone().Axis().Location(), f.bounding_box()
+            if (math.hypot(p.X(), p.Z()) / MM < TOL and abs(bb.min.Y / MM - y0) < TOL
+                    and bb.max.X / MM < bore["r"] + 0.25):
+                lead.append((abs(math.degrees(s.Cone().SemiAngle())), bb.max.Y / MM - y0))
+    rear = sorted({round(2 * c["r"], 3) for c in cylinders(housing)
+                   if on_axis(c) and abs(c["y1"] - y1) < TOL and c["r"] < bore["r"]})     # inside the outer rim
+    return {"bore": 2 * bore["r"], "lead_in": lead, "rear": rear, "rear_y": y1}
+
+
 # ---------- output ----------
 
-def main(path):
+def main(path, parts_path=None):
     parts = load(path)
     pe = pumping_element(parts)
     po = porting(parts, pe)
@@ -536,10 +676,20 @@ def main(path):
     print(f"## CAD check: {Path(path).name}\n")
     print(f"{len(parts)} distinct parts, {sum(len(v) for v in parts.values())} in all. Lengths in inches.\n")
     print("### Parts\n")
-    print("| Part | Count |")
-    print("|---|---|")
+    print("| Part | Count | Volume of one, in³ |")
+    print("|---|---|---|")
     for name in sorted(parts):
-        print(f"| {name} | {len(parts[name])} |")
+        print(f"| {name} | {len(parts[name])} | {parts[name][0].volume / MM**3:.3f} |")
+
+    if parts_path:
+        others = load(parts_path)
+        print(f"\n### The parts file, {Path(parts_path).name}, against the assembly\n")
+        print("| Part | In the parts file | In the assembly | Volume, parts file against assembly, in³ |")
+        print("|---|---|---|---|")
+        for name in sorted(set(parts) | set(others), key=lambda n: (n not in others, n)):
+            a, b = parts.get(name, []), others.get(name, [])
+            vol = (f"{b[0].volume / MM**3:.4f} against {a[0].volume / MM**3:.4f}" if a and b else "—")
+            print(f"| {name} | {len(b)} | {len(a)} | {vol} |")
 
     print("\n### Pumping element\n")
     print("| Item | CAD | Docs |")
@@ -579,14 +729,14 @@ def main(path):
         edges = "plain edges" if w - plain < 0.05 else f"{plain:.1f}° between the tips of relief notches cut into it"
         fit = (f"sealed for {plain - opening:.1f}° as it crosses" if plain >= opening
                else f"**open to both ports for {opening - plain:.1f}°**")
-        print(f"| Sealing land at {c:.0f}° | {w:.1f}°, {edges}, against a pocket opening of up to {opening:.1f}° "
+        print(f"| Sealing land at {round(c) % 360}° | {w:.1f}°, {edges}, against a pocket opening of up to {opening:.1f}° "
               f"(one {pe['pitch']:.1f}° pitch less a vane's thickness): {fit} |")
     r_in, r_out = po["groove_r"]
     print(f"| Under-vane groove | {2 * r_in:.3f} to {2 * r_out:.3f} dia, {po['groove_depth']:.3f} deep; slot-root "
           f"holes at radius {pe['slot_root_radius']:.3f} sit over it |")
     for arc in po["groove_arcs"]:
         s, e, span = arc
-        seals = [f"{c:.0f}°" for c, _, _ in po["seal"] if covers(arc, c)]
+        seals = [f"{round(c) % 360}°" for c, _, _ in po["seal"] if covers(arc, c)]
         where = f"covers the sealing lands at {', '.join(seals)}" if seals else "covers no sealing land"
         print(f"| Groove arc, {side((s + span / 2) % 360)} side | {s:.0f}° to {e:.0f}° ({span:.0f}°), {where} |")
     for c, w in po["groove_lands"]:
@@ -597,9 +747,11 @@ def main(path):
     print(f"| Draft on the port, groove and notch walls at the sealing face | " + (
         f"{angles} on {len(drafted)} of {len(po['draft'])} walls" + (f"; none on {plain}" if plain else "")
         if drafted else f"none on any of the {len(po['draft'])} walls") + " |")
-    for s, (steps, y0, y1) in po["housing_ports"].items():
-        print(f"| Housing port, {s} side | bore {steps[0]:.3f} dia, spot face {steps[1]:.3f}, boss {steps[-1]:.3f} "
-              f"wide from Y {y0:.2f} to {y1:.2f} (the rear flange starts at {po['flange_y']:.2f}) |")
+    for s, (steps, boss, depth, x_face, y0, y1) in po["housing_ports"].items():
+        spot = f", spot face {steps[1]:.3f}" if len(steps) > 1 else ", no spot face"
+        print(f"| Housing port, {s} side | bore {steps[0]:.3f} dia, {depth:.3f} long{spot}; boss {boss:.3f} wide, its "
+              f"face {x_face:.3f} from the axis and from Y {y0:.2f} to {y1:.2f} (the rear flange starts at "
+              f"{po['flange_y']:.2f}) |")
     n, d, y0, y1, sides = po["drains"]
     print(f"| Drilled holes from the can space to the side passages | {n} × {d:.3f} dia, Y {y0:.2f} to {y1:.2f}, "
           f"on the {' and '.join(sides)} sides |")
@@ -611,6 +763,8 @@ def main(path):
           f"{' / '.join(f'{x:.3f}' for x in dr['bush_od'])}, {dr['bush_len']:.3f} long | Sleeve option of "
           f"[D16](decisions.md) (open) |")
     print(f"| Shaft journal, diametral clearance | {dr['journal']:.4f}, {dr['bush_clearance']:.4f} | — |")
+    print("| Shaft diameters, front to rear | " + "; ".join(f"{d:.3f} from Y {y0:.2f} to {y1:.2f}"
+                                                         for d, y0, y1 in dr["shaft_steps"]) + " | — |")
     print(f"| Bushing centres apart; inner hub centre beyond the rear bushing | {dr['bush_span']:.3f}, "
           f"{dr['hub_overhang']:.3f} | For step 5 (bearing load) |")
     print(f"| Containment can | ID {2 * dr['can_ri']:.3f}, OD {2 * dr['can_ro']:.3f}, wall "
@@ -645,10 +799,12 @@ def main(path):
           f"{st['t_simple']:.3f} in simply supported.")
 
     print("\n### Bolted joints\n")
-    print("| Screw | Through | Hole dia | Holes | Screws placed |")
-    print("|---|---|---|---|---|")
-    for name, pname, d, holes, placed in fasteners(parts):
-        print(f"| {name} | {pname} | {d:.3f} | {holes} | {placed} |")
+    print("| Screw | Through | Hole dia | On a circle of | Holes | Screws placed | Threads into | Tap drill | "
+          "Screw length in the tapped hole | Tapped hole depth |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for name, pname, d, circle, holes, placed, tname, tap, engaged, depth in fasteners(parts):
+        print(f"| {name} | {pname} | {d:.3f} | {circle:.3f} | {holes} | {placed} | {tname} | {tap:.3f} | "
+              f"{engaged:.3f} | {depth:.3f} |")
 
     print("\n### Dowels\n")
     print("| Dowel | Pins | Radius and angle | Into | Pin dia | Hole dia | Interference | Length in the hole |")
@@ -656,13 +812,57 @@ def main(path):
     for name, n, at, pname, d_pin, d_hole, engaged in dowels(parts):
         print(f"| {name} | {n} | {at} | {pname} | {d_pin:.4f} | {d_hole:.4f} | {d_pin - d_hole:.4f} | {engaged:.3f} |")
 
+    print("\n### Cast parts\n")
+    print("Walls are faces along the pull (Y). A wall that draws to +Y leaves the pattern as it moves to the rear "
+          "(+Y); one that draws to −Y, as it moves to the front. Blends and holes across the pull are left out.\n")
+    print("| Part | Walls with draft: angle, which way it draws, how many, how far from the axis, Y | "
+          "Walls with no draft | Rounds |")
+    print("|---|---|---|---|")
+    for name in CAST:
+        drafted, plain, rounds = cast_part(one(parts, name))
+        walls = "; ".join(
+            f"{a:g}° to {d}, {len(w)}, {min(x[0] for x in w):.2f}–{max(x[0] for x in w):.2f}, "
+            f"Y {min(x[1] for x in w):.2f} to {max(x[2] for x in w):.2f}"
+            for (a, d), w in sorted(drafted.items(), key=lambda kv: (-kv[0][0], kv[0][1]))) or "none"
+        flat = "; ".join(f"{n} × {k}" if n > 1 else k for k, n in sorted(plain.items())) or "none"
+        rnd = ", ".join(f"R{r:g} × {n}" for r, n in sorted(rounds.items())) or "none"
+        print(f"| {name} | {walls} | {flat} | {rnd} |")
+    hs = housing_seal_faces(parts)
+    lead = ", ".join(f"{a:.0f}° to the axis, {length:.3f} long" for a, length in hs["lead_in"]) or "none"
+    print(f"\nHousing: lead-in chamfer at the front of the Ø{hs['bore']:.3f} bore: {lead}. On-axis features in the "
+          f"rear face (Y {hs['rear_y']:.2f}): " + ", ".join(f"Ø{d:.3f}" for d in hs["rear"]) + ".")
+
+    gl = oring_gland(parts)
+    if gl:
+        print("\n### Front cover O-ring gland\n")
+        print(f"{gl['name']}: {gl['cs']:.3f} cross-section, {gl['id']:.3f} ID, as drawn.\n")
+        print("| Item | CAD |")
+        print("|---|---|")
+        print(f"| Groove in the cover's spigot | root Ø{gl['root']:.3f}, {gl['width']:.3f} wide, "
+              f"Y {gl['groove_y'][0]:.3f} to {gl['groove_y'][1]:.3f} |")
+        print(f"| Housing bore; cover spigot; radial gap | Ø{gl['bore']:.3f}; Ø{gl['spigot']:.3f}; {gl['gap']:.4f} |")
+        print(f"| Gland depth (bore to groove root, on the radius) | {gl['depth']:.4f} |")
+        print(f"| Squeeze (cross-section less gland depth, over cross-section) | {gl['squeeze']:.1%} |")
+        print(f"| Stretch of the ID onto the groove root | {gl['stretch']:.1%} |")
+        print(f"| Groove fill (O-ring section over groove section) | {gl['fill']:.0%} |")
+        print(f"| O-ring centre against the groove centre, along Y | {gl['offset']:+.3f} (O-ring at Y "
+              f"{gl['ring_y']:.3f}) |")
+        print(f"| Cover flange face to spigot end (stack S5 assumes 0.885) | {gl['flange_to_end']:.3f} |")
+
     print("\n### Parts that share volume\n")
     print("| Parts | Pairs | in³ each | What it is |")
     print("|---|---|---|---|")
     found = overlaps(parts)
     for (names, kind), vols in sorted(found.items(), key=lambda kv: ("Clash" not in kv[0][1], kv[0][0])):
-        print(f"| {names[0]} / {names[1]} | {len(vols)} | {max(vols):.5f} | {kind} |")
+        each = f"{max(vols):.5f}" if max(vols) >= 1e-5 else f"{max(vols):.1e}"
+        print(f"| {names[0]} / {names[1]} | {len(vols)} | {each} | {kind} |")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else STEP)
+    args = sys.argv[1:]
+    parts_file = None
+    if "--parts" in args:
+        i = args.index("--parts")
+        parts_file = args[i + 1]
+        del args[i:i + 2]
+    main(args[0] if args else STEP, parts_file)

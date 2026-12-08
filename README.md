@@ -84,7 +84,8 @@ uv run calcs/pressure_cases.py
 uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
 uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
-uv run calcs/cad_check.py            # measures the 2026-12-03 assembly in cad/; give a path for another
+uv run calcs/cad_check.py            # measures the 2026-12-08 assembly in cad/ (about a minute); give a path for
+                                     # another, and --parts <file> to compare a parts-only export with it
 ```
 
 Each script prints Markdown tables that are pasted into the docs.
