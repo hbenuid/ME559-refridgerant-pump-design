@@ -59,6 +59,7 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [docs/manufacturing.md](docs/manufacturing.md) | Process candidates per component at 7,000 units/yr |
 | [docs/economics.md](docs/economics.md) | Cost model structure and economic levers |
 | [docs/serviceability.md](docs/serviceability.md) | Field repair, remanufacture and recycling: service routes, design features, repair-vs-swap decision |
+| [docs/bom.md](docs/bom.md) | Bill of materials for the assembly drawing (R3-00), with screw torques and consumables |
 | [docs/references.md](docs/references.md) | Sources |
 | [calcs/](calcs/) | Python calculations, run with uv (below). Every number in the docs should trace back to a script here |
 | [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/`; Granta chart and datasheet screenshots in `granta/` |
@@ -86,6 +87,7 @@ uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures
 uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
 uv run calcs/cad_check.py            # measures the 2026-12-08 assembly in cad/ (about a minute); give a path for
                                      # another, and --parts <file> to compare a parts-only export with it
+uv run calcs/bom.py                  # the BOM from the 2026-12-08 assembly, with screw torques (about 10 s)
 ```
 
 Each script prints Markdown tables that are pasted into the docs.

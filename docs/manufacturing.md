@@ -238,7 +238,7 @@ professor whether he wants SLOF labels on the drawings, as they aren't standard 
 | R3-01 Housing | Not started | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes |
 | R3-02 Front cover | Not started | Spigot, O-ring groove, flange holes |
 | R3-13 Motor adapter | Not started | Pilot 4.505/4.503 in, position Ø0.004 in to A, B; motor face parallel 0.002 in to A |
-| R3-00 Assembly | Not started | Exploded view with balloons, section view, BOM in the upper-left corner |
+| R3-00 Assembly | Not started; BOM content ready in [bom.md](bom.md) (2026-12-08) | Exploded view with balloons, section view, BOM in the upper-left corner |
 
 Heat-treat and coating specs go on the drawings: rotor gas nitrided to AMS 2759/6; shaft 17-4PH H1025 with HVOF
 WC-Co. Every drawing is exported to PDF and every part to STEP.

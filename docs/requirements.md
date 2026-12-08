@@ -212,7 +212,7 @@ day of the final presentation. The handout doesn't give that date ([Q19](open-qu
 | Item | Requirement |
 |---|---|
 | Scope | 3D CAD models, assemblies and drawings for every part, including off-the-shelf (OTS) parts. Fasteners are the only exception. |
-| Part numbers | Every part, OTS included, has a unique part number assigned by us. The scheme is assembly-coded ([D19](decisions.md)). |
+| Part numbers | Every part, OTS included, has a unique part number assigned by us. The team's R3-xx numbers, after the Onshape part names ([D46](decisions.md), which replaced D19's assembly-coded ranges). |
 | OTS part drawings | Overall dimensions, vendor name and vendor part number. Our part number goes in the title block; the vendor's goes in a note. |
 | Made-part drawings | Communicate design intent and show an understanding of the material and process chosen. Dimensions of size, location, orientation and form (SLOF), using GD&T where it applies. |
 | Cast or molded parts | Any part made in a reusable mold or pattern also shows the parting line, draft angle, and proposed gate and ejector locations, where they apply. |

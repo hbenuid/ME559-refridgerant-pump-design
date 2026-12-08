@@ -882,7 +882,7 @@ at all. These are general rules; confirm values per grade (Shigley's is the stan
 The assembly BOM lists every consumable and where it's used
 ([final deliverables](requirements.md#final-deliverables)). Inside the housing, a consumable sits in liquid R-134a
 for the life of the pump, so it needs the same compatibility check as a structural material
-([Q21](open-questions.md)).
+([Q21](open-questions.md)). The BOM's consumables and the screw grade are in [bom.md](bom.md#consumables).
 
 | Consumable | Likely use | Concern |
 |---|---|---|

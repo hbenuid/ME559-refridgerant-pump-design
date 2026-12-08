@@ -768,7 +768,8 @@ Only in how the model is drawn, with no part changed:
 - **The cover O-ring** is mated half out of its groove (point 3).
 - **The vanes** are drawn in and out of their slots (point 4).
 - **Not drawn:** the hub nut and washer, the magnets, the motor screws, and WEG's motor in place of the placeholder
-  block ([cad/vendor/](../cad/vendor/), [D35](decisions.md)).
+  block ([cad/vendor/](../cad/vendor/), [D35](decisions.md)). The BOM lists the nut, washer and motor screws all the
+  same; the shaft's thread takes a jam nut but not a full-height one ([bom.md](bom.md#rows-not-in-the-cad)).
 - **No material** is assigned to any part in the file; they are chosen in [D37](decisions.md)–[D44](decisions.md).
 
 ### How it was checked

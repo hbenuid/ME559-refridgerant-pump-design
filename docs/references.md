@@ -75,6 +75,24 @@ Add each source when it is first used, and say what it's used for. Mark anything
   files in [calcs/cad_check.py](../calcs/cad_check.py).
 - text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11, and 0.11.21 on 2026-12-03. A second
   STEP reader for the [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
+- Fastenal, *Mechanical Properties of Inch Fasteners* (rev. 2009-08-25,
+  <https://crafter.fastenal.com/static-assets/pdfs/Mechanical_Properties_of_Inch_Fasteners.pdf>), read 2026-12-08.
+  ASTM A574 socket head cap screws up to 1/2 in: proof stress 140,000 psi, minimum tensile strength 180,000 psi
+  (135,000 and 170,000 psi above 1/2 in). The PDF's text came out jumbled, so the rows were matched by their size
+  ranges (check against ASTM A574 Table 2; McMaster-Carr's current listings give 170,000 psi tensile). Used for the
+  [screw torques](bom.md#screw-torques).
+- Budynas, R. G., Nisbett, J. K. *Shigley's Mechanical Engineering Design*. McGraw-Hill. Eq. 8-27 (torque T = K F d,
+  K = 0.20) and Eq. 8-31 (preload 0.75 × proof load for a reused joint); Table A-24 (gray cast iron: shear modulus of
+  rupture 40 kpsi against 31 kpsi tensile for ASTM 30). Used for the [screw torques](bom.md#screw-torques). From
+  memory, not yet checked against the book (check).
+- FED-STD-H28/2 and ASME B1.1, as in *Machinery's Handbook*: the shear area of a tapped thread, and the class 3A and 2B
+  thread limits for 1/4-20, 5/16-18 and 3/8-16. Used for the strip check in [bom.md](bom.md#screw-torques). From
+  memory (check).
+- Ductile Iron Society, *Ductile Iron Data for Design Engineers*: the shear strength of ductile iron is about 0.9 ×
+  its tensile strength. Used for the strip check in [bom.md](bom.md#screw-torques). From memory (check).
+- ASME B18.2.2 (3/8 in hex and jam nut heights, 0.337 and 0.227 in at most), ASME B18.22.1 (3/8 in SAE flat washer,
+  0.080 in thick at most), ASME B18.8.2 (hardened ground dowel pins) and ANSI B17.1 (key sizes against shaft
+  diameter). Used in [bom.md](bom.md). From memory (check).
 
 ## Motor catalogs
 

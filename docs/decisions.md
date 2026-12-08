@@ -22,8 +22,8 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D16 | — | Bearing type: product-lubricated sleeve vs. rolling-element | **Open**: trade study in [functional-design.md](functional-design.md#bearing-trade-study); the team's working choice (2026-12-03) is carbon-graphite sleeve bushings, whose material D43 sets |
 | D17 | 2026-10-22 | The 50,000 h MTBF applies to the pump mechanism only | Decided |
 | D18 | 2026-10-22 | Tooling is amortized over 5 years of production (35,000 units) | Decided |
-| D19 | 2026-10-29 | Part numbers are assembly-coded | Decided; ranges to finalize with the part list. The team's drawings use R3-00 to R3-13 instead ([Q39](open-questions.md)) |
-| D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided |
+| D19 | 2026-10-29 | Part numbers are assembly-coded | Superseded by D46 (2026-12-08): the team's R3-xx numbers |
+| D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided; torques in [bom.md](bom.md#screw-torques) (2026-12-08) |
 | D21 | 2026-10-29 | Materials are chosen with Ashby's method in Granta EduPack 2026 R1, Level 3 database | Decided |
 | D22 | 2026-11-03 | Granta screens use only numeric requirements as Limit stages, passing on the whole record; no hand-picked families | Decided |
 | D23 | 2026-11-03 | The metal stack is screened with a fracture toughness minimum of 10 ksi·in^0.5; the all-carbon stack is judged from supplier data | Decided |
@@ -49,6 +49,8 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
 | D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
 | D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now |
+| D46 | 2026-12-08 | Part numbers: the team's R3-xx from the Onshape part names; bought parts, fasteners and consumables from R3-16 on | Decided; supersedes D19, answers [Q39](open-questions.md#answered) |
+| D47 | 2026-12-08 | Socket head cap screws: alloy steel ASTM A574, black oxide | Decided |
 
 ## D1: Liquid pump
 
@@ -258,11 +260,16 @@ Update (2026-12-03): the team's tracker and first drawings number parts R3-00 to
 (R3-00 assembly, R3-01 housing … R3-13 motor adapter), not in these ranges. Which scheme stands is to ask the team
 ([Q39](open-questions.md)).
 
+Update (2026-12-08): superseded by [D46](#d46-part-numbers-the-teams-r3-xx). The team's R3-xx numbers stand.
+
 ## D20: Fasteners in the BOM
 
 The handout exempts fasteners from drawings but says the BOM lists each part and asks for fastener torque specs. Each
 fastener is listed in the BOM by its standard designation (size, length, type, grade), with quantity and torque. It
 gets no drawing.
+
+Update (2026-12-08): the BOM and every screw's torque are in [bom.md](bom.md), from
+[calcs/bom.py](../calcs/bom.py). The screw grade is [D47](#d47-socket-head-cap-screws-astm-a574).
 
 ## D21: Materials selection method
 
@@ -734,3 +741,38 @@ What it means:
   at the CAD's 0.0006 in side gap is still to do ([Q31](open-questions.md)).
 
 Locked for now: reopening the physical design takes a new entry that supersedes this one.
+
+## D46: Part numbers: the team's R3-xx
+
+Decided on 2026-12-08, while building the BOM ([bom.md](bom.md)). It supersedes [D19](#d19-assembly-coded-part-numbers)
+and answers [Q39](open-questions.md#answered).
+
+- The parts in the Onshape model keep the team's numbers, after their part names: R3-00 the assembly, R3-01 housing to
+  R3-14 motor, R3-15a rotor key and R3-15b hub key.
+- Bought parts, fasteners and consumables that have no Onshape number carry on from R3-16, in BOM order: dowels,
+  O-rings, screws, then the parts not in the CAD (can O-ring, hub nut, washer) and the assembly oil.
+
+Why:
+
+- The numbers are already on the team's first drawings (R3-04 cam ring, R3-06 rotor), and they match the Onshape
+  names, so a part is found in the model by its number.
+- D19's ranges would have shown at a glance which parts make up the field repair cartridge. That grouping is kept in
+  [serviceability.md](serviceability.md) instead.
+
+## D47: Socket head cap screws: ASTM A574
+
+Decided on 2026-12-08, while building the BOM. Every socket head cap screw (cover, can, housing to adapter, adapter to
+motor) is alloy steel to ASTM A574, black oxide. The low-head cover screws are the same alloy steel, black oxide.
+
+Why:
+
+- It is the most common socket head cap screw and the strongest of the usual choices (proof stress 140,000 psi up to
+  1/2 in, check), which gives the most preload margin for the cover at 300 psig. Standard torque values apply
+  ([screw torques](bom.md#screw-torques)).
+- All the screws are outside the refrigerant, so they need no R-134a compatibility check.
+- Granta isn't used to choose bought fasteners. Its AISI 4140 quenched and tempered record stands in for A574 in the
+  [standard parts chart](materials.md#standard-parts-in-granta-reference-only), at 148–182 ksi yield.
+
+Against: black oxide gives little protection if the basement floods ([requirements.md](requirements.md)). 18-8
+stainless doesn't rust but has about half the strength. Zinc-plated alloy screws need baking against hydrogen
+embrittlement. Both were weighed and not chosen.
