@@ -414,7 +414,8 @@ stand like this in the 2026-12-08 STEP. The team has since locked the physical d
   flange ([manufacturing.md](manufacturing.md#01-housing)).
 - Shoulder at Y 2.20: done. The shaft now steps from Ø0.625 to Ø0.500 at Y 2.20, where the inner hub starts
   ([Q35](open-questions.md)). The hub nut and washer aren't drawn.
-- Inner magnet hub keyway: not cut; the hub is unchanged (4.712 in³).
+- Inner magnet hub keyway: not cut; the hub is unchanged (4.712 in³). Its bore is also 0.700, loose on the shaft's
+  0.500 step (point 23).
 - Adapter thread depth (0.68 to 0.64): overtaken. The adapter is redrawn, and the housing screws now thread through
   its 0.500 ears (point 7).
 - Cover flange-to-spigot length: 0.885, what stack S5 assumes
@@ -510,6 +511,8 @@ sealing face).
 | Bushing centres apart; inner hub centre beyond the rear bushing | 1.580, 2.035 | For step 5 (bearing load) |
 | Containment can | ID 2.440, OD 2.520, wall 0.040, flat end 0.040 thick, flange 0.100 | Material open ([Q28](open-questions.md)) |
 | Inner magnet hub | OD 2.300, Y 2.20 to 3.45 | Magnets not drawn |
+| Inner hub bore on the shaft step under it; radial gap; keyway | 0.700 on 0.500; 0.100; none | — |
+| Hub key: top above the shaft, top below the hub bore | 0.0625, 0.0375 | — |
 | Outer magnet hub bore | 2.800, Y 2.30 to 4.15 | Magnets not drawn |
 | Radial gaps: inner hub to can, can to outer hub, total | 0.070, 0.140, 0.250 | — |
 | Axial overlap of the two hubs | 1.150 | — |
@@ -613,15 +616,21 @@ until its tip touches the ring, which also undoes the misplaced vanes of the 202
 counterclockwise seen from the front, so the −X port is the inlet, as [Q34](open-questions.md) assumes. WEG's motor
 ([D35](decisions.md), [references.md](references.md#vendor-cad)) replaces the team's placeholder block, seated on the
 adapter as in the [motor fit](#fit-on-the-teams-adapter). It is one solid, so its shaft and key stay still while the
-outer hub turns. [figures/pump_running.gif](figures/pump_running.gif) shows one turn of the 2026-12-08 snapshot at
-1/180 of real speed, with the front cover, its O-ring and the front end plate left off.
+outer hub turns. The inner magnet hub is redrawn to fit the shaft (point 23): its bore is closed to 0.500 in, line to
+line with the shaft, and a keyway is cut right through it, as wide as the 1/8 in key and as deep as its top, so the key
+fills it with no gap. ANSI B17.1 hub keyways allow some clearance over the key (check). The hub as received stays in
+the STEP.
+[figures/pump_running.gif](figures/pump_running.gif) shows one turn of the 2026-12-08 snapshot at 1/180 of real speed,
+with the front cover, its O-ring and the front end plate left off.
 
 text-to-cad's interference check, run on the 2026-12-08 snapshot with WEG's motor, as built and at six points in the
 turn, finds no moving part sharing volume with another. No vane cuts into the ring or the rotor, and the shaft, rotor
 and hubs clear the bushings, end plates and can. 23 fixed overlaps remain, the same at every point: the 22 in the
 table above that don't involve the vanes, and the motor's shaft key in the outer hub's plain bore (the missing
-keyway). The check treats every part as rigid and exact: it says nothing about bushing running clearance, deflection
-or thermal growth.
+keyway). Run again as built with the refitted inner hub (2026-12-08), it finds the same 23, and the hub shares no
+volume with the shaft or its key; the hub, shaft and key turn as one, so the turn doesn't change that. A keyway
+deliberately cut 90° away from the key stops the model's build, so its own check works. The check treats every part
+as rigid and exact: it says nothing about bushing running clearance, deflection or thermal growth.
 
 ### What it means
 
@@ -745,6 +754,14 @@ Unchanged since 2026-12-03:
     dead end ([Q32](open-questions.md)).
 22. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its
     effect isn't modelled.
+23. **The inner hub is loose on the shaft, and its key can't drive it.** The hub's bore is 0.700 in, but the shaft
+    step under it is 0.500 in, so the hub has 0.100 in of play all round. That is more than the 0.070 in gap between
+    the hub and the can, so a loose hub could touch the can. The hub has no keyway. The 1/8 in hub key stands
+    0.0625 in above the shaft, so its top is still 0.0375 in inside the bore and never reaches the hub. Nothing
+    carries the coupling's torque to the shaft. The bore should be 0.500 in, to fit the shaft, with a 1/8 in keyway
+    right through. The hub is bought with the coupling ([bom.md](bom.md)), so that is the bore to order. The fit
+    isn't set yet, and the keyway depth is to be checked against ANSI B17.1. The [running model](#running-motion)
+    draws the hub that way (found 2026-12-08).
 
 ### Known issues in the locked design
 
@@ -761,6 +778,8 @@ In the parts:
 - **Pins:** the ring dowels are loose in every part, and the anti-rotation pin is a press fit in the rear end plate
   where the tracker has a clearance hole (point 8).
 - **Outer hub:** its bore has no keyway for the motor's 3/16 in key ([motor fit](#fit-on-the-teams-adapter)).
+- **Inner hub:** its bore is 0.700 on the shaft's 0.500 step, with no keyway, so nothing drives it. It should be
+  0.500 with a 1/8 in keyway (point 23).
 - **The can's flat end** is far too thin for 300 psig; the drawn can stands in for the bought one (point 18).
 
 Only in how the model is drawn, with no part changed:
