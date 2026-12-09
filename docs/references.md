@@ -117,6 +117,50 @@ load, so every value here is to check against the makers' data sheets. Used for 
   Baldor catalog (<https://www.baldor.com/catalog/EM3555>), MRO Supply
   (<https://www.mrosupply.com/electric-motors/25760_em3555_baldor/>).
 
+## Supplier sources
+
+Read on 2026-12-08 for the [vendors](bom.md#vendors) of the bought parts, and checked against the pages the same day.
+Where a page refused automated reading, the claim rests on a search summary and says so.
+
+- KTR, catalog section *Magnetic couplings*, catalog pages 210–223, undated
+  (<https://www.ktr.com/fileadmin/ktr/media/Tools_Downloads/kataloge/06_magnetic_couplings.pdf>). Read directly. MINEX-S
+  with a stainless can, sizes SA 22/4 to SB 60/8: torque, materials, can PN/Pmax by size (SA 60/8: 40/60 bar),
+  bores and an ordering example. Hastelloy cans from size 75/10 (25/37.5 bar). Overview: stainless cans "up to 90
+  bar depending on size".
+- KTR, *MINEX-S with containment shroud made of stainless steel or Hastelloy*, operating and assembly instructions
+  KTR-N 46510 EN, edition 10, 2020 (<https://www.ktr.com/dam/jcr:9b45bffc-5cb9-4adf-9978-b3a34a38d45d/46510EN000000.PDF>).
+  Read directly. Table 1: dimensions of SA 22/4 to SB 60/8, stainless cans only. Selection data: can pressure 16 bar,
+  25 bar for Hastelloy; NdFeB to 150 °C, Sm2Co17 to 300 °C; 3600 RPM with KTR's standard metal cans. Its 16 bar
+  disagrees with the catalog's size table, to confirm with KTR. Product pages:
+  <https://www.ktr.com/us/en/products/minex-s-magnetic-couplings-with-containment-shroud/> (stainless 0.15–14 N·m,
+  Hastelloy 10–1,000 N·m).
+- jbj Techniques, *Permanent magnetic couplings* catalog
+  (<https://pdf.directindustry.com/pdf/jbj-techniques-limited/permanent-magnetic-couplings-power-transmission-no-mechanical-connection/15183-632383.html>):
+  3–600 N·m, stainless cans below 30 bar, polymer cans below 10 bar, 3600 RPM. From a search summary; the catalog
+  pages refused automated reading.
+- AutomationDirect, WEG 00236ET3E56C-S at $469.00, 5 in stock, made in Mexico, 56HC frame
+  (<https://www.automationdirect.com/pn/00236ET3E56C-S>). Read directly.
+- MRO Supply, WEG 00236ET3E56C-S at $511.69 each, no stock shown
+  (<https://www.mrosupply.com/motors/2853307_00236et3e56c-s_weg/>). Read directly.
+- Metallized Carbon Corp. (Metcar), press release on custom carbon-graphite vanes, rotors and end plates for rotary
+  pumps, made to customers' prints in several grades (<https://machinerylubrication.com/Articles/Print/28563?id=28563>).
+  From a search summary. Metcar's own pages (<https://www.metcar.com/en-us/industry/industrial>) list pump bearings
+  and metal-impregnated grades but no vanes and no antimony grade.
+- Helwig Carbon Products, Milwaukee, company profile: carbon-graphite vanes, rotors, bearings, bushings, seals and end
+  plates for pumps (<https://www.helwigcarbon.com/wp-content/uploads/2020/08/Company-Profile.pdf>). From a search
+  summary.
+- Marco Rubber, *What O-rings do you need for air conditioning?*, 2025-07-08 (<https://www.marcorubber.com/blog/?p=678>).
+  Read directly. HNBR: "excellent resistance to R134a ... as well as ... PAG and POE"; its chart rates EPDM good with
+  R-134a and POE, neoprene good and fair, FKM fair (verify) with R-134a. A seller's guide, not Parker's data.
+- Holo-Krome, product standard for alloy steel low-head socket cap screws, REV-01, 2011
+  (<https://www.globalindustrial.com/site/images/holokrome/lowhead.pdf>): ASME B18.3 dimensions, ASTM A574 material,
+  ASTM F835 mechanical properties. From a search summary (check the current standard).
+- Nu-Calgon, Product Bulletin 3-68, *Emkarate RL Lubricants*
+  (<https://resource.bakerdist.com/is/content/Watscocom/Gemaire/nu-calgon_4314-64_article_1372691419658_en_ss.pdf?fmt=pdf>).
+  Read directly: POE oils "designed specifically for use with HFC refrigerants"; RL32-3MAF approved by Copeland. It
+  gives no package part numbers. Nu-Calgon 4314-66 is the gallon (Zoro, <https://www.zoro.com/k/ultra-32-3maf/>) and
+  4314-64 the quart; Copeland 2311777 is RL32-3MAF in a gallon. All three from search summaries.
+
 ## Course material
 
 Lecture files received 2026-12-03 as a Google Drive download. They are kept in `course/`, which git ignores: the repo
