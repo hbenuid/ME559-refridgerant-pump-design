@@ -48,9 +48,10 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D42 | 2026-12-03 | Shaft: 17-4PH stainless (UNS S17400), condition H1025, HVOF WC-Co coating on the journals | Decided; confirms the team's choice |
 | D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
 | D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
-| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revision of 2026-12-09 keeps the size (update 2026-12-10) |
+| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revision of 2026-12-09 keeps the size (update 2026-12-10); the anti-rotation pin holes reopened by D48 |
 | D46 | 2026-12-08 | Part numbers: the team's R3-xx from the Onshape part names; bought parts, fasteners and consumables from R3-16 on | Decided; supersedes D19, answers [Q39](open-questions.md#answered) |
 | D47 | 2026-12-08 | Socket head cap screws: alloy steel ASTM A574, black oxide | Decided |
+| D48 | 2026-12-10 | Anti-rotation pin: press fit in the housing, clearance hole in the rear end plate | Decided; updates D45 for these two holes |
 
 ## D1: Liquid pump
 
@@ -766,6 +767,11 @@ and the text-to-cad models now use the 2026-12-09 file, and the
 [known issues](functional-design.md#known-issues-in-the-locked-design) are those it still has. The 2026-12-08 files
 stay in `cad/`. Whether the team counts this as reopening the lock, or as part of it, is to check with the team.
 
+Update (2026-12-10): [D48](#d48-anti-rotation-pin-press-fit-in-the-housing-clearance-hole-in-the-rear-plate) settles
+the anti-rotation pin holes: a Ø0.1873 in press fit in the housing and the Ø0.1950 in clearance hole of the team's
+tolerance workbook in the rear end plate. The 2026-12-08 file had the press fit in both; the 2026-12-09 revision has
+the clearance hole in both.
+
 ## D46: Part numbers: the team's R3-xx
 
 Decided on 2026-12-08, while building the BOM ([bom.md](bom.md)). It supersedes [D19](#d19-assembly-coded-part-numbers)
@@ -804,3 +810,34 @@ Why:
 Against: black oxide gives little protection if the basement floods ([requirements.md](requirements.md)). 18-8
 stainless doesn't rust but has about half the strength. Zinc-plated alloy screws need baking against hydrogen
 embrittlement. Both were weighed and not chosen.
+
+## D48: Anti-rotation pin: press fit in the housing, clearance hole in the rear plate
+
+Chosen on 2026-12-10, after the check of the team's drawings
+([drawing check](manufacturing.md#drawing-check-2026-12-10)). It updates
+[D45](#d45-physical-design-locked-at-the-2026-12-08-cad) for these two holes.
+
+The 3/16 × 1/2 dowel pin (R3-17) that stops the pumping cartridge turning in the housing:
+
+- **Housing (R3-01):** a press fit. Hole Ø0.1873 +0.0002/−0 in, 0.300 ±0.005 in deep to full diameter, at R1.300 in
+  basic at the top, position Ø0.003 in to A and B. The pin stays in the housing.
+- **Rear end plate (R3-05):** a clearance hole. Ø0.1950 +0.0010/−0 in, 0.250 ±0.005 in deep, at R1.300 in basic at
+  the top, position Ø0.002 in to A and B. Datum B is the plate's two ring-dowel holes, which already fix its rotation,
+  so the workbook's third datum, C, isn't needed.
+
+Why:
+
+- **Stack S6 needs it.** With the pin pressed into both parts, as in the CAD of 2026-12-08, the plate's hole has to
+  line up with the pin within the cartridge's float in the housing bore, and S6 fails all three ways: about 24% of
+  assemblies would need the pin or the cartridge forced. With the clearance hole it passes all three ways, with
+  0.00035 in to spare in the worst case ([tolerance analysis](manufacturing.md#tolerance-analysis)).
+- **It is the team's own design.** The tolerance workbook's Changes sheet has the press fit in the housing and the
+  clearance hole in the plate, the tracker has the clearance hole in the plate, and the team's drawings R3-05 and
+  R3-01-PC of 2026-12-10 draw them that way. The CAD has had neither pair: the 2026-12-08 export pressed the pin into
+  both parts, and the 2026-12-09 revision leaves it loose in both, so it can drop out when the cartridge comes out
+  ([CAD check](functional-design.md#cad-check), point 5).
+- **Service:** the cartridge lifts off the pin, which stays in the housing, so a field repair never has to pull a
+  pressed pin.
+
+To do: the next Onshape export should have the housing's hole back at Ø0.1873 (check it with `calcs/cad_check.py`),
+and the housing drawing R3-01, which draws its hole Ø0.195, goes back to Ø0.1873.

@@ -450,12 +450,12 @@ Everything else measures as on 2026-12-09. What it means:
 
 - **The adapter's core box no longer has to split** (point 7). One core, drawn out to the rear, forms the inside and
   the windows again, as on 2026-12-08.
-- **The housing holds the pin again, but so does the rear plate.** Point 5 asked for a press fit in the housing and a
-  clearance hole in the plate. With the pin pressed into both, the plate's hole has to line up with the pin within the
-  cartridge's float in the bore, so stack S6 fails: about a quarter of assemblies would need the pin or the cartridge
-  forced ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)). The cartridge would also have to be
-  pulled off a pressed pin at every service. The plate's hole wants the workbook's Ø0.1950, with the housing's kept
-  at Ø0.1873.
+- **The housing holds the pin again, but so does the rear plate.** [D48](decisions.md) has a Ø0.1873 press fit in
+  the housing and a Ø0.1950 clearance hole in the plate. The housing now follows it; the plate doesn't. With the pin
+  pressed into both, the plate's hole has to line up with the pin within the cartridge's float in the bore, so stack
+  S6 fails: about a quarter of assemblies would need the pin or the cartridge forced
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)). The cartridge would also have to be pulled
+  off a pressed pin at every service. The plate's hole goes back to Ø0.1950.
 - **The motor still can't go on** (point 1): the pilot bore is drafted as on 2026-12-09.
 
 ### Parts
@@ -721,6 +721,8 @@ New on 2026-12-09:
    workbook, so the stack S6 failure found on the 2026-12-08 CAD, where the plate's hole was a press fit, no longer
    applies as drawn. The workbook has no clearance in the housing, though, so S6 and its clocking play are still to be
    rerun with the pin loose there ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
+   [D48](decisions.md) (2026-12-10) settles it as the tracker and the workbook have it: the housing hole goes back to a
+   Ø0.1873 press fit and the plate keeps its Ø0.1950 clearance hole, which passes S6.
 6. **The cover screws sit in counterbores.** Each of the six cover screw holes has a Ø0.531 counterbore, 0.100 deep,
    and the low-head screws sit 0.100 deeper. They now have 0.590 of thread in the housing's 0.650 tapped holes, where
    they had 0.490, which raises their strip margin from 1.95 to 2.35 ([bom.md](bom.md#screw-torques)).
@@ -869,9 +871,10 @@ In the parts:
 - **Hub nut:** the hub is flush with the end of its shaft step, so the nut may clamp the step instead of the hub, and
   the washer's bore rests on the thread's root fillet (point 3). New on 2026-12-09.
 - **Pins:** the anti-rotation pin is loose in both its holes, where the housing should hold it, and stack S6 is still
-  to be rerun with it loose in the housing (point 5). In the parts file of 2026-12-10 it is pressed into both, so
-  the housing holds it but stack S6 fails ([parts file of 2026-12-10](#the-parts-file-of-2026-12-10)). The ring
-  dowels are loose in every part (point 16).
+  to be rerun with it loose in the housing (point 5). [D48](decisions.md) puts the housing hole back to a press
+  fit. The parts file of 2026-12-10 does that, but presses the pin into the rear plate too, against D48, so stack S6
+  fails ([parts file of 2026-12-10](#the-parts-file-of-2026-12-10)). The ring dowels are loose in every part
+  (point 16).
 - **Casting rounds** are R0.1 everywhere, under the tracker's R0.12 minimum (point 10).
 - **No lead-in chamfer** at the front of the housing's Ø4.375 bore, where the cover O-ring goes in (point 10).
 - **No can O-ring**, and no face groove for one in the housing or the can.

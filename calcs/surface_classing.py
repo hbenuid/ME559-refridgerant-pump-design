@@ -1,7 +1,7 @@
 """Surface classing of the parts the team makes: check it, finish it and write it back as a STEP.
 
 The team's export of 2026-12-10 (cad/2026-12-10__Mag_pump_parts_classing.step, one of each of the 12 parts the team
-makes) colours every face by class. The team hasn't written its key down (Q41), so this script reads the colours with
+makes) colours every face by class. The team hasn't written its key down (Q45), so this script reads the colours with
 the key below. The key follows how the team used the colours, and ties "critical" to the tolerance stacks S1-S8
 (docs/manufacturing.md, tolerance analysis), the seals and the drawing datums:
 
