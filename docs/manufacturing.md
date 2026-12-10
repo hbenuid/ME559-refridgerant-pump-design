@@ -167,6 +167,9 @@ The team's workbook, *R3 Vane Pump · Tolerance analysis*, first pass of 2026-11
 and the design changes the stacks led to. [calcs/tolerance_stacks.py](../calcs/tolerance_stacks.py) reads it and works
 every stack out again; every number in this section comes from that script (`uv run calcs/tolerance_stacks.py`).
 Inches throughout; a gap is positive when there is clearance. The write-up of 2026-12-01 still isn't in the repo.
+For the report and slides, [docs/tolerance-stacks.xlsx](tolerance-stacks.xlsx) is a short version of the team's
+stacks: a summary row per stack and one small block of contributors each, as values, written by
+[calcs/tolerance_sheet.py](../calcs/tolerance_sheet.py).
 
 **Method:** a vector loop per stack, in the class method: one gap per loop, radii not diameters (a diameter enters at
 half), and position and runout zones as ± zero-length vectors. Limits that aren't equal are first turned into a

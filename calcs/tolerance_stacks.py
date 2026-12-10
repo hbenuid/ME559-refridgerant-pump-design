@@ -87,6 +87,7 @@ class Row:
     direction: int
     sensitivity: float
     mc: str = "size"
+    callout: str = ""  # the drawing callout, as the team wrote it
 
     @property
     def mid(self):
@@ -124,7 +125,7 @@ def read(path):
         while ws[f"A{r}"].value and len(str(ws[f"A{r}"].value)) == 1:
             v = lambda col: ws[f"{col}{r}"].value
             rows.append(Row(v("A"), v("B"), v("C"), v("D"), v("F"), v("G"), v("H"), v("K"), v("L"),
-                            MC_KIND.get(ws.title, {}).get(v("A"), "size")))
+                            MC_KIND.get(ws.title, {}).get(v("A"), "size"), v("E")))
             r += 1
         stacks.append(Stack(ws.title, ws["A1"].value.split("·", 1)[1].strip(), ws["F3"].value, ws["I3"].value, rows,
                             MODE.get(ws.title, "line")))

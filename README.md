@@ -90,6 +90,7 @@ uv run calcs/cad_check.py            # measures the 2026-12-08 assembly in cad/ 
 uv run calcs/bom.py                  # the BOM from the 2026-12-08 assembly, with screw torques (about 10 s)
 uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reproduced and checked against the CAD;
                                      # give a path to check a newer workbook
+uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report
 ```
 
 Each script prints Markdown tables that are pasted into the docs.
