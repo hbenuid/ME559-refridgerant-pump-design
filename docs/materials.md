@@ -8,8 +8,11 @@ of 2026-11-30 are kept, with what changed, under [team's choices](#teams-choices
 maker's material. Candidates further down are the starting points the screens worked from; material properties are
 typical values to confirm against a specific grade's data sheet.
 
-A material comparison document (PDF) is one of the [final deliverables](requirements.md#final-deliverables). The
-candidate tables here are its starting point.
+A material comparison document (PDF) is one of the [final deliverables](requirements.md#final-deliverables). It is
+[material-comparison.pdf](material-comparison.pdf) (11 pages, 2026-12-10), built from this file's Granta screens and
+D37–D44 by [calcs/material_comparison.py](../calcs/material_comparison.py): for each made part, the candidates, their
+Granta data, the deciding chart and why the choice won; then the bought parts, what was ruled out, and the check
+against refrigerant machinery. Edit the script and rerun it, rather than editing the PDF.
 
 ## Current choices
 
