@@ -34,16 +34,16 @@ From `uv run calcs/bom.py`. The CAD has 24 distinct parts, 49 in all, and every 
 | 7 | R3-07 | Vane. Antimony-impregnated carbon-graphite, molded and ground | 7 |
 | 8 | R3-08 | Shaft. 17-4PH stainless (UNS S17400) H1025, turned and ground, HVOF WC-Co on the journals | 1 |
 | 9 | R3-09 | Bushing. Antimony-impregnated carbon-graphite, pressed in and finish-bored | 2 |
-| 10 | R3-10 | Inner magnet hub, magnets encapsulated. Bought with the magnetic coupling | 1 |
-| 11 | R3-11 | Containment can, 316L, rated 300 psig at 150 °F, UL 207. Bought with the magnetic coupling | 1 |
-| 12 | R3-12 | Outer magnet hub, 3/16 keyway and set screw for the motor shaft. Bought with the magnetic coupling | 1 |
+| 10 | R3-10 | Inner magnet rotor. KTR MINEX-S SA 60/8 internal rotor, Sm2Co17, bored 0.500 H7 with a 1/8 keyway | 1 |
+| 11 | R3-11 | Containment can. KTR MINEX-S SA 60/8 containment shroud, stainless 1.4571, to be rated 300 psig at 150 °F | 1 |
+| 12 | R3-12 | Outer magnet rotor. KTR MINEX-S SA 60/8 external rotor, Sm2Co17, bored 0.625 H7 with a 3/16 keyway and set screw for the motor shaft | 1 |
 | 13 | R3-13 | Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast, machined | 1 |
 | 14 | R3-14 | Motor. WEG 00236ET3E56C-S: 2 hp, 2-pole, 3-phase, TEFC, NEMA 56C face | 1 |
-| 15 | R3-15a | Rotor key. Square key 3/16 x 3/16 x 1/2, round ends, from key stock | 1 |
-| 16 | R3-15b | Hub key. Square key 1/8 x 1/8 x 1, round ends, from key stock | 1 |
-| 17 | R3-16 | Dowel pin 3/16 x 1-1/2, hardened and ground, alloy steel, ASME B18.8.2 | 2 |
-| 18 | R3-17 | Dowel pin 3/16 x 1/2, hardened and ground, alloy steel, ASME B18.8.2 | 1 |
-| 19 | R3-18 | O-ring AS568-243 (4.109 ID x 0.139 CS), front cover | 1 |
+| 15 | R3-15a | Rotor key. Square key 3/16 x 3/16 x 1/2, round ends, carbon steel. McMaster-Carr 98870A696 | 1 |
+| 16 | R3-15b | Hub key. Square key 1/8 x 1/8 x 1, round ends, carbon steel. McMaster-Carr 98870A664 | 1 |
+| 17 | R3-16 | Dowel pin 3/16 x 1-1/2, hardened and ground, alloy steel, ASME B18.8.2. Zoro 18R150DPSO | 2 |
+| 18 | R3-17 | Dowel pin 3/16 x 1/2, hardened and ground, alloy steel, ASME B18.8.2. McMaster-Carr 98381A505 | 1 |
+| 19 | R3-18 | O-ring AS568-243 (4.109 ID x 0.139 CS), HNBR, front cover. Parker 2-243 N1239-70 | 1 |
 | 20 | R3-19 | Socket head cap screw 1/4-20 UNC-3A x 1/2, ASTM A574, black oxide. Torque 165 in·lbf (14 ft·lbf) | 6 |
 | 21 | R3-20 | Low-head socket head cap screw 5/16-18 UNC-3A x 1-1/4, alloy steel, black oxide. Torque 345 in·lbf (29 ft·lbf) | 6 |
 | 22 | R3-21 | Socket head cap screw 3/8-16 UNC-3A x 1, ASTM A574, black oxide. Torque 610 in·lbf (51 ft·lbf) | 8 |
@@ -166,12 +166,12 @@ distributor.
 
 | Items | Part | First candidate | Backup | Notes |
 |---|---|---|---|---|
-| 10, 11, 12 | Magnetic coupling and can | KTR, MINEX-S size SA 60/8 with a stainless can | jbj Techniques (UK) | KTR's two documents disagree on the can's pressure rating. See [below](#magnetic-coupling). |
+| 10, 11, 12 | Magnetic coupling and can | KTR, MINEX-S size SA 60/8 with a stainless can. Drawn as this coupling on 2026-12-10 ([D49](decisions.md)) | jbj Techniques (UK) | KTR's two documents disagree on the can's pressure rating. See [below](#magnetic-coupling). |
 | 14 | Motor, WEG 00236ET3E56C-S | AutomationDirect: $469.00, 5 in stock (2026-12-08) | MRO Supply: $511.69 | Ask WEG for an OEM price at volume. |
 | 7, 9 | Vanes and bushings, antimony-impregnated carbon-graphite | Metallized Carbon Corp. (Metcar): makes carbon-graphite vanes, rotors and end plates for rotary pumps to customers' prints, grade picked for the duty | Helwig Carbon (Milwaukee): makes carbon-graphite vanes, rotors, bearings and bushings for pumps. Morgan Advanced Materials, Schunk and Mersen not checked. | Made to our drawing, not catalog parts. One supplier makes both ([D39](decisions.md), [D43](decisions.md)). Neither maker names an antimony grade in what was read: ask for one, with its data sheet, PV rating and wear in liquid R-134a. |
-| 19, 23 | O-rings | Parker O-Ring & Engineered Seals, through a distributor | Marco Rubber, Apple Rubber | Compound open ([Q37](open-questions.md)). Marco Rubber's chart rates HNBR excellent and EPDM good with both R-134a and POE oil (check against Parker's handbook). Item 23's size comes from the can maker. |
-| 17, 18, 20–22, 24, 25 | Dowel pins, screws, hub nut, washer | McMaster-Carr, for the prototype | Fastenal, for production | Holo-Krome makes A574 screws, low-head screws and dowel pins. Its low-head screws are A574 steel but take their strength from ASTM F835, not A574 (Holo-Krome standard of 2011, check). That is the low-head rating to check for item 21. Part numbers not yet found. |
-| 15, 16 | Key stock | McMaster-Carr | Fastenal | Cut to length. Material open. |
+| 19, 23 | O-rings | Parker O-Ring & Engineered Seals, through a distributor. Item 19: 2-243 N1239-70, HNBR ([D50](decisions.md)) | Marco Rubber, Apple Rubber | Marco Rubber's chart rates HNBR excellent and EPDM good with both R-134a and POE oil (check against Parker's handbook). Item 23's size comes from the can maker. |
+| 17, 18, 20–22, 24, 25 | Dowel pins, screws, hub nut, washer | McMaster-Carr, for the prototype. Item 18: 98381A505. Item 17: McMaster's 3/16 in dowel page lists lengths only to 7/8 in (2026-12-10), so Zoro 18R150DPSO (Zoro Select) | Fastenal, for production | Holo-Krome makes A574 screws, low-head screws and dowel pins. Its low-head screws are A574 steel but take their strength from ASTM F835, not A574 (Holo-Krome standard of 2011, check). That is the low-head rating to check for item 21. Screw, nut and washer part numbers not yet found. |
+| 15, 16 | Keys, rounded ends | McMaster-Carr 98870A696 (3/16 × 3/16 × 1/2) and 98870A664 (1/8 × 1/8 × 1): 1008–1045 carbon steel, undersized, ASME B17.1 Class 1 | Fastenal | Bought cut and rounded, so not cut from key stock. McMaster has no 316 rounded keys in these sizes ([D49](decisions.md)). |
 | 26 | POE oil, ISO VG 32 | Emkarate RL32-3MAF, sold by HVAC suppliers as Nu-Calgon 4314-66 (1 gallon) or Copeland 2311777 (1 gallon) | Nu-Calgon 4314-64 (1 quart) | Nu-Calgon's bulletin lists Emkarate RL oils for HFC refrigerants, which includes R-134a, and RL32-3MAF as Copeland's approved oil. |
 
 ### Magnetic coupling
@@ -210,9 +210,8 @@ below 30 bar (435 psi), polymer cans below 10 bar, and 3600 RPM at most. Its siz
 
 | Item | What's missing | Where it's tracked |
 |---|---|---|
-| 10, 11, 12 | Coupling maker and part numbers. KTR SA 60/8 is the first candidate ([vendors](#vendors)). | [D33](decisions.md), [Q28](open-questions.md) |
-| 15, 16 | Key material: 1018 or 316 key stock, both read in Granta but not chosen | [materials.md](materials.md#standard-parts-in-granta-reference-only) |
-| 19, 23 | O-ring compound (EPDM or HNBR); can O-ring size | [Q37](open-questions.md), [Q28](open-questions.md) |
+| 10, 11, 12 | KTR SA 60/8 is drawn ([D49](decisions.md)), but not yet confirmed: the can's rating at 300 psig, inch bores and keyways, UL 207. Its sizes don't match the team's CAD ([known issues](functional-design.md#known-issues-in-the-locked-design)). | [Q28](open-questions.md) |
+| 23 | Can O-ring size, from KTR; compound HNBR as item 19 ([D50](decisions.md)) | [Q28](open-questions.md) |
 | 24, 25 | Hub nut locking, material and torque | [Q21](open-questions.md), [Q35](open-questions.md) |
 | 26 | Whether oil goes in, and its grade | [Q3](open-questions.md), [Q21](open-questions.md) |
 | 20, 21, 22 | A574 values, iron shear strengths and the low-head rating | Marked (check) above |

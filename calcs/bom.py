@@ -88,20 +88,24 @@ ROWS = [
     ("R3-08", "08 Shaft", "Shaft. 17-4PH stainless (UNS S17400) H1025, turned and ground, HVOF WC-Co on the "
      "journals", 0),
     ("R3-09", "09 Bushing", "Bushing. Antimony-impregnated carbon-graphite, pressed in and finish-bored", 0),
-    ("R3-10", "10 Inner Magnet Hub", "Inner magnet hub, magnets encapsulated. Bought with the magnetic coupling", 0),
-    ("R3-11", "11 Containment CAN", "Containment can, 316L, rated 300 psig at 150 °F, UL 207. Bought with the "
-     "magnetic coupling", 0),
-    ("R3-12", "12 Outer Magnet Hub", "Outer magnet hub, 3/16 keyway and set screw for the motor shaft. Bought with "
-     "the magnetic coupling", 0),
+    ("R3-10", "10 Inner Magnet Hub", "Inner magnet rotor. KTR MINEX-S SA 60/8 internal rotor, Sm2Co17, "
+     "bored 0.500 H7 with a 1/8 keyway", 0),
+    ("R3-11", "11 Containment CAN", "Containment can. KTR MINEX-S SA 60/8 containment shroud, stainless "
+     "1.4571, to be rated 300 psig at 150 °F", 0),
+    ("R3-12", "12 Outer Magnet Hub", "Outer magnet rotor. KTR MINEX-S SA 60/8 external rotor, Sm2Co17, "
+     "bored 0.625 H7 with a 3/16 keyway and set screw for the motor shaft", 0),
     ("R3-13", "13 Motor Adapter", "Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast, machined", 0),
     ("R3-14", "14 Motor", "Motor. WEG 00236ET3E56C-S: 2 hp, 2-pole, 3-phase, TEFC, NEMA 56C face", 0),
-    ("R3-15a", "15a Rotor Key", "Rotor key. Square key {key}, round ends, from key stock", 0),
-    ("R3-15b", "15b Hub Key", "Hub key. Square key {key}, round ends, from key stock", 0),
+    ("R3-15a", "15a Rotor Key", "Rotor key. Square key {key}, round ends, carbon steel. McMaster-Carr "
+     "98870A696", 0),
+    ("R3-15b", "15b Hub Key", "Hub key. Square key {key}, round ends, carbon steel. McMaster-Carr 98870A664",
+     0),
     ("R3-16", "Hardened ground machine dowel pin 3/16 x 1.5", "Dowel pin 3/16 x 1-1/2, hardened and ground, alloy "
-     "steel, ASME B18.8.2", 0),
+     "steel, ASME B18.8.2. Zoro 18R150DPSO", 0),
     ("R3-17", "Hardened ground machine dowel pin 3/16 x 0.5", "Dowel pin 3/16 x 1/2, hardened and ground, alloy "
-     "steel, ASME B18.8.2", 0),
-    ("R3-18", "O-ring -243 4.109 x 0.139", "O-ring AS568-243 (4.109 ID x 0.139 CS), front cover", 0),
+     "steel, ASME B18.8.2. McMaster-Carr 98381A505", 0),
+    ("R3-18", "O-ring -243 4.109 x 0.139", "O-ring AS568-243 (4.109 ID x 0.139 CS), HNBR, front cover. Parker "
+     "2-243 N1239-70", 0),
     ("R3-19", "Socket head cap screw 1/4-20 x 0.5", "Socket head cap screw 1/4-20 UNC-3A x 1/2, ASTM A574, black "
      "oxide. Torque {torque}", 0),
     ("R3-20", "Socket head cap screw with low head 5/16-18 x 1.25", "Low-head socket head cap screw 5/16-18 UNC-3A x "

@@ -176,6 +176,37 @@ Where a page refused automated reading, the claim rests on a search summary and 
   gives no package part numbers. Nu-Calgon 4314-66 is the gallon (Zoro, <https://www.zoro.com/k/ultra-32-3maf/>) and
   4314-64 the quart; Copeland 2311777 is RL32-3MAF in a gallon. All three from search summaries.
 
+## Bought-part drawings
+
+Read on 2026-12-10 for the drawings of the bought parts ([D49](decisions.md), [D50](decisions.md)), made by
+[cad/drawings/bought_parts.py](../cad/drawings/bought_parts.py). Where a page refused automated reading, the claim
+rests on a search summary and says so.
+
+- KTR's catalog p. 214 and KTR-N 46510 EN Table 1 ([supplier sources](#supplier-sources)): every size of the SA 60/8
+  on drawings R3-10, R3-11 and R3-12. KTR-N 46510 also gives the set screws (Table 4: M5 at 2 N·m in the internal
+  rotor, M6 at 4.8 N·m in the external rotor, 18 and 42 in·lbf), the can screws (Table 5: 8 × M5, A2-70, 5.1 N·m,
+  45 in·lbf), and says the can seals with "the O-ring or the flat seal", chosen by the user to suit the medium.
+- WEG's STEP of the 00236ET3E56C-S ([vendor CAD](#vendor-cad)): every size on drawing R3-14, measured by the script.
+- McMaster-Carr product pages, read: 98381A505, dowel pin, alloy steel, 3/16 × 1/2 in, diameter 0.0001–0.0003 in
+  over nominal, Rockwell C47 minimum, ASME B18.8.2, double shear 5,900 lbf
+  (<https://www.mcmaster.com/product/98381A505/>); rounded machine keys, 1008–1045 carbon steel, undersized
+  (−0.002/0 in), ASME B17.1 Class 1: 98870A696, 3/16 × 3/16 × 1/2 in (<https://www.mcmaster.com/products/keys/width~3-16>),
+  and 98870A664, 1/8 × 1/8 × 1 in (<https://mcmaster.com/products/keys/width~0-125>). The 3/16 in dowel page lists
+  lengths only up to 7/8 in (<https://www.mcmaster.com/dowel-pins/diameter~3-16/>), and no 316 rounded keys come in
+  these sizes (<https://www.mcmaster.com/pins/rounded-machine-keys/>).
+- Zoro Select 18R150DPSO (Zoro item G1473403): dowel pin, alloy steel, 3/16 × 1-1/2 in, ASME B18.8.2, pack of 100
+  (<https://www.zoro.com/zoro-select-dowel-pin-alloy-stl-316x1-12-l-pk100-18r150dpso/i/G1473403/>). From a search
+  summary; the page refused automated reading (check before ordering).
+- Canyon Components, a Parker distributor: product page for Parker N1239-70, HNBR, 70 Shore A, −26 °F to 300 °F
+  (<https://www.canyoncomponents.com/product/n1239-70-or-010>), and its datasheet, "well suited for refrigerant
+  service, including R134a", with no mention of POE (<https://www.canyoncomponents.com/datasheets/n1239-70>). Read
+  directly. Parker's own pages refused automated reading. The part number 2-243 N1239-70 follows Parker's usual form,
+  size then compound (check with Parker).
+- Canyon Components, AS568 size chart (<https://www.canyoncomponents.com/as568-sizing-chart>): -243 is 4.109 ±0.028
+  in inside diameter and 0.139 ±0.004 in cross-section. Read directly; a distributor's chart (check against AS568).
+- The team's B-size drawing template, an Onshape DXF received 2026-12-10
+  ([received 2026-12-10](#received-2026-12-10)), kept as received in `cad/drawings/2026-12-10/template/`.
+
 ## Cost estimate sources
 
 Found on 2026-12-10 for the [rough cost per pump](economics.md#rough-cost-per-pump). Most prices for the bought and

@@ -57,6 +57,7 @@ file wins.
 | An FEA study | `calcs/fea_<part>.py` | Solves with CalculiX through text-to-cad (`cad step solve`) and prints Markdown tables, like any calc. Raw results go in `tmp/` (ignored); stress and deflection images in `docs/figures/fea/`. Check each against a hand estimate. |
 | A CFD study | `calcs/cfd_<topic>.py` | Builds an OpenFOAM case from the team's STEP, meshes and solves it through the `openfoam` launcher, and prints Markdown tables, like any calc. The case and raw results go in `tmp/` (ignored); flow pictures in `docs/figures/cfd/`. Check each against a hand estimate. |
 | A review drawing | `cad/drawings/` | A PDF check print from text-to-cad. The deliverable drawings come from Onshape. |
+| A bought part's drawing | `cad/drawings/bought/` | Made by `cad/drawings/bought_parts.py` on the team's B-size template, the one exception to Onshape ([D49](docs/decisions.md#d49-bought-part-drawings-made-in-code-on-the-teams-template)). Rerun it when a maker or part number changes. |
 
 The plan for the analysis is the [order of work](docs/functional-design.md#order-of-work), with the tool for each
 step in [D6](docs/decisions.md#d6-tooling).
