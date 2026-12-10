@@ -1,4 +1,4 @@
-"""The team's pump (Onshape, 2026-12-08) with the WEG 00236ET3E56C-S motor in place of the placeholder block.
+"""The team's pump (Onshape, 2026-12-09) with the WEG 00236ET3E56C-S motor in place of the placeholder block.
 
 The motor is the example model of D35: 2 hp, 2-pole, 56HC frame (C-face and feet), TEFC. Its STEP is WEG's, downloaded
 from AutomationDirect on 2026-12-01 and kept as received in cad/vendor/. The placeholder "14 Motor" is left out and
@@ -23,7 +23,7 @@ from pump_running import COLOURS, FASTENER_COLOUR, onshape_name
 from weg_motor import MOTOR_LABEL, cylinders as _cylinders, weg_motor
 
 HERE = Path(__file__).resolve().parent
-TEAM_STEP = HERE / ".." / "2026-12-08__Mag_pump_assembly.step"
+TEAM_STEP = HERE / ".." / "2026-12-09__Mag_pump_assembly.step"
 MM = 25.4
 
 

@@ -263,13 +263,19 @@ tracker and marked as the team's.
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
-- *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
-  18:57:30Z), the latest: the assembly
-  ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one
-  of each part the team makes ([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)).
-  Measured by [calcs/cad_check.py](../calcs/cad_check.py) and written up in the
-  [CAD check](functional-design.md#cad-check), with what changed since 2026-12-03. Used by the text-to-cad models in
+- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z), the
+  latest: the assembly only ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)),
+  received 2026-12-10. The team's revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
+  [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check), with
+  what changed since 2026-12-08. Used by [calcs/bom.py](../calcs/bom.py) and the text-to-cad models in
   [cad/models/](../cad/models/).
+- *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
+  18:57:30Z): the assembly
+  ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one
+  of each part the team makes ([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)), the
+  snapshot the team locked ([D45](decisions.md)). Measured by [calcs/cad_check.py](../calcs/cad_check.py); its
+  changes from 2026-12-03 and its parts-file comparison are in the git history of the
+  [CAD check](functional-design.md#cad-check).
 - *Mag_pump_assembly*, exported 2026-12-03 (Onshape's time stamp 2026-12-03T18:43:24Z): the assembly only
   ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)). Measured by
   [calcs/cad_check.py](../calcs/cad_check.py); its changes from 2026-11-19 are in the git history of the

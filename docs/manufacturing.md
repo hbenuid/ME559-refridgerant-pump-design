@@ -72,6 +72,9 @@ front; the containment can and motor adapter bolt to its rear.
   gallery end walls at the bottom have none. Left as they are by the design lock ([D45](decisions.md)): the casting
   rounds are R0.1, not R0.12; no lead-in chamfer on the Ø4.375 in bore; no can O-ring groove. The port spot faces
   are gone, and the boss faces are wider than they were.
+- **In the CAD of 2026-12-09:** the two bottom gallery end walls now have 6° draft, so every as-cast wall is drafted,
+  and nine more R0.1 rounds are on the bolt ears' front edges. The anti-rotation pin hole is now Ø0.1950, a clearance
+  fit on the pin, where the housing should hold it ([CAD check](functional-design.md#cad-check), points 5 and 8).
 
 ### 02 Front cover
 
@@ -97,7 +100,8 @@ proof.
 - **In the CAD of 2026-12-08** ([CAD check](functional-design.md#cad-check)): the flange rim has 2° draft, parting at
   the flange's rear face, and the spigot is machined all over. The O-ring groove is in, root Ø4.155 in and
   0.188 in wide, and the flange-to-spigot length is 0.885 in. The O-ring is drawn half out of its groove. The front
-  edge's round is R0.1, under the tracker's R0.12.
+  edge's round is R0.1, under the tracker's R0.12. On 2026-12-09 the six screw holes gained Ø0.531 in counterbores,
+  0.100 in deep, machined like the holes.
 
 ### 03/05 End plates
 
@@ -131,6 +135,9 @@ anti-rotation pin hole.
   ([Q36](open-questions.md)).
 - **Done in the CAD of 2026-12-08:** the draft is out of the end plates, as the bar route wants
   ([CAD check](functional-design.md#cad-check)).
+- **In the CAD of 2026-12-09:** the anti-rotation pin hole in 05 is now a clearance hole, Ø0.1950 on the 0.1877 pin,
+  as the tracker has it, but so is the housing's, so nothing holds the pin
+  ([CAD check](functional-design.md#cad-check), point 5).
 
 ### Other made parts
 
@@ -143,7 +150,7 @@ From the tracker; routes not yet written up by the team.
 | 07 Vanes, 09 Bushings | Antimony-impregnated carbon-graphite from a supplier ([D39](decisions.md), [D43](decisions.md)), to confirm it can make them as drawn: vane tip R0.25 in, vane length 0.5786 ±0.0001 in; the rear bushing's flange is the shaft thrust face. Bushings are finish-bored after pressing into the end plates. |
 | 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating ([D42](decisions.md)); shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
 | 11 Containment can | 316L, bought with the magnetic coupling: rated at least 300 psig at 150 °F, and to UL 207 ([Q28](open-questions.md)). |
-| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). In the CAD of 2026-12-08 ([CAD check](functional-design.md#cad-check)): drafted, with the outside at 6° and the ears at 3°, parting at the face that bolts to the housing. The bore and the four side windows draw the other way, so they come from a core. The housing screws thread 0.500 in through its four new bolt ears. Rounds R0.1, under the tracker's R0.12. |
+| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). In the CAD of 2026-12-08 ([CAD check](functional-design.md#cad-check)): drafted, with the outside at 6° and the ears at 3°, parting at the face that bolts to the housing. The bore and the four side windows draw the other way, so they come from a core. The housing screws thread 0.500 in through its four new bolt ears. Rounds R0.1, under the tracker's R0.12. In the CAD of 2026-12-09: the core is reshaped, widest at Y 3.14 in and drafted both ways from there, so its core box splits there (check), and the pilot bore is drafted 6°, Ø4.481 to Ø4.395 in, under the motor's Ø4.500 in spigot. The pilot must be a straight machined bore to the 4.505/4.503 in above ([CAD check](functional-design.md#cad-check), points 1 and 7). |
 
 ## Critical-to-function features
 

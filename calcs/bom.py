@@ -1,11 +1,11 @@
 """Bill of materials for the assembly drawing (R3-00), with a tightening torque for every screw.
 
-Reads the team's assembly of 2026-12-08 (cad/, locked by D45), counts each part, and fills the BOM in the drawing's
-format: item number, part number, description, quantity. Every part in the file must have a row here, or the script
-stops. Part numbers follow D46: the team's R3-01 to R3-15b for the parts named in Onshape, then R3-16 onwards for the
-bought parts and fasteners. Rows for parts the CAD doesn't draw (the can O-ring, the hub nut and washer, the four
-motor screws) are added and listed separately. Descriptions give the material and process chosen in D37-D44, and the
-maker's part number for bought parts.
+Reads the team's assembly of 2026-12-09 (cad/, the locked design of D45 as revised), counts each part, and fills the
+BOM in the drawing's format: item number, part number, description, quantity. Every part in the file must have a row
+here, or the script stops. Part numbers follow D46: the team's R3-01 to R3-15b for the parts named in Onshape, then
+R3-16 onwards for the bought parts and fasteners. Rows for what the CAD doesn't draw (the can O-ring, the assembly
+oil) are added and listed separately. Descriptions give the material and process chosen in D37-D44, and the maker's
+part number for bought parts.
 
 Torque for each socket head cap screw (D47: alloy steel ASTM A574, black oxide):
 
@@ -22,9 +22,9 @@ with the tensile stress area A_t = pi/4 x (d - 0.9743/n)^2 and the A574 proof st
 - Joint separation at the 300 psig design pressure (D32): the pressure on the sealed area, shared by the screws,
   against the preload. All of the pressure load is put on the screws (no joint stiffness share), which overstates it.
 
-The motor screws' length is chosen here: the shortest standard length that passes the strip check without reaching
-the last 5 threads of the motor's drilled hole (a plug tap's chamfer). The hub nut's fit on the shaft's 3/8-24 end is
-checked against standard nut and washer thicknesses.
+The motor screws' length is checked here: the shortest standard length that passes the strip check without reaching
+the last 5 threads of the motor's drilled hole (a plug tap's chamfer) must be the length the team drew. The hub nut's
+fit on the shaft's 3/8-24 end is checked as drawn and against the largest standard nut and washer thicknesses.
 
 Prints Markdown tables quoted in docs/bom.md. Takes about 10 s.
 
@@ -107,18 +107,16 @@ ROWS = [
     ("R3-20", "Socket head cap screw with low head 5/16-18 x 1.25", "Low-head socket head cap screw 5/16-18 UNC-3A x "
      "1-1/4, alloy steel, black oxide. Torque {torque}", 0),
     ("R3-21", "Socket head cap screw 3/8-16 x 1", "Socket head cap screw 3/8-16 UNC-3A x {length}, ASTM A574, black "
-     "oxide. Torque {torque}", 4),
+     "oxide. Torque {torque}", 0),
     ("R3-22", None, "O-ring, containment can seal. Size and compound per the can maker", 1),
-    ("R3-23", None, "Hex jam nut 3/8-24 UNF, inner magnet hub", 1),
-    ("R3-24", None, "Flat washer 3/8 SAE (ASME B18.22.1 Type A narrow), inner magnet hub", 1),
+    ("R3-23", "Hex jam nut 3/8-24", "Hex jam nut 3/8-24 UNF, inner magnet hub", 0),
+    ("R3-24", "Type A flat washer 3/8 Narrow", "Flat washer 3/8 SAE (ASME B18.22.1 Type A narrow), inner magnet hub",
+     0),
     ("R3-25", None, "Assembly oil, POE refrigeration oil ISO VG 32. Thin coat on O-rings, vanes, rotor slots, "
      "bushings and journals at assembly", "A/R"),
 ]
 NOT_IN_CAD = {
-    "R3-21": "4 drawn (housing to adapter); 4 not drawn (adapter to motor)",
     "R3-22": "Not drawn, and no groove for it in the housing or the can",
-    "R3-23": "Not drawn",
-    "R3-24": "Not drawn",
     "R3-25": "Consumable",
 }
 
@@ -188,12 +186,18 @@ def main():
     absent = named - set(counts)
     assert not absent, f"BOM rows for parts not in the CAD: {sorted(absent)}"
 
-    # Screws in the CAD: which part each threads into, and how much thread is in the hole
+    # Screws in the CAD: which part each threads into, and how much thread is in the hole. One screw can serve two
+    # joints (3/8-16 x 1: housing to adapter, adapter to motor), so a joint is a screw and the part it passes through.
     joints = {}
     for row in fasteners(parts):
         name, through, _, circle, holes, placed, into, _, engaged, depth = row
-        joints[name] = {"through": through, "circle": circle, "holes": holes, "placed": placed, "into": into,
-                        "engaged": engaged, "depth": depth}
+        joints[(name, through)] = {"circle": circle, "holes": holes, "placed": placed, "into": into,
+                                   "engaged": engaged, "depth": depth}
+    # The motor is drawn as a block with no tapped holes, so its joint is worked out from the adapter flange below
+    motor_joint = [k for k in joints if k[1] == "13 Motor Adapter"]
+    assert len(motor_joint) == 1 and joints[motor_joint[0]]["placed"] == 4, "expected 4 motor screws in the adapter"
+    motor_screw = motor_joint[0][0]
+    del joints[motor_joint[0]]
 
     # Motor screws: through the adapter's motor flange into the motor face
     adapter = one(parts, "13 Motor Adapter")
@@ -215,29 +219,28 @@ def main():
             break
     else:
         raise ValueError("no standard length fits the motor's tapped holes")
-    house_len = 1.0       # the CAD's housing-to-adapter screw, 3/8-16 x 1
-    assert motor_len == house_len, "motor screws differ in length from the housing screws: give them their own row"
+    drawn_len = float(motor_screw.rsplit(" x ", 1)[1])        # "Socket head cap screw 3/8-16 x 1"
+    assert motor_len == drawn_len, f"the team drew {motor_screw}, but {motor_len} in is the length that passes"
 
     # Pressure loads at the design pressure
     gland = oring_gland(parts)
     cover_area = math.pi / 4 * gland["bore"] ** 2
-    can_circle = joints["Socket head cap screw 1/4-20 x 0.5"]["circle"]
+    can_circle = joints[("Socket head cap screw 1/4-20 x 0.5", "11 Containment CAN")]["circle"]
     can_area = math.pi / 4 * can_circle ** 2           # no can seal drawn: the bolt circle bounds the sealed area
 
     table = []
-    for name, j in sorted(joints.items(), key=lambda kv: thread_size(kv[0])):
+    for (name, through), j in sorted(joints.items(), key=lambda kv: thread_size(kv[0][0])):
         size = thread_size(name)
         iron = IRON_OF[j["into"]]
         s = screw(size, j["engaged"], iron)
         load_each = None
-        if j["through"] == "02 Front Cover":
+        if through == "02 Front Cover":
             load_each = DESIGN_PSIG * cover_area / j["holes"]
-        elif j["through"] == "11 Containment CAN":
+        elif through == "11 Containment CAN":
             load_each = DESIGN_PSIG * can_area / j["holes"]
-        table.append((name, size, j["through"], j["into"], iron, j["engaged"], s, load_each, j["holes"]))
+        table.append((name, size, through, j["into"], iron, j["engaged"], s, load_each, j["holes"]))
     ms = screw("3/8-16", motor_len - flange_t, motor_iron)
-    table.append(("Motor screws (not in CAD)", "3/8-16", "13 Motor Adapter", "14 Motor", motor_iron,
-                  motor_len - flange_t, ms, None, 4))
+    table.append((motor_screw, "3/8-16", "13 Motor Adapter", "14 Motor", motor_iron, motor_len - flange_t, ms, None, 4))
     torque_of = {}
     for name, size, *_rest in table:
         torque_of.setdefault(size, _rest[4]["torque"])
@@ -252,6 +255,7 @@ def main():
     hub_end = ybox(one(parts, "10 Inner Magnet Hub"))[1]
     can = one(parts, "11 Containment CAN")
     can_inside = ybox(can)[1] - 0.040                  # the can's flat end, 0.040 thick (CAD check)
+    nut_y, washer_y = ybox(one(parts, "Hex jam nut 3/8-24")), ybox(one(parts, "Type A flat washer 3/8 Narrow"))
 
     # ---------- output ----------
     print("## Bill of materials, R3-00 Mag pump assembly\n")
@@ -297,7 +301,8 @@ def main():
     print("|---|---|---|---|")
     for length, engaged, ratio, fits in tried:
         print(f"| {frac(length)} | {engaged:.3f} | {ratio:.2f} | {'yes' if fits else 'no'} |")
-    print(f"\nChosen: 3/8-16 x {frac(motor_len)}, the same screw as the housing-to-adapter joint (R3-21).\n")
+    print(f"\nThe team drew 3/8-16 x {frac(drawn_len)}, and {frac(motor_len)} in is the shortest that passes: the same "
+          "screw as the housing-to-adapter joint (R3-21).\n")
 
     print("### Keys, measured\n")
     print("| Key | Width, in | Height, in | Length, in |")
@@ -311,7 +316,11 @@ def main():
           f"{can_inside:.3f}.\n")
     print("| Stack on the hub face | Height, in | Fits the thread | Thread left beyond the nut, in |")
     print("|---|---|---|---|")
-    for label, nut in (("SAE washer + jam nut", JAM_NUT_H), ("SAE washer + full hex nut", FULL_NUT_H)):
+    w_t, n_h = washer_y[1] - washer_y[0], nut_y[1] - nut_y[0]
+    assert abs(washer_y[0] - hub_end) < 1e-4 and abs(nut_y[0] - washer_y[1]) < 1e-4, "nut and washer not stacked"
+    print(f"| As drawn: washer {w_t:.3f} + jam nut {n_h:.3f} | {w_t + n_h:.3f} | "
+          f"{'yes' if nut_y[1] <= end['y1'] else 'no'} | {end['y1'] - nut_y[1]:+.3f} |")
+    for label, nut in (("SAE washer + jam nut, largest", JAM_NUT_H), ("SAE washer + full hex nut, largest", FULL_NUT_H)):
         stack = SAE_WASHER_T + nut
         top = hub_end + stack
         print(f"| {label} | {stack:.3f} | {'yes' if top <= end['y1'] else 'no'} | {end['y1'] - top:+.3f} |")
