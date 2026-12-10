@@ -694,7 +694,8 @@ New on 2026-12-08:
    anti-rotation pin is still drawn as a press fit in both the housing and the rear end plate, where the tracker and
    the tolerance workbook have a Ø0.1950 clearance hole in the plate ([serviceability.md](serviceability.md)). As
    drawn, stack S6 fails: the plate's hole has to line up with the pin within the cartridge's float in the bore, and
-   about 24% of assemblies would need the pin or the cartridge forced.
+   about 24% of assemblies would need the pin or the cartridge forced. Settled on 2026-12-10: [D48](decisions.md)
+   gives the plate the workbook's clearance hole, which the team's drawing R3-05 already has.
 9. **The housing ports have lost their spot faces.** The bores are the same, 1.547 and 1.234 (the tap drills for
    SAE −20 and −16 straight-thread O-ring ports, check), and now 1.264 and 1.217 long. Each boss face is 2.400 or
    2.050 wide, wider than the old spot faces of 2.300 and 1.950, so the whole boss face can be the port's machined
@@ -780,7 +781,8 @@ In the parts:
 - **Mounting:** the bottom ears hang 1.013 below the motor feet (point 5).
 - **Pins:** the ring dowels are loose in every part, and the anti-rotation pin is a press fit in the rear end plate
   where the tracker has a clearance hole (point 8). As drawn, the pin fails tolerance stack S6
-  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)). [D48](decisions.md) (2026-12-10) reopens
+  this one hole: the plate gets the clearance hole.
 - **Can centring:** the drawn can has no register, so it can float 0.0155 on its screws. Stack S8 still passes with
   it, but it takes 22% of the 0.070 gap between the inner magnet hub and the can, which no stack checks
   ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).

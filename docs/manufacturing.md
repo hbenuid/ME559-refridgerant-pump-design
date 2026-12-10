@@ -108,8 +108,10 @@ bushing flange also takes the shaft's axial thrust ([Q35](open-questions.md)). 0
 anti-rotation pin hole.
 
 - **Route (chosen):** continuous-cast bar → saw → CNC turn → mill ports and grooves and precision-bore, in one
-  clamping → mill outer-face pockets → double-disc grind → lap inner face → clean → press in bushing → finish-bore
-  bushing ID → inspect.
+  clamping → mill outer-face pockets → double-disc grind → press in bushing → finish-bore bushing ID → lap inner
+  face with the bushing in place → clean → inspect. The bushing goes in before lapping, as the team's drawings R3-03 and
+  R3-05 have it (2026-12-10), so its end is lapped flush with the face, 0 to +0.0001 in, as stack S1 needs. The
+  order of the finish-bore and the lap is to confirm (check).
 - **Alternate route (casting):** green-sand casting, several plates per mould → shake out, cut off gates, shot blast
   → stress-relief anneal → inspect castings → then as the bar route from CNC turning on.
 - **Why the bar route:** the notes leave this line blank. Their rejected-alternatives list gives the reason: a
@@ -139,7 +141,7 @@ From the tracker; routes not yet written up by the team.
 | Part | Route and checks in the tracker |
 |---|---|
 | 04 Cam ring | Bore honed; dowel holes jig-bored; the bore is located from the dowel holes in the process plan. Material not stated in the tracker; set on 2026-12-03 to gray iron A48 Class 40 continuous-cast bar, the end plates' stock ([D40](decisions.md)). |
-| 06 Rotor | Steel (AISI 4140, [D41](decisions.md)), slots cut by wire EDM from the slot-root holes, which give the start points; keyway broached; gas nitrided to AMS 2759/6; grind stock ≤ 0.002 in per side after nitriding. Keyway depth 0.719 ±0.005 in to the far side of the bore. |
+| 06 Rotor | Steel (AISI 4140, [D41](decisions.md)), slots cut by wire EDM from the slot-root holes, which give the start points; keyway broached; gas nitrided to AMS 2759/6; grind stock ≤ 0.002 in per side after nitriding. Keyway depth 0.719/0.729 in to the far side of the bore, as on the team's drawing R3-06 (2026-12-10). The tracker's 0.719 ±0.005 in would let the keyway come out shallower than the key stands above the shaft, so the rotor would bind on the key. |
 | 07 Vanes, 09 Bushings | Antimony-impregnated carbon-graphite from a supplier ([D39](decisions.md), [D43](decisions.md)), to confirm it can make them as drawn: vane tip R0.25 in, vane length 0.5786 ±0.0001 in; the rear bushing's flange is the shaft thrust face. Bushings are finish-bored after pressing into the end plates. |
 | 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating ([D42](decisions.md)); shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
 | 11 Containment can | 316L, bought with the magnetic coupling: rated at least 300 psig at 150 °F, and to UL 207 ([Q28](open-questions.md)). |
@@ -242,7 +244,7 @@ The workbook's Changes sheet, and where each stands in the locked CAD of 2026-12
 |---|---|---|---|---|
 | 1 | 06 Rotor | Vane slot 0.1252/0.1255 in, was 0.1252/0.1256, with the vane at 0.1248 | S4 | Slot 0.1252 nominal; the limits go on the drawing |
 | 2 | 01 Housing | New anti-rotation pin hole: Ø0.1873 +0.0002/−0, 0.300 ±0.005 deep, at R1.30 at the top; position Ø0.003 to A and B. A 0.0001–0.0005 in press fit on the pin | S6, S7 | As drawn |
-| 3 | 05 Rear plate | New pin hole: Ø0.1950 +0.0010/−0, a clearance hole, 0.250 ±0.005 deep, at R1.30 at the top; position Ø0.002 to A, B and C | S6, S7 | 0.250 deep at R1.30, but Ø0.1873, a press fit ([below](#checked-against-the-locked-cad)) |
+| 3 | 05 Rear plate | New pin hole: Ø0.1950 +0.0010/−0, a clearance hole, 0.250 ±0.005 deep, at R1.30 at the top; position Ø0.002 to A, B and C (A and B are enough: B, the two ring-dowel holes, already fixes rotation, as the team's drawing R3-05 has it) | S6, S7 | 0.250 deep at R1.30, but Ø0.1873, a press fit ([below](#checked-against-the-locked-cad)). The clearance hole is chosen in [D48](decisions.md) (2026-12-10) |
 | 4 | Assembly | One dowel pin, 3/16 × 1/2, ASME B18.8.2 hardened ground, standard series | S6, S7 | As drawn |
 | 5 | 06 Rotor | Raised hub ring (Ø0.84 × 0.0003 in a side) dropped for now: Onshape couldn't add a 0.0003 in step. A rotor pushed to one side runs on a liquid film against that plate | S1, S2 | Plain rotor |
 | 6 | 13 Adapter | Optional pilot register at the pump end | S8 | Not drawn: screws only |
@@ -274,7 +276,8 @@ the CAD's wherever both give one: ring 0.5800, rotor 0.5788 and Ø3.100, vane 0.
    where the workbook and the tracker have a Ø0.1950 clearance hole. With the pin pressed into both parts, the plate's
    hole has to line up with the pin within the cartridge's float in the housing bore, 0.00082 in on average, against
    up to 0.0035 in of position error in the three zones. About 24% of assemblies would need the pin or the cartridge
-   forced. The workbook's clearance hole passes.
+   forced. The workbook's clearance hole passes. Settled on 2026-12-10: [D48](decisions.md) takes the clearance hole,
+   which the team's drawing R3-05 already has, so S6 stands as in the results table.
 3. **S8 leaves out the can's own float.** The drawn can has no register: its six 1/4-20 screws in Ø0.281 holes are all
    that centre it, so it can sit up to 0.0155 in off the shaft axis. Added, the worst-case gap falls from 0.1115 to
    0.0960 in, still over 0.050. The same float takes 22% of the 0.0700 in gap between the inner magnet hub and the
@@ -370,24 +373,79 @@ shows the parting line, draft angle, and gate and ejector locations, where they 
 From the tracker of 2026-12-03. ANSI B sheets, ASME Y14.5-2018, with the university's title block. Datums for each
 part: A is the face it seats on, B the feature that locates it, and C only where rotation matters. The team asked the
 professor whether he wants SLOF labels on the drawings, as they aren't standard ASME; the answer isn't recorded
-([Q38](open-questions.md)).
+([Q38](open-questions.md)). The status is from the [drawing check](#drawing-check-2026-12-10) of 2026-12-10.
 
-| Drawing | Status (2026-12-03) | Main callouts planned |
+| Drawing | Status (2026-12-10) | Main callouts planned |
 |---|---|---|
-| R3-04 Cam ring | Rev A reference PDF, 2026-12-01; to rebuild in Onshape after the changes | Datums A = rear face, B = 2X dowel holes |
-| R3-06 Rotor | Rev A reference PDF, 2026-12-01; to rebuild in Onshape after the changes | Datums A = face, B = bore; keyway depth 0.719 ±0.005 in |
-| R3-03 Front end plate | Not started | Ports (profile 0.005 in), under-vane grooves, bushing bore, dowel holes, lapped face |
-| R3-05 Rear end plate | Not started | As R3-03, plus the anti-rotation pin hole |
-| R3-07 Vane | Not started | Thickness and length ±0.0001 in; tip R0.25 in with profile 0.001 in |
-| R3-08 Shaft | Not started | Journals; rotor seat runout 0.0005 in to A-B; keyseats by position; 3/8-24 thread; H1025 and HVOF notes |
-| R3-09 Bushing | Not started | A = flange face, B = OD; ID finish-bored after pressing |
-| R3-01 Housing | Not started | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes |
-| R3-02 Front cover | Not started | Spigot, O-ring groove, flange holes |
-| R3-13 Motor adapter | Not started | Pilot 4.505/4.503 in, position Ø0.004 in to A, B; motor face parallel 0.002 in to A |
-| R3-00 Assembly | Not started; BOM content ready in [bom.md](bom.md) (2026-12-08) | Exploded view with balloons, section view, BOM in the upper-left corner |
+| R3-04 Cam ring | Drawn; minor fixes | Datums A = rear face, B = 2X dowel holes |
+| R3-06 Rotor | Drawn; minor fixes | Datums A = face, B = bore; keyway depth 0.719/0.729 in |
+| R3-03 Front end plate | Drawn; minor fixes | Ports (profile 0.005 in), under-vane grooves, bushing bore, dowel holes, lapped face |
+| R3-05 Rear end plate | Drawn; major fixes | As R3-03, plus the anti-rotation pin hole ([D48](decisions.md)) |
+| R3-07 Vane | Drawn; minor fixes | Thickness and length ±0.0001 in; tip R0.25 in with profile 0.001 in |
+| R3-08 Shaft | Drawn; minor fixes | Journals; rotor seat runout 0.0005 in to A-B; keyseats by position; 3/8-24 thread; H1025 and HVOF notes |
+| R3-09 Bushing | Drawn; minor fixes | A = flange face, B = OD; ID finish-bored after pressing |
+| R3-01 Housing | Views only, no dimensions; major fixes | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes |
+| R3-01-PC Housing | A second drawing of the machined housing, not in the plan ([Q44](open-questions.md)); major fixes | — |
+| R3-01-R Housing casting | Drawn, with its mold and core sheets; major fixes | Not in the plan: the raw casting, with machining stock |
+| R3-02 Front cover | Drawn; major fixes | Spigot, O-ring groove, flange holes |
+| R3-02-R Front cover casting | Drawn; minor fixes | Not in the plan: the raw casting, with machining stock |
+| R3-13 Motor adapter | Drawn; major fixes | Pilot 4.505/4.503 in, position Ø0.004 in to A, B; motor face parallel 0.002 in to A |
+| R3-13-R Motor adapter casting | Drawn, with its core; major fixes | Not in the plan: the raw casting and core, with machining stock |
+| R3-00 Assembly | Drawn; major fixes | Exploded view with balloons, section view, BOM in the upper-left corner |
 
 Heat-treat and coating specs go on the drawings: rotor gas nitrided to AMS 2759/6; shaft 17-4PH H1025 with HVOF
 WC-Co. Every drawing is exported to PDF and every part to STEP.
+
+### Drawing check (2026-12-10)
+
+The team's drawings came as Onshape DXF exports on 2026-12-10, in two batches the same day
+([references.md](references.md#received-2026-12-10)). Each was checked against the locked CAD of 2026-12-08
+([D45](decisions.md)), the [tolerance stacks](#tolerance-analysis), the routes above and the decisions. The second
+batch changed only R3-01-PC (pin hole located, the six tapped holes put on a Ø5.250 in bolt circle), R3-01-R (a mold
+sheet and a core sheet added) and R3-02-R (one wrong note line removed, and a mold section added that shows the
+parting line at the flange's rear face). The redlines went back to the team the same
+day as PDFs, kept outside the repo, cut down to the worst mistakes on each drawing.
+
+None of the drawings is ready to release. The cartridge, rotor, vane and shaft drawings are close: their datums and
+tolerances mostly match the stacks. The housing, the motor adapter and the casting drawings need the most work.
+
+| Drawing | Verdict | Worst mistakes |
+|---|---|---|
+| R3-00 Assembly | Major fixes | Note 1 torques well under the [BOM](bom.md#screw-torques)'s; item and part numbers differ from the BOM; no section view; hub nut not locked ([Q21](open-questions.md)); O-ring nitrile in the BOM row, HNBR in note 4 ([Q37](open-questions.md)) |
+| R3-01 Housing | Major fixes | No dimensions at all, so none of the housing's stack callouts (S5–S8); pin hole drawn Ø0.195 in, not the Ø0.1873 in press fit ([D48](decisions.md)); no thread or port callouts; no material or pressure-test notes |
+| R3-01-PC Housing | Major fixes | A second drawing of the machined housing ([Q44](open-questions.md)); pin hole and tapped holes located, but with no depth, thread or position tolerance; no material |
+| R3-01-R Housing casting | Major fixes | Bore cored far undersize, with several times the planned 0.12 in of stock (measured from the DXF, check); no parting line, gates or risers; no casting tolerance standard; no grade of iron; the core sheet's note names the motor adapter's parts |
+| R3-02 Front cover | Major fixes | Spigot Ø4.373 in on the title block's ±0.005 in, so it can be larger than the Ø4.375 in bore; O-ring groove root given as a radius at ±0.005 in; spigot length 0.885 in at ±0.005 in where stack S5 assumes ±0.003 in; holes not located; no grade of iron |
+| R3-02-R Front cover casting | Minor fixes | No grade of iron; no casting tolerance standard; no gates or risers (the parting line, added in the second batch, is right); core notes on a part with no core; machined faces not marked |
+| R3-03 Front end plate | Minor fixes | Bushing counterbore 0.125 in deep at ±0.005 in, so the carbon flange can stand above the face the cover clamps (stack S5) |
+| R3-04 Cam ring | Minor fixes | Position frames without Ø; bore edge break 0.005–0.010 in, a leak path past the vane tips |
+| R3-05 Rear end plate | Major fixes | Ring dowel holes called as a press fit, Ø0.1873–0.1875 in, unlike the ring and front plate (Ø0.1880–0.1882 in); the counterbore as R3-03. The pin hole is right ([D48](decisions.md)) |
+| R3-06 Rotor | Minor fixes | Material and nitriding not in the title block; slots and bore toleranced after nitriding with no finishing pass after it |
+| R3-07 Vane | Minor fixes | Material not named; root chamfers 2X where the part has four |
+| R3-08 Shaft | Minor fixes | Front journal (datum A) and rotor seat not sized; HVOF coating with no thickness or zones; keyseat depths given from the axis |
+| R3-09 Bushing | Minor fixes | No material; finished ID Ø0.6264–0.6269 in against the plates' Ø0.6265–0.6270 in |
+| R3-13 Motor adapter | Major fixes | No motor pilot: the only bore is the raw Ø4.395 in cored hole; no axial sizes; no datums; no grade of iron |
+| R3-13-R Motor adapter casting | Major fixes | No machining stock on the motor face and too little in the pilot bore (measured from the DXF, check); no parting line or casting tolerance standard; no grade of iron |
+
+On almost every sheet the material is blank or just "cast iron", note 3 explains tolerances marked (P) when almost
+none are marked, the checked, finish and weight boxes are empty, and there is no revision table (best added to the
+team's template). The exploded-view draft of 2026-11-15 is replaced by R3-00, and the template isn't a drawing.
+
+Where the drawings differ from the locked CAD (recorded, not changed, under [D45](decisions.md)):
+
+- R3-05's pin hole is the workbook's Ø0.1950 in clearance hole, chosen in [D48](decisions.md).
+- R3-05's ring dowel holes are a press fit, where the CAD has the dowels loose in every part (probably a slip).
+- R3-02 adds a Ø0.531 × 0.100 in deep counterbore to the screw holes ([Q41](open-questions.md)).
+- R3-09's flange is Ø1.120 in, against the CAD's Ø1.125 in ([Q42](open-questions.md)).
+- R3-08's note 7 puts R0.03 in fillets at every shoulder, but the hub-seat shoulder is sharp in the CAD
+  ([Q43](open-questions.md)).
+- R3-00 draws the hub nut and washer, which the CAD doesn't have ([bom.md](bom.md#rows-not-in-the-cad)), and numbers
+  the machined castings R3-01-PC, R3-02-PC and R3-13-PC ([Q44](open-questions.md)).
+
+Three places where the drawings were right and these docs were wrong, corrected on 2026-12-10: the rotor keyway depth,
+0.719/0.729 in ([other made parts](#other-made-parts)); pressing the bushing in before lapping the plate
+([end plates](#0305-end-plates)); and the rear plate's pin-hole position, to A and B only
+([the team's changes](#the-teams-changes-from-the-stacks)).
 
 ### Drawing practice (team notes)
 
