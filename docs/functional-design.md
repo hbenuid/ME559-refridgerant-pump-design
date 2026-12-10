@@ -889,6 +889,24 @@ In the parts:
   so the pump delivers at most 82.5% of its swept volume, under the 85% of [D34](decisions.md), before any leakage
   past the vanes (point 29, [CFD](#cfd-port-passages)).
 
+Against the bought coupling. On 2026-12-10 the coupling was drawn as KTR's MINEX-S SA 60/8 ([D49](decisions.md)), and
+KTR's parts are not the ones in the CAD. From `uv run cad/drawings/bought_parts.py --compare`, in inches:
+
+| Part | KTR diameter | KTR length | CAD diameter | CAD length |
+|---|---|---|---|---|
+| R3-10 inner magnet rotor | 1.378 | 1.429 | 2.300 | 1.250 |
+| R3-11 containment can (flange) | 3.504 | 1.969 | 4.125 | 2.010 |
+| R3-12 outer magnet rotor | 3.720 | 2.598 | 3.100 | 3.900 |
+
+- **KTR's can doesn't bolt to the housing.** It has 8 holes of Ø0.217 in, for M5 screws, on a Ø2.953 in circle. The
+  housing is tapped for 6 1/4-20 screws on Ø3.626 in ([bom.md](bom.md#screw-torques)). The housing's can face needs
+  KTR's pattern, and the can O-ring's groove, whose size KTR gives.
+- **The rotors are different sizes.** KTR's inner rotor is much smaller than the drawn hub, and its outer rotor is
+  larger across and shorter. The motor adapter's inside has to clear Ø3.720 in (check).
+- **The motor shaft is longer than KTR's bore.** The shaft stands 2.063 in out from the motor face
+  ([motor fit](#fit-on-the-teams-adapter)), and KTR bores the outer rotor 1.102 in deep. Either the bore runs through
+  into the magnet cavity, toward the can's end, or the shaft is cut short (check with KTR).
+
 Only in how the model is drawn, with no part changed:
 
 - **The cover O-ring** is mated half out of its groove (point 11).
