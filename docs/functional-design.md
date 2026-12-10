@@ -687,11 +687,14 @@ New on 2026-12-08:
 8. **The ring dowels are now loose in every part.** The two 3/16 × 1.5 pins that line up the ring and end plates have
    0.0004 clearance in the ring and both plates, where they had 0.0002 interference in all three. The cartridge then
    comes apart by hand for remanufacture, but a pin can fall out when it does, and the ring can shift on the plates
-   by up to the clearance, small next to the 0.003 rotor-to-ring gap at the top. Stack S3 has these dowels in its
-   loop, so it needs rerunning with the clearance ([tolerance analysis](manufacturing.md#tolerance-analysis)). A
+   by up to the clearance, small next to the 0.003 rotor-to-ring gap at the top. The team's stack S3 already has this
+   clearance in the ring and the front plate, but not the rear plate; with all three it still passes, with 0.00100
+   left in the worst case ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad), 2026-12-10). A
    press fit in one part, usually the plate, keeps the pins with it (check with the team which they intend). The
-   anti-rotation pin is still drawn as a press fit in both the housing and the rear end plate, where the tracker has
-   a clearance hole in the plate ([serviceability.md](serviceability.md)).
+   anti-rotation pin is still drawn as a press fit in both the housing and the rear end plate, where the tracker and
+   the tolerance workbook have a Ø0.1950 clearance hole in the plate ([serviceability.md](serviceability.md)). As
+   drawn, stack S6 fails: the plate's hole has to line up with the pin within the cartridge's float in the bore, and
+   about 24% of assemblies would need the pin or the cartridge forced.
 9. **The housing ports have lost their spot faces.** The bores are the same, 1.547 and 1.234 (the tap drills for
    SAE −20 and −16 straight-thread O-ring ports, check), and now 1.264 and 1.217 long. Each boss face is 2.400 or
    2.050 wide, wider than the old spot faces of 2.300 and 1.950, so the whole boss face can be the port's machined
@@ -776,7 +779,11 @@ In the parts:
 - **The two side screw heads** sit on the boss round, and a port fitting may block a hex key (point 6).
 - **Mounting:** the bottom ears hang 1.013 below the motor feet (point 5).
 - **Pins:** the ring dowels are loose in every part, and the anti-rotation pin is a press fit in the rear end plate
-  where the tracker has a clearance hole (point 8).
+  where the tracker has a clearance hole (point 8). As drawn, the pin fails tolerance stack S6
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
+- **Can centring:** the drawn can has no register, so it can float 0.0155 on its screws. Stack S8 still passes with
+  it, but it takes 22% of the 0.070 gap between the inner magnet hub and the can, which no stack checks
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
 - **Outer hub:** its bore has no keyway for the motor's 3/16 in key ([motor fit](#fit-on-the-teams-adapter)).
 - **Inner hub:** its bore is 0.700 on the shaft's 0.500 step, with no keyway, so nothing drives it. It should be
   0.500 with a 1/8 in keyway (point 23).
