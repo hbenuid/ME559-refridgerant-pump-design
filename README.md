@@ -90,6 +90,8 @@ uv run calcs/cad_check.py            # measures the 2026-12-09 assembly in cad/ 
                                      # another, and --parts <file> to compare a parts-only export with it
 uv run calcs/bom.py                  # the BOM from the 2026-12-09 assembly, with screw torques (about 10 s)
 uv run calcs/material_comparison.py  # writes docs/material-comparison.pdf, the material comparison deliverable
+uv run calcs/cost_document.py        # writes docs/cost-and-economic-choices.pdf (runs the cost estimate, about 15 s)
+uv run calcs/design_document.py      # writes docs/design-calculations.pdf, the design calculations summary
 uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reproduced and checked against the CAD;
                                      # give a path to check a newer workbook
 uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report

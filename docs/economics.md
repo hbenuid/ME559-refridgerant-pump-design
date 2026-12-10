@@ -46,6 +46,10 @@ drawing anyway, so catalog prices or quotes for those parts can feed the purchas
 
 ## Rough cost per pump
 
+The estimate and the economic reasoning behind the design are also written up for the team folder as
+[cost-and-economic-choices.pdf](cost-and-economic-choices.pdf) (5 pages, 2026-12-10), built by
+[calcs/cost_document.py](../calcs/cost_document.py), which runs the estimate itself.
+
 From [calcs/cost_estimate.py](../calcs/cost_estimate.py), 2026-12-10, on the team's CAD of 2026-12-09. Each input has
 a low and a high value. The low total takes every low input, the high total every high one, so the real cost should
 fall inside the range, most likely near the middle. This is an estimate, not a quote (check).

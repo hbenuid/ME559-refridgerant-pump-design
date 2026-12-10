@@ -9,113 +9,25 @@ screenshots in docs/figures/granta/, cropped to the chart. Edit the text here, n
 
     uv run calcs/material_comparison.py
 """
-import io
-from pathlib import Path
+from pdf_doc import CAPTION, H1, H2, ROOT, Spacer, bullets, build, p, table, title_block
+from pdf_doc import figure as _figure
 
-from PIL import Image as PILImage
-from reportlab.lib import colors
-from reportlab.lib.enums import TA_LEFT
-from reportlab.lib.pagesizes import letter
-from reportlab.lib.styles import ParagraphStyle
-from reportlab.lib.units import inch
-from reportlab.pdfbase import pdfmetrics
-from reportlab.pdfbase.ttfonts import TTFont
-from reportlab.platypus import (Image, KeepTogether, ListFlowable, ListItem, Paragraph,
-                                SimpleDocTemplate, Spacer, Table, TableStyle)
-
-ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "docs" / "material-comparison.pdf"
 FIGS = ROOT / "docs" / "figures" / "granta"
 DATE = "2026-12-10"
 CROP = (420, 188, 1278, 946)      # the plot area of a 1280 x 970 Granta window screenshot, below its toolbar
 
-FONTS = Path("/System/Library/Fonts/Supplemental")
-pdfmetrics.registerFont(TTFont("Arial", str(FONTS / "Arial.ttf")))
-pdfmetrics.registerFont(TTFont("Arial-Bold", str(FONTS / "Arial Bold.ttf")))
-pdfmetrics.registerFont(TTFont("Arial-Italic", str(FONTS / "Arial Italic.ttf")))
-pdfmetrics.registerFontFamily("Arial", normal="Arial", bold="Arial-Bold", italic="Arial-Italic",
-                              boldItalic="Arial-Bold")
-
-INK = colors.HexColor("#1f2933")
-ACCENT = colors.HexColor("#1d4e89")
-RULE = colors.HexColor("#c9d1da")
-CHOSEN = colors.HexColor("#e3eefb")
-HEAD = colors.HexColor("#eef1f4")
-
-BODY = ParagraphStyle("body", fontName="Arial", fontSize=9.5, leading=12.5, textColor=INK, spaceAfter=5)
-SMALL = ParagraphStyle("small", parent=BODY, fontSize=7.8, leading=9.6, spaceAfter=0)
-SMALL_B = ParagraphStyle("smallb", parent=SMALL, fontName="Arial-Bold")
-CAPTION = ParagraphStyle("caption", parent=BODY, fontName="Arial-Italic", fontSize=8.2, leading=10.5,
-                         textColor=colors.HexColor("#52606d"), spaceAfter=8)
-H1 = ParagraphStyle("h1", parent=BODY, fontName="Arial-Bold", fontSize=14, leading=17, textColor=ACCENT,
-                    spaceBefore=10, spaceAfter=6, keepWithNext=1)
-H2 = ParagraphStyle("h2", parent=BODY, fontName="Arial-Bold", fontSize=10.5, leading=13, textColor=INK,
-                    spaceBefore=6, spaceAfter=3, keepWithNext=1)
-TITLE = ParagraphStyle("title", parent=BODY, fontName="Arial-Bold", fontSize=22, leading=26, textColor=ACCENT,
-                       alignment=TA_LEFT, spaceAfter=4)
-SUB = ParagraphStyle("sub", parent=BODY, fontSize=11.5, leading=15, textColor=INK, spaceAfter=2)
-
-WIDTH = letter[0] - 1.4 * inch
-
-
-def p(text, style=BODY):
-    return Paragraph(text, style)
-
-
-def bullets(items):
-    return ListFlowable([ListItem(p(t), leftIndent=12, value="•") for t in items], bulletType="bullet",
-                        start="•", leftIndent=12, bulletFontName="Arial", bulletFontSize=9)
-
-
-def table(rows, widths, chosen=(), head=True):
-    """rows: lists of strings; the first is the header. chosen: indices of rows to shade as the chosen material."""
-    cells = [[p(c, SMALL_B if (head and i == 0) else SMALL) for c in row] for i, row in enumerate(rows)]
-    t = Table(cells, colWidths=[w * WIDTH for w in widths], repeatRows=1 if head else 0)
-    style = [
-        ("VALIGN", (0, 0), (-1, -1), "TOP"),
-        ("GRID", (0, 0), (-1, -1), 0.4, RULE),
-        ("TOPPADDING", (0, 0), (-1, -1), 2.5),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 2.5),
-        ("LEFTPADDING", (0, 0), (-1, -1), 3.5),
-        ("RIGHTPADDING", (0, 0), (-1, -1), 3.5),
-    ]
-    if head:
-        style.append(("BACKGROUND", (0, 0), (-1, 0), HEAD))
-    for r in chosen:
-        style.append(("BACKGROUND", (0, r), (-1, r), CHOSEN))
-    t.setStyle(TableStyle(style))
-    return t
-
 
 def figure(name, caption, width=0.62):
-    img = PILImage.open(FIGS / name).crop(CROP)
-    buf = io.BytesIO()
-    img.save(buf, format="PNG")
-    buf.seek(0)
-    w = width * WIDTH
-    h = w * img.size[1] / img.size[0]
-    return KeepTogether([Image(buf, width=w, height=h), Spacer(1, 3), p(caption, CAPTION)])
-
-
-def footer(canvas, doc):
-    canvas.saveState()
-    canvas.setFont("Arial", 7.5)
-    canvas.setFillColor(colors.HexColor("#52606d"))
-    canvas.drawString(0.7 * inch, 0.45 * inch, f"ME559 Team R3  ·  Material comparison  ·  Initial release {DATE}")
-    canvas.drawRightString(letter[0] - 0.7 * inch, 0.45 * inch, f"Page {doc.page}")
-    canvas.setStrokeColor(RULE)
-    canvas.line(0.7 * inch, 0.6 * inch, letter[0] - 0.7 * inch, 0.6 * inch)
-    canvas.restoreState()
+    return _figure(FIGS / name, caption, width, crop=CROP)
 
 
 # ---------- content ----------
 
 def summary():
     s = [
-        p("Material Comparison", TITLE),
-        p("Sealless rotary vane pump for liquid R-134a, magnetic-coupling drive", SUB),
-        p(f"ME559 Team R3  ·  Supporting documentation  ·  Initial release, {DATE}", SUB),
-        Spacer(1, 10),
+        *title_block("Material Comparison", "Sealless rotary vane pump for liquid R-134a, magnetic-coupling drive",
+                     DATE),
         p("This document compares the candidate materials for each part we make and says why each one was chosen. "
           "Every made part was screened in <b>Granta EduPack 2026 R1</b> (Level 3 database, 4,392 materials). Bought "
           "parts take their maker's material; what we specify for them is in Section 10. All values are Granta "
@@ -528,11 +440,8 @@ def bought():
 
 
 def main():
-    doc = SimpleDocTemplate(str(OUT), pagesize=letter, leftMargin=0.7 * inch, rightMargin=0.7 * inch,
-                            topMargin=0.7 * inch, bottomMargin=0.8 * inch, title="Material comparison",
-                            author="ME559 Team R3", subject="Sealless rotary vane pump for liquid R-134a")
     story = summary() + requirements() + stack() + vanes() + housing() + adapter() + shaft_and_bushings() + bought()
-    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    build(OUT, "Material comparison", DATE, story, "Sealless rotary vane pump for liquid R-134a")
     print(f"Wrote {OUT.relative_to(ROOT)}")
 
 

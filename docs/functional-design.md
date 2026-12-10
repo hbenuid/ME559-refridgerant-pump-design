@@ -2,6 +2,10 @@
 
 Rubric: *ability to make functionally sound design choices* (17.5%).
 
+The calculations below are summarised for the team folder in [design-calculations.pdf](design-calculations.pdf)
+(7 pages, 2026-12-10), built by [calcs/design_document.py](../calcs/design_document.py). Edit the script and rerun it
+when a result changes.
+
 ## Operating principle
 
 A slotted rotor turns inside a cam ring. Vanes slide in the rotor slots and are held against the ring by centrifugal
