@@ -57,8 +57,6 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - Rotary vane compressor patents: cast iron cylinder with steel or cast iron rotor and cast iron side plates (US
   4,526,524; US 5,356,277); aluminium body cast around a sintered iron liner (US 5,133,652); nodular iron vanes (US
   9,644,245).
-- Course handout, *Final Report and Presentation* (headed ME500). Not kept in the repo; its content is recorded in
-  [final deliverables](requirements.md#final-deliverables).
 - Young, W. C., Budynas, R. G. (2002). *Roark's Formulas for Stress and Strain*, 7th ed. McGraw-Hill. Table 11.2,
   cases 10a and 10b: a solid circular plate under uniform pressure, edge simply supported or fixed. Used for the
   containment can's end in the [CAD check](functional-design.md#cad-check). The formulas are not yet checked against
@@ -170,9 +168,15 @@ Where a page refused automated reading, the claim rests on a search summary and 
 
 ## Course material
 
-Lecture files received 2026-12-03 as a Google Drive download. They are kept in `course/`, which git ignores: the repo
-is public, and the GE deck below is marked non-public. Their content is written into the docs in our own words.
+Lecture files received 2026-12-03 as a Google Drive download, and the deliverables handout as a PDF on 2026-12-10.
+They are kept in `course/`, which git ignores: the repo is public, and the GE deck below is marked non-public. Their
+content is written into the docs in our own words.
 
+- Course handout, *Final Report and Presentation* (`course/final-report-and-presentation.pdf`, 2 pages, headed ME500;
+  received as *ME559 - Final Documentation and Presentation*). What is due on the day of the final presentation: CAD,
+  part and assembly drawings on paper, the digital team folder, and the 10-minute talk, and how they are judged. Its
+  content was first recorded on 2026-10-29; the PDF was checked against that record on 2026-12-10 and nothing was
+  missing. Used in [final deliverables](requirements.md#final-deliverables).
 - ME559 lecture, *Tolerance Analysis* (`course/tolerance-analysis.pptx`, 13 slides). What a tolerance and a
   tolerance analysis are; the three methods, worst case, root sum square (RSS) and Monte Carlo; a tolerance vector
   loop to get the mean, worst-case and RSS clearance; SolidWorks TolAnalyst, which needs the dimensions and
