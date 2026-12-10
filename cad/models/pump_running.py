@@ -16,7 +16,8 @@ shaft's 0.500 in step (the 2026-12-08 one drew 0.700 in), but with no keyway for
 0.0625 in above the shaft and so runs into the hub. Here the bore is made 0.500 in (nominal, line to line; the fit is
 not set) and a keyway is cut right through the hub, as wide as the key and as deep as its top, so the key fills it
 with no gap. ANSI B17.1 hub keyways allow some clearance over the key (check). Onshape stays the master: this shows
-the fix for the team, and the hub as received stays in the STEP.
+the fix for the team, and the hub as received stays in the STEP. The fit is cad/models/inner_hub.py, which the
+CFD uses too.
 
 Direction of turn: counterclockwise seen from the front cover (-Y), so the chambers grow on the -X side. That follows
 the working assumption of Q34, that the -X housing port is the inlet. Set TURN to +1 to reverse it if the team
@@ -43,6 +44,7 @@ import build123d as bd
 from cad import model, step
 from cad.build123d import configuration_sequence, gear_pair, leaves, mechanism_state
 
+from inner_hub import fit_inner_hub
 from weg_motor import weg_motor
 
 HERE = Path(__file__).resolve().parent
@@ -51,10 +53,6 @@ STEP = HERE / ".." / "2026-12-09__Mag_pump_assembly.step"
 TURN = -1                    # -1: counterclockwise from the front cover (Q34 working assumption)
 REV_SECONDS = 3.0            # one revolution of the animation
 STEP_DEG = 2                 # waypoint spacing; linear between them
-
-IN = 25.4
-HUB_BORE = 0.500 * IN        # inner hub bore, to fit the shaft's 0.500 in step (the 2026-12-08 STEP drew 0.700 in)
-KEYWAY_CLEARANCE = 0.0       # hub keyway bottom beyond the hub key's top: none, the key fills the keyway
 
 ROTATING = {"08 Shaft", "06 Rotor", "15a Rotor Key", "15b Hub Key", "10 Inner Magnet Hub",
             "Hex jam nut 3/8-24", "Type A flat washer 3/8 Narrow"}       # the hub nut and washer: 2026-12-09 on
@@ -117,60 +115,6 @@ def tip_centre_radius(theta, ring_x, ring_z, reach):
     ux, uz = math.sin(math.radians(theta)), math.cos(math.radians(theta))
     uc = ux * ring_x + uz * ring_z
     return uc + math.sqrt(reach**2 - (ring_x**2 + ring_z**2) + uc**2)
-
-
-def on_axis_radii(solid, y0, y1):
-    """Radii of the cylindrical faces on the Y axis that lie between y0 and y1, in mm."""
-    out = set()
-    for f in solid.faces():
-        bb = f.bounding_box()
-        if f.geom_type != bd.GeomType.CYLINDER or bb.min.Y < y0 - 1e-3 or bb.max.Y > y1 + 1e-3:
-            continue
-        for e in f.edges():
-            if e.geom_type == bd.GeomType.CIRCLE and math.hypot(e.arc_center.X, e.arc_center.Z) < 1e-3:
-                out.add(round(e.radius, 4))
-    return out
-
-
-def fit_inner_hub(hub, shaft, key):
-    """The inner magnet hub with its bore closed to HUB_BORE and a keyway for the hub key cut right through it.
-
-    The STEP turns the hub, shaft and key together about Y, so the work is done in the hub's own frame and the new hub
-    goes back where the STEP puts the old one."""
-    home = hub.location.inverse()
-    local, key_local, shaft_local = hub.moved(home), key.moved(home), shaft.moved(home)
-    bb = local.bounding_box()
-    y0, y1 = bb.min.Y, bb.max.Y
-    length, mid = y1 - y0, (y0 + y1) / 2
-    under = on_axis_radii(shaft_local, y0, y1)
-    assert under == {round(HUB_BORE / 2, 4)}, f"shaft under the hub is {sorted(2 * r / IN for r in under)} in"
-    old_bore = min(on_axis_radii(local, y0, y1))
-
-    # The key: its radial direction u, its width across w, its top's distance from the axis
-    c = key_local.center()
-    u = bd.Vector(c.X, 0, c.Z).normalized()
-    w = bd.Vector(-u.Z, 0, u.X)
-    points = [bd.Vector(v.X, v.Y, v.Z) for v in key_local.vertices()]
-    across = [p.dot(w) for p in points]
-    width, top = max(across) - min(across), max(p.dot(u) for p in points)
-    depth = top + KEYWAY_CLEARANCE
-
-    along_y = bd.Rot(90, 0, 0)
-    fill = bd.Pos(0, mid, 0) * along_y * bd.Cylinder(old_bore + 1.0, length)
-    bore = bd.Pos(0, mid, 0) * along_y * bd.Cylinder(HUB_BORE / 2, length + 2)
-    slot = (bd.Pos(u.X * depth / 2, mid, u.Z * depth / 2) * bd.Rot(0, math.degrees(math.atan2(-u.Z, u.X)), 0)
-            * bd.Box(depth, length + 2, width))
-    (fitted,) = ((local + fill) - bore - slot).solids()
-
-    assert min(on_axis_radii(fitted, y0, y1)) == round(HUB_BORE / 2, 4), "hub bore is not HUB_BORE"
-    shared = fitted & key_local                    # None when nothing is shared
-    assert shared is None or shared.volume < 1e-6, "the keyway misses the hub key"
-    bottom = max(f.center().dot(u) for f in fitted.faces()                  # the keyway's bottom, from the axis
-                 if f.geom_type == bd.GeomType.PLANE and abs(abs(f.normal_at().dot(u)) - 1) < 1e-6)
-    assert abs(bottom - top - KEYWAY_CLEARANCE) < 1e-6, f"{(bottom - top) / IN:.4f} in over the hub key"
-    fitted = fitted.moved(hub.location)
-    fitted.label, fitted.color = hub.label, hub.color
-    return fitted
 
 
 def running_pump(open_front):

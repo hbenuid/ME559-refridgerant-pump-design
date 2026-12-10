@@ -63,15 +63,15 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [docs/bom.md](docs/bom.md) | Bill of materials for the assembly drawing (R3-00), with screw torques and consumables |
 | [docs/references.md](docs/references.md) | Sources |
 | [calcs/](calcs/) | Python calculations, run with uv (below). Every number in the docs should trace back to a script here |
-| [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/`; Granta chart and datasheet screenshots in `granta/` |
+| [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/`; CFD flow pictures in `cfd/`; Granta chart and datasheet screenshots in `granta/` |
 | [data/granta/](data/granta/) | Granta EduPack Pass/Fail tables, one per selection project ([materials.md](docs/materials.md#selection-in-granta)) |
 | [notes/](notes/) | Teammates' notes as received (Word, PDF), dated snapshots of the team task tracker and the team's tolerance workbook (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
 | `course/` | Course lecture files, on one machine only: git-ignored, because the repo is public. Their content is in the docs ([references.md](docs/references.md#course-material)) |
 | [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py`, and `drawings/` review PDFs, all from text-to-cad. `vendor/` holds makers' STEPs of purchased parts, as received |
 
 CAD lives in Onshape (link TBD) and Onshape is the master. STEP and PDF snapshots go in `cad/`. Design studies, FEA
-and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad), installed on one machine only
-([D6](docs/decisions.md#d6-tooling)).
+and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad), and CFD uses OpenFOAM v2606, both
+installed on one machine only ([D6](docs/decisions.md#d6-tooling)).
 
 ## Running the calculations
 
@@ -96,6 +96,13 @@ uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reprod
                                      # give a path to check a newer workbook
 uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report
 uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the 2026-12-09 assembly (about 10 s)
+uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM, on the 2026-12-08 assembly; redraws
+                                     # docs/figures/cfd/ (see its docstring for the run time; --report redraws from
+                                     # the last run)
+uv run calcs/cfd_pumping.py          # animation of the pump at work, from that CFD (about 3 minutes)
+uv run calcs/cfd_vanes.py            # CFD with the vanes moving, pumping element only (about 25 minutes)
+uv run calcs/cfd_pump.py --preview   # CFD of the whole pump with the vanes moving: half a turn from rest (about 20
+                                     # minutes to solve); without --preview, four turns (about 2 hours, not run yet)
 ```
 
 Each script prints Markdown tables that are pasted into the docs.

@@ -153,6 +153,14 @@ installed on one team member's machine only, not for the whole team.
 
 Onshape stays the master. A study chosen here goes back to the team for Onshape, and the next snapshot is checked.
 
+Update (2026-12-08): OpenFOAM v2606 runs step 9 (CFD) from the command line, as proposed above. It is the macOS
+build from [openfoam-app](https://github.com/gerlero/openfoam-app), installed with Homebrew
+(`brew install --cask gerlero/openfoam/openfoam`) on one team member's machine only. A study is a script,
+`calcs/cfd_<topic>.py`, that builds the case from the team's STEP, meshes it with snappyHexMesh, solves it and prints
+Markdown tables. The case and raw results go in `tmp/` (ignored), and the pictures in `docs/figures/cfd/`. PyVista
+joined the uv environment to draw them. The first study is the
+[port passages](functional-design.md#cfd-port-passages).
+
 Update (2026-12-10): aPriori is not working, and the professor cancelled the cost analysis
 ([requirements.md](requirements.md#course-guidance)). aPriori is no longer used. A rough hand estimate of the cost per
 pump, from catalog prices for bought parts and simple estimates for made parts, takes its place
