@@ -90,6 +90,8 @@ uv run calcs/cad_check.py            # measures the 2026-12-08 assembly in cad/ 
 uv run calcs/bom.py                  # the BOM from the 2026-12-08 assembly, with screw torques (about 10 s)
 uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM; redraws docs/figures/cfd/ (see its
                                      # docstring for the run time; --report redraws from the last run)
+uv run calcs/cfd_pumping.py          # animation of the pump at work, from that CFD (about 3 minutes)
+uv run calcs/cfd_vanes.py            # CFD with the vanes moving, pumping element only (about 25 minutes)
 ```
 
 Each script prints Markdown tables that are pasted into the docs.

@@ -10,6 +10,13 @@ into the ring. Here each vane is moved along its slot to where its 0.25 in tip r
 sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
 from the STEP, as calcs/cad_check.py measures them.
 
+The inner magnet hub is redrawn to fit the shaft. The STEP draws it with a plain 0.700 in bore on the shaft's 0.500 in
+step, 0.100 in loose all round, and no keyway for the 1/8 in hub key, which stands 0.0625 in above the shaft. Here the
+bore is closed to 0.500 in (nominal, line to line; the fit is not set) and a keyway is cut right through the hub,
+as wide as the key and as deep as its top, so the key fills it with no gap. ANSI B17.1 hub keyways allow some
+clearance over the key (check). Onshape stays the master: this shows the fix for the team, and the hub as received
+stays in the STEP. The fit is cad/models/inner_hub.py, which the CFD uses too.
+
 Direction of turn: counterclockwise seen from the front cover (-Y), so the chambers grow on the -X side. That follows
 the working assumption of Q34, that the -X housing port is the inlet. Set TURN to +1 to reverse it if the team
 says otherwise.
@@ -35,6 +42,7 @@ import build123d as bd
 from cad import model, step
 from cad.build123d import configuration_sequence, gear_pair, leaves, mechanism_state
 
+from inner_hub import fit_inner_hub
 from weg_motor import weg_motor
 
 HERE = Path(__file__).resolve().parent
@@ -126,6 +134,10 @@ def running_pump(open_front):
 
     housing = one("01 Housing" if "01 Housing" in by_name else "Housing")     # "Housing" in the 2026-12-03 file
     rotor, ring, shaft = one("06 Rotor"), one("04 Cam Ring"), one("08 Shaft")
+    drawn_hub = one("10 Inner Magnet Hub")
+    hub = fit_inner_hub(drawn_hub, shaft, one("15b Hub Key"))
+    parts = [hub if p is drawn_hub else p for p in parts]
+    by_name["10 Inner Magnet Hub"] = [hub]
     (motor,) = weg_motor(one("13 Motor Adapter").bounding_box().max.Y)
     parts.append(motor)
     outer_hub = one("12 Outer Magnet Hub")

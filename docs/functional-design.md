@@ -123,7 +123,7 @@ with an industry-standard option, is in [D6](decisions.md#d6-tooling).
 | 1 | Ideal flow (Level 0) | — | Done |
 | 2 | Vane-pocket model (Level 1). Add the balanced layout, then choose the layout ([D7](decisions.md)) | Step 1 | Single-lobe done; layout chosen single-lobe in [D36](decisions.md), so the balanced layout isn't modelled |
 | 3 | Vane forces and wear (Level 2): fix the lift-off ([Q30](open-questions.md)), then PV and wear life | Step 2 | Started |
-| 4 | Port pressure drop, by hand ([Q29](open-questions.md)) | Flow from step 2 | Done by CFD at the swept flow, with a hand check: 0.87 psi at the inlet ([CFD](#cfd-port-passages)) |
+| 4 | Port pressure drop, by hand ([Q29](open-questions.md)) | Flow from step 2 | Done by CFD at the swept flow, with a hand check: 0.91 psi at the inlet ([CFD](#cfd-port-passages)) |
 | 5 | Bearing load and life ([D16](decisions.md), [bearing trade](#bearing-trade-study)) | Side load from steps 2–3 | Not started here. The team has bushing PV estimates ([bearing trade](#bearing-trade-study)) |
 | 6 | Magnetic coupling: start-up torque at −20 °F, breakaway torque, and eddy-current heat if the can is metal ([Q28](open-questions.md), [Q22](open-questions.md)) | Torque from steps 2–3 | Not started here. The team has a slip torque spec ([magnetic drive](#magnetic-drive)) |
 | 7 | Relief valve set point and size, by hand ([Q27](open-questions.md)) | Flow from step 2, [calcs/pressure_cases.py](../calcs/pressure_cases.py) | Not started |
@@ -742,7 +742,7 @@ Unchanged since 2026-12-03:
 21. **The can space drains to both sides.** Two 0.125 in holes run from the space behind the rear end plate to the side
     passages, one on each side. With one side at outlet pressure, liquid flows from the outlet through the can space
     to the inlet. That cools the can and bushings but costs volumetric efficiency; the model treats the space as a
-    dead end ([Q32](open-questions.md)). The [CFD](#cfd-port-passages) puts this loop at 2.07 GPM, 17.6% of the
+    dead end ([Q32](open-questions.md)). The [CFD](#cfd-port-passages) puts this loop at 2.05 GPM, 17.5% of the
     swept flow, at 150 °F.
 22. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its
     effect isn't modelled.
@@ -763,8 +763,8 @@ In the parts:
   where the tracker has a clearance hole (point 8).
 - **Outer hub:** its bore has no keyway for the motor's 3/16 in key ([motor fit](#fit-on-the-teams-adapter)).
 - **The can's flat end** is far too thin for 300 psig; the drawn can stands in for the bought one (point 18).
-- **The can-space holes** join the outlet to the inlet: 2.07 GPM, 17.6% of the swept flow, goes round at 150 °F,
-  so the pump delivers at most 82.4% of its swept volume, under the 85% of [D34](decisions.md), before any leakage
+- **The can-space holes** join the outlet to the inlet: 2.05 GPM, 17.5% of the swept flow, goes round at 150 °F,
+  so the pump delivers at most 82.5% of its swept volume, under the 85% of [D34](decisions.md), before any leakage
   past the vanes (point 21, [CFD](#cfd-port-passages)).
 
 Only in how the model is drawn, with no part changed:
@@ -814,6 +814,11 @@ Step 9 of the [order of work](#order-of-work), and the port pressure drop of ste
 (`uv run calcs/cfd_ports.py`, about 30 minutes on 12 cores). It also draws two pictures and an animation, which are
 meant for the presentation.
 
+It meshes the latest model, not the STEP as received: the inner magnet hub is fitted to the shaft as the running model
+draws it ([cad/models/inner_hub.py](../cad/models/inner_hub.py)). The STEP draws the hub 0.100 in loose all round on
+the shaft, a ring of liquid under it. The first run, with that ring open, put 2.07 GPM (17.6%) round the can loop; the
+rerun of 2026-12-08 with the hub fitted gives the numbers below. The ring hardly mattered.
+
 ### Model
 
 | Item | How it is modelled |
@@ -821,35 +826,35 @@ meant for the presentation.
 | Fluid region | Everything wetted inside the housing: both port bores, the C-shaped chamber cast round the cam ring on each side, the kidney slots through both end plates, and the can space with its two 0.125 in drilled holes ([CAD check](#cad-check) point 21) |
 | Vane pockets | Not meshed. The ring bore is a solid plug. Its faces under the inlet slots draw the swept flow, 11.75 GPM at 3600 RPM, evenly out of the slots, and its faces under the outlet slots push the same flow in. No leakage past the vanes. |
 | System | 55 psig at the inlet pipe and 150 psig at the outlet pipe. The fittings aren't drawn, so each bore carries on as a straight pipe 5 in long. −X is the inlet, as [Q34](open-questions.md) assumes. |
-| Moving parts | The shaft, keys and inner magnet hub turn at 3600 RPM, counterclockwise seen from the front. |
+| Moving parts | The shaft, keys and inner magnet hub turn at 3600 RPM, counterclockwise seen from the front. The hub is fitted to the shaft, Ø0.500 in line to line and keyed, and meshed as one solid with the shaft and keys. |
 | Liquid | R-134a saturated liquid at 150 °F ([D9](decisions.md)): 0.0369 lb/in³, 1.728 × 10⁻⁴ in²/s. The hot end of the range, where the liquid is thinnest and lightest, so the most goes through the holes. |
 | Flow | Steady, incompressible, turbulent: k-ω SST with wall functions ([references.md](references.md#used)). |
 | Simplified | Gaps smaller than a mesh cell are closed: the bushings, the side gaps, rotor to ring. Each kidney slot tapers from 0.14 in wide to almost nothing; its thin end, under 0.03 in wide, is filled, 0.028 in² or 5% of the slot area, because the solver went unstable in it. |
-| Mesh | snappyHexMesh, 1,619,866 cells: 0.1 in cells in the open, 0.025 in at the walls, 0.0125 in in the slots and drilled holes. |
+| Mesh | snappyHexMesh, 1,606,171 cells: 0.1 in cells in the open, 0.025 in at the walls, 0.0125 in in the slots and drilled holes. |
 
 ### Results
 
 | Flow | GPM |
 |---|---|
 | Swept by the vanes | 11.75 |
-| Through the inlet pipe: what the pump delivers | 9.68 (82.4% of swept) |
-| Round the can-space loop (swept less delivered) | 2.07 (17.6% of swept) |
+| Through the inlet pipe: what the pump delivers | 9.70 (82.5% of swept) |
+| Round the can-space loop (swept less delivered) | 2.05 (17.5% of swept) |
 | Same, by hand: two 0.125 in holes in series | 2.47 |
 
 | Pressure | Value |
 |---|---|
-| Inlet slots, mean over their faces | 54.11 psig |
-| Outlet slots, mean over their faces | 150.45 psig |
-| Lost from the inlet pipe to the slots | 0.871 psi |
-| Lost from the slots to the outlet pipe | 0.447 psi |
+| Inlet slots, mean over their faces | 54.07 psig |
+| Outlet slots, mean over their faces | 150.46 psig |
+| Lost from the inlet pipe to the slots | 0.914 psi |
+| Lost from the slots to the outlet pipe | 0.459 psi |
 | Dynamic head of the mean slot speed, by hand | 0.402 psi |
 
 | Speed | ft/s |
 |---|---|
 | Kidney slots: mean at the swept flow, by hand | 7.6 |
-| Kidney slots: fastest 1% of cells | 13.0 |
+| Kidney slots: fastest 1% of cells | 13.2 |
 | Drilled holes: mean at the loop flow, by hand | 54 |
-| Drilled holes: fastest cell | 94 |
+| Drilled holes: fastest cell | 95 |
 
 ![Streamlines through the cut-away pump, coloured by speed](figures/cfd/flow_cutaway.png)
 
@@ -868,30 +873,41 @@ can space.*
 *The same flow as dots carried along the streamlines at their own speeds, 240 times slower than real, in a 1.2 s loop.
 The vanes aren't shown: the CFD replaces the pumping element with its port faces.*
 
+![The pump at work, seen from the front, cut through the middle of the cam ring](figures/cfd/pumping.gif)
+
+*The pump at work, from [calcs/cfd_pumping.py](../calcs/cfd_pumping.py): the rotor and vanes of the 2026-12-08 CAD
+turning counterclockwise, one revolution in 4 s, 240 times slower than real. In the port passages the liquid follows
+the CFD's streamlines, drawn only where the cut is liquid. In the vane pockets it isn't computed: it rides round with
+its pocket, appearing as the pocket grows over the inlet port and going as it shrinks over the outlet port. Colour is
+pressure: the CFD's in the passages, and in each pocket that of the port it is open to. The pockets are a thin
+crescent, at most 0.14 in deep, because the ring is offset from the rotor by only 0.070 in.*
+
 ### Checks
 
 - **By hand (verification):** the two holes as orifices in series (sharp entry 0.5, exit 1.0, Blasius friction; K =
-  3.30 in all) pass 2.47 GPM, against the CFD's 2.07 GPM: the CFD's path loses more than the textbook losses, as
+  3.30 in all) pass 2.47 GPM, against the CFD's 2.05 GPM: the CFD's path loses more than the textbook losses, as
   expected with the jets turning and hitting the hub. The pressure lost at the inlet slots is about twice the dynamic
   head of the mean slot speed, a plausible loss for the turn from the chamber into the slots (check).
 - **Mesh:** a coarser run (`--coarse`: 866,526 cells, 0.05 in at the walls, 0.025 in in the holes, the slots
-  unchanged) gives 1.99 GPM round the loop, 0.856 psi lost at the inlet and 0.502 psi at the outlet. The loop flow
-  moves 4% between the two meshes. The slot cells are the same size in both, so the slot losses aren't mesh-checked.
+  unchanged) gives 1.99 GPM round the loop, 0.856 psi lost at the inlet and 0.502 psi at the outlet, against 2.07
+  GPM, 0.871 and 0.447 psi on the fine mesh. The loop flow moves 4% between the two meshes. Both were run with the hub
+  as received, before the fitted-hub rerun; the coarse case hasn't been rerun. The slot cells are the same size in
+  both, so the slot losses aren't mesh-checked.
 - **Convergence:** the residuals level off after about 600 iterations rather than falling further, which points to
   some unsteady flow, probably the jets in the stirred can space. Over the last 40% of the 1500 iterations the inlet
-  flow moved 1.2%, and the inlet-slot pressure 16% of its 0.89 psi drop below 55 psig.
-- **Mesh quality:** checkMesh fails one check, 11 highly skewed faces out of 1.6 million. The fastest cells in the
-  slots, up to 95.5 ft/s, sit at corners where a slot face meets a filled end or a slot wall: artifacts of the even
+  flow moved 1.6%, and the inlet-slot pressure 14% of its 0.93 psi drop below 55 psig.
+- **Mesh quality:** checkMesh fails one check, 9 highly skewed faces out of 1.6 million. The fastest cells in the
+  slots, up to 94.7 ft/s, sit at corners where a slot face meets a filled end or a slot wall: artifacts of the even
   draw imposed on the slot faces. The table gives the fastest 1% instead.
 - **Validation:** none. There is no test data.
 
 ### What it means
 
-1. **The ports and passages are big enough.** Liquid loses 0.87 psi between the inlet pipe and the vane pockets at
-   the swept flow, and 99% of the slot cells stay under 13 ft/s. The inlet's margin to boiling
+1. **The ports and passages are big enough.** Liquid loses 0.91 psi between the inlet pipe and the vane pockets at
+   the swept flow, and 99% of the slot cells stay under 13.2 ft/s. The inlet's margin to boiling
    ([real-fluid check](requirements.md#real-fluid-check)) loses less than 1 psi to the ports ([Q29](open-questions.md)).
-2. **The can-space holes cost 17.6% of the flow.** They join the outlet chamber to the inlet chamber through the can
-   space, and 2.07 GPM goes round. The pump delivers at most 82.4% of its swept volume before any leakage past the
+2. **The can-space holes cost 17.5% of the flow.** They join the outlet chamber to the inlet chamber through the can
+   space, and 2.05 GPM goes round. The pump delivers at most 82.5% of its swept volume before any leakage past the
    vanes, under the 85% pass mark of [D34](decisions.md), which [D45](decisions.md) applies to this pump. The
    design is locked, so this is a [known issue](#known-issues-in-the-locked-design), not a change. A restriction in
    one hole, or a single hole to the inlet side with the can fed through the rear bushing, would cut it (not
@@ -899,12 +915,64 @@ The vanes aren't shown: the CFD replaces the pumping element with its port faces
 3. **The loop barely flushes the can.** The liquid from the holes crosses the 0.16 in gap between the housing's rear
    face and the magnet hub, from one hole to the other, and doesn't reach the far end of the can (check). Whether
    that cools the can enough waits on its eddy-current heat ([Q28](open-questions.md)).
-4. **The holes carry jets at up to 94 ft/s** that hit the magnet hub's front face (check for wear on its coating).
+4. **The holes carry jets at up to 95 ft/s** that hit the magnet hub's front face (check for wear on its coating).
+
+### Moving vanes, stage 1
+
+A first CFD with the vanes moving, run 2026-12-08: [calcs/cfd_vanes.py](../calcs/cfd_vanes.py)
+(`uv run calcs/cfd_vanes.py`, about 25 minutes). It meshes the seven vane pockets and the two kidney-port slots of
+the 2026-12-08 CAD, not the passages above. Half the rotor's length is modelled, from its mid-plane (a symmetry
+plane) to one end plate, where the pockets slide past the ports through OpenFOAM's cyclicACMI interfaces. Each
+pocket's mesh is placed by formula every time step: turned with the rotor, and stretched through its depth to reach
+the ring. The vane tips touch the ring, so no liquid passes a vane. The slots end at 55 and 150 psig. The liquid is
+slightly compressible (ρa², 14,519 psi at 150 °F, from CoolProp), so a sealed pocket builds pressure. Laminar, no
+leakage, half a degree per time step, three turns with the last one recorded.
+
+| Result, last turn | Value |
+|---|---|
+| Displaced by the modelled pockets | 11.47 GPM (the displacement formula gives 11.75: it keeps only the first-order term in e) |
+| Out through the outlet port, mean | 11.40 GPM, 99.4% of displaced |
+| Out through the outlet port, lowest and highest | 9.6 to 13.0 GPM, seven dips a turn |
+| In through the inlet port, mean | 12.01 GPM |
+| Highest pocket pressure | 348 psig, as the pocket reaches the top |
+| Lowest pocket pressure | below zero absolute for 6.2° of the turn, just past the top |
+
+![Pressure in one pocket as it goes round a turn](figures/cfd/vane_pocket_pressure.png)
+
+![Flow out of the pump over a turn](figures/cfd/vane_outlet_flow.png)
+
+![The moving-vane CFD: pressure at the rotor's mid-plane](figures/cfd/vane_cfd.gif)
+
+*Pressure at the rotor's mid-plane from the moving-vane CFD, one turn, 218 times slower than real. The colour scale
+stops at 40 and 170 psig; the pockets at the top go beyond both.*
+
+What it means:
+
+1. **The moving mesh works.** The pockets turn and change shape as the CAD says, and the flow out matches what they
+   displace to 0.6%.
+2. **The pocket at the top is squeezed, then pulled below zero.** As a pocket reaches the top it is sealed for 3.2°
+   by the plain 50° land, and for several degrees either side it reaches a port only through the port's thin end,
+   0.009 in wide. Its pressure rises to 348 psig, then falls below zero absolute as it leaves the top, where real
+   liquid would boil (cavitate; the model can't, [D9](decisions.md)). Sealed only over the 3.2°, the squeeze alone
+   would add 74 psi (by hand, ρa² ln(V_in/V_top)); the thin port ends make it worse. This answers
+   [Q36](open-questions.md): the trapped pocket matters (check).
+3. **Each pocket opens to the outlet at inlet pressure.** Outlet liquid rushes back into it, its pressure overshoots
+   to about 215 psig and rings, and the flow out dips: from 9.6 to 13.0 GPM, seven times a turn. Relief notches at
+   the land ends would open the pocket gradually and soften both.
+4. **Mass isn't conserved at the sliding interfaces.** About 5% more liquid comes in at the inlet than leaves at the
+   outlet each turn, though the pockets don't fill up: the interfaces lose it. The loss across the interface was
+   measured directly in a short check run, and switching on OpenFOAM's flux correction (`correctPhi`) didn't help.
+   It is most likely the very thin faces at the ports' ends. The outlet flow, the pressures and the timing stand;
+   the size of the peaks is to confirm on a finer mesh (check).
+
+Limits: no leakage (side gaps, slot clearances, under-vane spaces), which would relieve the trapped pocket; laminar;
+no cavitation; the passages above the slots are left out. Stage 2 joins the moving pockets to the port passages of
+the [CFD above](#cfd-port-passages) and refines the ports' thin ends.
 
 ### Not modelled
 
-- The vanes moving: the pocket pressure pulses and the uneven draw along each slot. The
-  [vane-pocket model](#level-1-vane-pocket-model) covers the pockets.
+- The vanes moving, in the passage model above: the pocket pressure pulses and the uneven draw along each slot. The
+  [moving-vane CFD](#moving-vanes-stage-1) and the [vane-pocket model](#level-1-vane-pocket-model) cover the pockets.
 - Leakage past the vanes, which adds to the can-space loop.
 - −20 °F: the liquid is denser and thicker, so somewhat less goes round the loop. Not run.
 - Boiling and cavitation ([D9](decisions.md)), and the fittings.

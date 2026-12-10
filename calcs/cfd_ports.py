@@ -1,6 +1,7 @@
 """3D flow through the pump's inlet and outlet passages (CFD, step 9 of the order of work), with OpenFOAM.
 
-The team's CAD of 2026-12-08 (D45) is meshed as it stands: the fluid inside the housing, from a pipe stub on each port
+The team's CAD of 2026-12-08 (D45) is meshed as it stands, except the inner magnet hub, which is fitted to the shaft as
+in the running model (cad/models/inner_hub.py): the fluid inside the housing, from a pipe stub on each port
 bore, through the C-shaped chambers cast round the cam ring, over the end-plate rims and down the kidney-port slots in
 both end plates, to the faces where the slots meet the vane pockets. The can space behind the rear end plate is in
 the model too, with the two 0.125 in holes drilled from it to the chambers on each side.
@@ -55,6 +56,9 @@ from OCP.GeomAbs import GeomAbs_Cylinder
 from cad_check import MM, STEP, load, named, one, porting, pumping_element, ybox
 from r134a_properties import P_INLET_PSIG, P_OUTLET_PSIG, PA_PER_PSI, f_to_k
 
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cad" / "models"))
+from inner_hub import fit_inner_hub  # noqa: E402
+
 ROOT = Path(__file__).resolve().parent.parent
 CASE = ROOT / "tmp" / "cfd_ports"
 FIGS = ROOT / "docs" / "figures" / "cfd"
@@ -84,6 +88,25 @@ HARDWARE = ("Hardened ground machine dowel pin", "O-ring", "Socket head cap scre
 
 
 # ---------- geometry ----------
+
+def load_model(path=STEP):
+    """The team's parts, with the inner magnet hub fitted to the shaft as the running model draws it.
+
+    The STEP draws the hub 0.100 in loose all round on the shaft (CAD check point 23), which would carry liquid
+    through its bore. cad/models/inner_hub.py closes the bore and keys the hub, so the CFD meshes the latest model
+    (cad/models/pump_running.py), not the STEP as received."""
+    parts = load(path)
+    hub = one(parts, "10 Inner Magnet Hub")
+    fitted = fit_inner_hub(hub, one(parts, "08 Shaft"), one(parts, "15b Hub Key"))
+    return {n: [fitted if s is hub else s for s in ss] for n, ss in parts.items()}
+
+
+def rotating_solid(parts):
+    """The shaft, keys and inner magnet hub fused into one solid. The fitted hub's bore and keyway lie on the shaft
+    and its key, and those shared faces inside the turning parts would only confuse snappyHexMesh."""
+    first, *rest = [s for n in ROTATING for s in named(parts, n)]
+    return first.fuse(*rest).clean()
+
 
 def liquid():
     tk = f_to_k(T_F)
@@ -259,7 +282,7 @@ def build_surfaces(parts, m, ports):
         regions[patch] = [mesh_of([s for n in names for s in named(parts, n)])]
     hardware = [s for n, ss in parts.items() if n.startswith(HARDWARE) for s in ss]
     regions["hardware"] = [mesh_of(hardware)]
-    regions["rotating"] = [mesh_of([s for n in ROTATING for s in named(parts, n)])]
+    regions["rotating"] = [mesh_of([rotating_solid(parts)])]
     plates = [ybox(one(parts, n)) for n in ("03 Front End Plate", "05 Rear End Plate")]
     regions["slotEnds"] = fillers(m, ports, plates)
     regions.update(plug(m))
@@ -1011,7 +1034,7 @@ def main():
         sys.exit("OpenFOAM isn't installed: brew install --cask gerlero/openfoam/openfoam")
 
     print("Reading the CAD...", flush=True)
-    parts = load(STEP)
+    parts = load_model()
     m = pumping_element(parts)
     ports = porting(parts, m)
     holes = drain_holes(one(parts, "01 Housing"))

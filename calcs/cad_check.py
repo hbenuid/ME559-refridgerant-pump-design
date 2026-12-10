@@ -425,6 +425,14 @@ def drive(parts):
     inner, outer = one(parts, "10 Inner Magnet Hub"), one(parts, "12 Outer Magnet Hub")
     m["inner_od"] = 2 * max(c["r"] for c in cylinders(inner) if on_axis(c))
     m["inner_y"] = ybox(inner)
+    m["inner_bore"] = 2 * min(c["r"] for c in cylinders(inner) if on_axis(c))
+    m["hub_seat"] = next(d for d, y0, y1 in steps                # the shaft step the hub sits on
+                         if y0 <= m["inner_y"][0] + TOL and y1 >= m["inner_y"][1] - TOL)
+    m["hub_keyway"] = any(abs(n[1]) < TOL for _, n in planes(inner))   # a flat wall along Y
+    key = one(parts, "15b Hub Key")
+    kc = key.center()
+    ux, uz = kc.X / math.hypot(kc.X, kc.Z), kc.Z / math.hypot(kc.X, kc.Z)    # the key's radial direction
+    m["hub_key_top"] = max(v.X * ux + v.Z * uz for v in key.vertices()) / MM   # its top, from the axis
     obore = min((c for c in cylinders(outer) if on_axis(c) and c["r"] > m["can_ro"]), key=lambda c: c["r"])
     m["outer_bore"] = 2 * obore["r"]
     m["outer_y"] = (obore["y0"], obore["y1"])
@@ -773,6 +781,11 @@ def main(path, parts_path=None):
           f"([Q28](open-questions.md)) |")
     print(f"| Inner magnet hub | OD {dr['inner_od']:.3f}, Y {dr['inner_y'][0]:.2f} to {dr['inner_y'][1]:.2f} | "
           f"Magnets not drawn |")
+    print(f"| Inner hub bore on the shaft step under it; radial gap; keyway | {dr['inner_bore']:.3f} on "
+          f"{dr['hub_seat']:.3f}; {(dr['inner_bore'] - dr['hub_seat']) / 2:.3f}; "
+          f"{'yes' if dr['hub_keyway'] else 'none'} | — |")
+    print(f"| Hub key: top above the shaft, top below the hub bore | "
+          f"{dr['hub_key_top'] - dr['hub_seat'] / 2:.4f}, {dr['inner_bore'] / 2 - dr['hub_key_top']:.4f} | — |")
     print(f"| Outer magnet hub bore | {dr['outer_bore']:.3f}, Y {dr['outer_y'][0]:.2f} to {dr['outer_y'][1]:.2f} | "
           f"Magnets not drawn |")
     print(f"| Radial gaps: inner hub to can, can to outer hub, total | {dr['gap_inner']:.3f}, {dr['gap_outer']:.3f}, "
