@@ -9,7 +9,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D3 | 2026-10-22 | Flow rate is ours to choose | Decided; method in D10 |
 | D4 | 2026-10-22 | Hermetic construction, motor inside the shell | Shell closure refined by D13; motor moved outside by D33 |
 | D5 | 2026-10-22 | Rotor diameter fixed at 3.1 in | Constraint |
-| D6 | 2026-10-22 | Tooling: Python + CoolProp for calcs, Onshape for CAD, Markdown in this repo for documentation; aPriori for cost (2026-11-12) | Decided; analysis tools per step proposed ([below](#d6-tooling)) |
+| D6 | 2026-10-22 | Tooling: Python + CoolProp for calcs, Onshape for CAD, Markdown in this repo for documentation; aPriori for cost (2026-11-12), dropped 2026-12-10 for a rough hand estimate | Decided; analysis tools per step proposed ([below](#d6-tooling)) |
 | D7 | — | Vane layout: single-lobe eccentric vs. balanced double-lobe | Decided in D36 (2026-12-03): single-lobe. Trade study in [functional-design.md](functional-design.md#vane-layout-trade-study) |
 | D8 | — | Lubrication assumption: oil-free vs. oil present | **Open** ([Q3](open-questions.md)) |
 | D9 | 2026-10-22 | The fluid is liquid at all times over −20 °F to 150 °F | Decided (course guidance) |
@@ -152,6 +152,11 @@ installed on one team member's machine only, not for the whole team.
 | Review drawings | PDF check prints only. The deliverable drawings come from Onshape. | `cad/drawings/` |
 
 Onshape stays the master. A study chosen here goes back to the team for Onshape, and the next snapshot is checked.
+
+Update (2026-12-10): aPriori is not working, and the professor cancelled the cost analysis
+([requirements.md](requirements.md#course-guidance)). aPriori is no longer used. A rough hand estimate of the cost per
+pump, from catalog prices for bought parts and simple estimates for made parts, takes its place
+([economics.md](economics.md#cost-model-structure)).
 
 ## D9: Liquid at all times
 

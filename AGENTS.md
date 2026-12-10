@@ -16,9 +16,9 @@ Not everything happens here:
   Design studies in code, FEA and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad),
   which is installed on one team member's machine only. If the `cad` command isn't there, say so instead of
   installing it.
-- **Materials** are screened in Granta EduPack and **cost** is estimated in aPriori, both in the university's Citrix.
-  People run them; the results come back as exported files (for example `data/granta/*.tsv`) and are written up in
-  the docs.
+- **Materials** are screened in Granta EduPack, in the university's Citrix. People run it; the results come back as
+  exported files (for example `data/granta/*.tsv`) and are written up in the docs. **Cost** was to come from aPriori,
+  but the cost analysis was cancelled on 2026-12-10; a rough hand estimate in `calcs/` replaces it.
 
 ## Design basis
 
