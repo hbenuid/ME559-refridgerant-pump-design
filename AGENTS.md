@@ -51,7 +51,7 @@ file wins.
 | Topic findings | `docs/` | requirements, functional-design, materials, manufacturing, economics, serviceability. |
 | Teammates' notes | `notes/` | Word files kept as received. Their content is merged into the docs and cited as team notes. |
 | Course material | `course/` (git-ignored) | Lecture slides and handouts, kept on the user's machine and never committed: the repo is public, and some decks aren't for release (a guest deck is marked GE non-public). Their content goes into the docs in our own words, cited in [references.md](docs/references.md#course-material). |
-| Team CAD | `cad/` | Onshape STEP exports kept as received, dated in the name. Check each new one with `calcs/cad_check.py` and list it in [references.md](docs/references.md#team-cad). |
+| Team CAD | `cad/` | Onshape STEP exports kept as received, dated in the name. Check each new one with `calcs/cad_check.py` and list it in [references.md](docs/references.md#team-cad). The one exception is `*_classed.step`, written by `calcs/surface_classing.py`. |
 | Vendor CAD | `cad/vendor/` | A maker's STEP of a purchased part, kept as received. List it in [references.md](docs/references.md#vendor-cad) and check it against the maker's drawing. |
 | A design study in code | `cad/models/` | A build123d script run with `cad run`, for options the team hasn't drawn (for example a thicker can end). A chosen option goes back to the team for Onshape; the next snapshot is checked here. |
 | An FEA study | `calcs/fea_<part>.py` | Solves with CalculiX through text-to-cad (`cad step solve`) and prints Markdown tables, like any calc. Raw results go in `tmp/` (ignored); stress and deflection images in `docs/figures/fea/`. Check each against a hand estimate. |

@@ -63,11 +63,11 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [docs/bom.md](docs/bom.md) | Bill of materials for the assembly drawing (R3-00), with screw torques and consumables |
 | [docs/references.md](docs/references.md) | Sources |
 | [calcs/](calcs/) | Python calculations, run with uv (below). Every number in the docs should trace back to a script here |
-| [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/`; CFD flow pictures in `cfd/`; Granta chart and datasheet screenshots in `granta/` |
+| [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/`; CFD flow pictures in `cfd/`; the classed parts in `classing/`; Granta chart and datasheet screenshots in `granta/` |
 | [data/granta/](data/granta/) | Granta EduPack Pass/Fail tables, one per selection project ([materials.md](docs/materials.md#selection-in-granta)) |
 | [notes/](notes/) | Teammates' notes as received (Word, PDF), dated snapshots of the team task tracker and the team's tolerance workbook (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
 | `course/` | Course lecture files, on one machine only: git-ignored, because the repo is public. Their content is in the docs ([references.md](docs/references.md#course-material)) |
-| [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py`, and `drawings/` review PDFs, all from text-to-cad. `vendor/` holds makers' STEPs of purchased parts, as received |
+| [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. One file isn't as received: `*_classed.step`, the team's parts file with its surface classing finished by `calcs/surface_classing.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py`, and `drawings/` review PDFs, all from text-to-cad. `vendor/` holds makers' STEPs of purchased parts, as received |
 
 CAD lives in Onshape (link TBD) and Onshape is the master. STEP and PDF snapshots go in `cad/`. Design studies, FEA
 and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad), and CFD uses OpenFOAM v2606, both
@@ -87,7 +87,10 @@ uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
 uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
 uv run calcs/cad_check.py            # measures the 2026-12-09 assembly in cad/ (about a minute); give a path for
-                                     # another, and --parts <file> to compare a parts-only export with it
+                                     # another, --parts <file> to compare a parts-only export with it, and
+                                     # --swap <file> to measure it with that export's changed parts in place
+uv run calcs/surface_classing.py     # checks and finishes the team's surface classing of 2026-12-10, writes the
+                                     # classed STEP to cad/ (a few seconds)
 uv run calcs/bom.py                  # the BOM from the 2026-12-09 assembly, with screw torques (about 10 s)
 uv run calcs/material_comparison.py  # writes docs/material-comparison.pdf, the material comparison deliverable
 uv run calcs/cost_document.py        # writes docs/cost-and-economic-choices.pdf (runs the cost estimate, about 15 s)

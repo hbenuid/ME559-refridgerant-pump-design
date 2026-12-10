@@ -138,6 +138,8 @@ anti-rotation pin hole.
 - **In the CAD of 2026-12-09:** the anti-rotation pin hole in 05 is now a clearance hole, Ø0.1950 on the 0.1877 pin,
   as the tracker has it, but so is the housing's, so nothing holds the pin
   ([CAD check](functional-design.md#cad-check), point 5).
+- **In the parts file of 2026-12-10:** the pin hole in 05 is Ø0.1873 again, a press fit like the housing's, so stack
+  S6 fails ([CAD check](functional-design.md#the-parts-file-of-2026-12-10)).
 
 ### Other made parts
 
@@ -150,7 +152,7 @@ From the tracker; routes not yet written up by the team.
 | 07 Vanes, 09 Bushings | Antimony-impregnated carbon-graphite from a supplier ([D39](decisions.md), [D43](decisions.md)), to confirm it can make them as drawn: vane tip R0.25 in, vane length 0.5786 ±0.0001 in; the rear bushing's flange is the shaft thrust face. Bushings are finish-bored after pressing into the end plates. |
 | 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating ([D42](decisions.md)); shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
 | 11 Containment can | 316L, bought with the magnetic coupling: rated at least 300 psig at 150 °F, and to UL 207 ([Q28](open-questions.md)). |
-| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). In the CAD of 2026-12-08 ([CAD check](functional-design.md#cad-check)): drafted, with the outside at 6° and the ears at 3°, parting at the face that bolts to the housing. The bore and the four side windows draw the other way, so they come from a core. The housing screws thread 0.500 in through its four new bolt ears. Rounds R0.1, under the tracker's R0.12. In the CAD of 2026-12-09: the core is reshaped, widest at Y 3.14 in and drafted both ways from there, so its core box splits there (check), and the pilot bore is drafted 6°, Ø4.481 to Ø4.395 in, under the motor's Ø4.500 in spigot. The pilot must be a straight machined bore to the 4.505/4.503 in above ([CAD check](functional-design.md#cad-check), points 1 and 7). |
+| 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). In the CAD of 2026-12-08 ([CAD check](functional-design.md#cad-check)): drafted, with the outside at 6° and the ears at 3°, parting at the face that bolts to the housing. The bore and the four side windows draw the other way, so they come from a core. The housing screws thread 0.500 in through its four new bolt ears. Rounds R0.1, under the tracker's R0.12. In the CAD of 2026-12-09: the core is reshaped, widest at Y 3.14 in and drafted both ways from there, so its core box splits there (check), and the pilot bore is drafted 6°, Ø4.481 to Ø4.395 in, under the motor's Ø4.500 in spigot. The pilot must be a straight machined bore to the 4.505/4.503 in above ([CAD check](functional-design.md#cad-check), points 1 and 7). In the parts file of 2026-12-10, the inside and the windows draw one way again, to the rear from the housing joint, so the core box needn't split; the pilot is still drafted ([CAD check](functional-design.md#the-parts-file-of-2026-12-10)). |
 
 ## Critical-to-function features
 
@@ -284,7 +286,9 @@ the CAD's wherever both give one: ring 0.5800, rotor 0.5788 and Ø3.100, vane 0.
    forced. The workbook's clearance hole passes. In the team's CAD of 2026-12-09 the plate's hole is Ø0.1950 (change
    3), so this failure is gone as drawn. But the housing's hole is Ø0.1950 too, where change 2 has a Ø0.1873 press
    fit, so the pin is loose in both parts. S6 and its clocking play are to be rerun with that float (check,
-   [CAD check](functional-design.md#cad-check), point 5).
+   [CAD check](functional-design.md#cad-check), point 5). In the team's parts file of 2026-12-10 both holes are
+   Ø0.1873 again, a press fit in both parts, so the failure above applies again
+   ([CAD check](functional-design.md#the-parts-file-of-2026-12-10)).
 3. **S8 leaves out the can's own float.** The drawn can has no register: its six 1/4-20 screws in Ø0.281 holes are all
    that centre it, so it can sit up to 0.0155 in off the shaft axis. Added, the worst-case gap falls from 0.1115 to
    0.0960 in, still over 0.050. The same float takes 22% of the 0.0700 in gap between the inner magnet hub and the
@@ -347,6 +351,125 @@ Onshape variable change goes into a change log with old and new values, which th
 From the checks above: the cover O-ring's squeeze and extrusion gap, and the inner magnet hub to the can, have no
 stack yet; the stacks don't carry temperature; and the side-gap limit needs the vane-pocket model at the CAD's size.
 When the team sends a new workbook, `uv run calcs/tolerance_stacks.py <workbook.xlsx>` checks it the same way.
+
+## Surface classing
+
+The team coloured every face of the 12 parts it makes by class, in an Onshape parts export of 2026-12-10
+([references.md](references.md#team-cad)). The classes say which faces are machined, which of those are critical, and
+which stay as cast. The drawings and process plans need that. The team hasn't written down what each colour means
+([Q41](open-questions.md)). The key below follows how the team used the colours. "Critical" is tied to the
+[tolerance stacks](#tolerance-analysis), the seals and the [drawing datums](#teams-drawing-plan).
+
+[calcs/surface_classing.py](../calcs/surface_classing.py) checks the team's colours, applies the fixes below, and
+writes the result to [cad/2026-12-10__Mag_pump_parts_classed.step](../cad/2026-12-10__Mag_pump_parts_classed.step).
+Every number in this section comes from that script (`uv run calcs/surface_classing.py`).
+
+| Colour | Class | Which faces |
+|---|---|---|
+| Orange | Critical | A face that seals, runs against another part, or locates a part (a datum, pilot, press or dowel fit), or whose size or position is in a stack S1–S8 |
+| Yellow | Machined | Every other machined face, to general tolerance |
+| Blue | As-cast | Formed by the pattern, not machined |
+| Amber | As-cast, cored | Formed by a core, not machined |
+
+Chamfers and small rounds keep the team's colour. So do bolt holes that are in no stack. The team made the housing's
+and the adapter's orange and the cover's yellow, and either reading holds.
+
+### What the team's export had
+
+The script checks three things: every face has one of the four colours, faces repeated round the shaft axis share a
+class, and faces of two parts that touch or run together (within 0.002 in) share a class.
+
+- **2 grey faces:** the notch in the cam ring's outside diameter. Grey isn't one of the four colours.
+- **5 sets of repeated faces in two classes.** In the housing's galleries, one of each 4 corner rounds is blue where
+  the other 3 are yellow. In the adapter's side windows, 2 of each 8 blends are amber and the rest blue: the team had
+  started on the window faces and not finished.
+- **23 of the 38 touching pairs in two classes.** For example:
+  - The housing bore is orange, but the cam ring's and end plates' outside diameters in it are yellow.
+  - The end plates' sealing faces are orange, but the cam ring's end faces against them are yellow.
+  - The housing's rear face is orange, but the adapter's four faces that bolt to it are blue.
+  - The housing's rear wall is orange, but the rear plate's and the bushing flange's faces on it are yellow.
+  - The shaft is orange, but the rotor's bore on it is yellow.
+  - The shaft's keyseats are orange, but the keys in them are yellow.
+
+The checks can't see two more gaps, as the mating part isn't in the file. The adapter's motor face and pilot bore are
+blue, as if left as cast, though both are machined datums ([motor adapter](#other-made-parts)). The cover's O-ring
+groove and flange face are yellow, though the groove seals and the flange face is in stack S5.
+
+### Fixes
+
+The fixes change 119 faces. Each must find the number of faces in its row, or the script stops, so a part that changes
+in a later export is caught.
+
+| Part | Faces | Found | Changed from | To | Why |
+|---|---|---|---|---|---|
+| 04 Cam Ring | End faces | 2 | 2 yellow | orange | Its thickness is the largest share of both side clearances (S1, S2) and is in the cover clamp (S5); the end plates seal on them |
+| 04 Cam Ring | Outside diameter, Ø4.375 | 1 | 1 yellow | orange | The cartridge's outside diameter in stack S6, a fit in the housing bore |
+| 04 Cam Ring | Dowel holes, Ø0.1881 | 2 | 2 yellow | orange | Datum B; the dowels' float in them is the largest share of stack S3 |
+| 04 Cam Ring | Notch in the outside diameter | 2 | 2 grey | yellow | A machined mark; grey isn't one of the four classes |
+| 03 Front End Plate | Outer face | 1 | 1 yellow | orange | Plate thickness is in stack S5. The rear plate seats on the housing's rear wall (its datum A, stack S7); the cover's spigot clamps the front plate and seals its outer-face pockets |
+| 05 Rear End Plate | Outer face | 1 | 1 yellow | orange | Plate thickness is in stack S5. The rear plate seats on the housing's rear wall (its datum A, stack S7); the cover's spigot clamps the front plate and seals its outer-face pockets |
+| 03 Front End Plate | Outside diameter, Ø4.375 | 1 | 1 yellow | orange | The cartridge's outside diameter in stack S6 |
+| 05 Rear End Plate | Outside diameter, Ø4.375 | 1 | 1 yellow | orange | The cartridge's outside diameter in stack S6 |
+| 03 Front End Plate | Bushing bore, Ø0.875 | 1 | 1 yellow | orange | The bushing's press fit; its position to the dowel holes is in stack S3 |
+| 05 Rear End Plate | Bushing bore, Ø0.875 | 1 | 1 yellow | orange | The bushing's press fit; its position to the dowel holes is in stack S3 |
+| 03 Front End Plate | Dowel holes, Ø0.1881 | 2 | 2 yellow | orange | The dowels' float in them is in stack S3 |
+| 05 Rear End Plate | Dowel holes, Ø0.1881 | 2 | 2 yellow | orange | The dowels' float in them is in stack S3 |
+| 03 Front End Plate | Seat for the bushing's flange | 1 | 1 yellow | orange | The bushing's flange seats on it (the bushing's datum A); in the rear plate, the shaft's thrust goes through it (Q35) |
+| 05 Rear End Plate | Seat for the bushing's flange | 1 | 1 yellow | orange | The bushing's flange seats on it (the bushing's datum A); in the rear plate, the shaft's thrust goes through it (Q35) |
+| 05 Rear End Plate | Anti-rotation pin hole and its floor | 2 | 2 yellow | orange | The hole's size, position and depth are in stacks S6 and S7 |
+| 09 Bushing | Outside diameter, Ø0.875 | 1 | 1 yellow | orange | Its press fit in the end plate, and its datum B; its wall variation is in stack S3 |
+| 09 Bushing | Flange's outer face | 1 | 1 yellow | orange | The thrust face for the shaft's collar (Q35); it also bears on the housing's rear wall |
+| 09 Bushing | Flange's underside | 1 | 1 yellow | orange | It seats on the end plate: the bushing's datum A |
+| 06 Rotor | Bore, Ø0.6255 | 1 | 1 yellow | orange | Datum B: the outside diameter's runout to it is in stack S3, and it fits the shaft's rotor seat |
+| 08 Shaft | Shoulder at Y 2.20 | 1 | 1 yellow | orange | The inner magnet hub seats against it, and the hub nut clamps the hub to it (Q35) |
+| 08 Shaft | Keyseats for the rotor key and the hub key | 10 | 10 orange | yellow | To match the rotor's keyway and the keys, which the team made yellow: a standard key fit, in no stack |
+| 08 Shaft | Free diameters, thread and ends | 5 | 5 orange | yellow | No fit, seal or running face: the Ø0.625 between the collar and the hub seat, the collar's outside, the 3/8-24 thread and the two ends |
+| 02 Front Cover | O-ring groove | 3 | 3 yellow | orange | The gland of the O-ring that seals the front joint |
+| 02 Front Cover | Flange face | 1 | 1 yellow | orange | Its distance from the spigot's end face is the largest share of stack S5 |
+| 01 Housing | Galleries | 28 | 4 blue, 24 yellow | amber | As-cast from the core: the galleries draw the other way from the outside, so the core forms them (CAD check, cast parts). The drilled Ø0.125 holes to the can space stay yellow |
+| 13 Motor Adapter | Motor face | 1 | 1 blue | orange | The motor's C-face seats on it: parallel within 0.002 to A |
+| 13 Motor Adapter | Pilot bore | 1 | 1 blue | orange | It centres the motor: position Ø0.004 to A and B, stack S8. It must become a straight machined bore (CAD check, point 1) |
+| 13 Motor Adapter | Faces that bolt to the housing | 4 | 4 blue | orange | Datum A: they seat on the housing's rear face, which is orange |
+| 13 Motor Adapter | Window walls, corners and blends, and the rounds inside | 44 | 40 blue | amber | As-cast from the core: the inside and the four side windows draw to the rear, the other way from the outside (CAD check, cast parts). The team had begun this: 2 of each set of 8 window blends were amber |
+
+### Result
+
+Area of each class, in in², after the fixes:
+
+| Part | Faces | Orange, in² | Yellow, in² | Blue, in² | Amber, in² |
+|---|---|---|---|---|---|
+| 01 Housing | 210 | 137.17 | 1.15 | 99.03 | 22.66 |
+| 02 Front Cover | 28 | 42.67 | 5.99 | 39.79 | — |
+| 03 Front End Plate | 36 | 35.76 | 21.06 | — | — |
+| 04 Cam Ring | 8 | 27.93 | 0.08 | — | — |
+| 05 Rear End Plate | 38 | 35.91 | 21.06 | — | — |
+| 06 Rotor | 62 | 22.38 | 2.07 | — | — |
+| 07 Vane | 10 | 0.69 | — | — | — |
+| 08 Shaft | 30 | 7.16 | 3.41 | — | — |
+| 09 Bushing | 7 | 5.56 | 0.56 | — | — |
+| 13 Motor Adapter | 161 | 44.87 | — | 78.89 | 75.56 |
+| 15a Rotor Key | 6 | — | 0.40 | — | — |
+| 15b Hub Key | 6 | — | 0.51 | — | — |
+
+All 602 faces now have one of the four classes. No set of repeated faces has two classes, and none of the 38 touching
+pairs does. The classed file is the team's file with only its face colours changed. 47 faces that had their own
+colour point at a new one, and 72 faces that took their part's colour get one of their own. No other entity in the file
+changes. Read back, every part has the same volume and every face has the class it was given.
+
+![The 12 parts the team makes, moved apart along the shaft and coloured by class](figures/classing/classed_exploded.png)
+
+*The 12 parts in the classed file, moved apart along the shaft. Orange: critical. Yellow: machined. Blue: as-cast.
+Amber: as-cast from a core (the housing's galleries and the adapter's inside). Drawn with text-to-cad
+(`cad step snapshot`).*
+
+What to know about the result:
+
+- **Onshape stays the master** ([D6](decisions.md#d6-tooling)). The fixes table is the list for the team to make in
+  Onshape. Until they do, the next export will have the same gaps.
+- **Amber and yellow look alike** in shaded views, as the picture shows. A colour further from yellow for cored faces,
+  such as grey, would read better on slides (to agree with the team).
+- **The adapter's pilot bore is orange** for the straight machined bore it has to become. The CAD still draws it
+  drafted 6° under the motor's spigot ([CAD check](functional-design.md#cad-check), point 1).
 
 ## Drawing requirements
 
