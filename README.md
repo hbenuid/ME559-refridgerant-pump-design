@@ -99,8 +99,8 @@ uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM, o
                                      # the last run)
 uv run calcs/cfd_pumping.py          # animation of the pump at work, from that CFD (about 3 minutes)
 uv run calcs/cfd_vanes.py            # CFD with the vanes moving, pumping element only (about 25 minutes)
-uv run calcs/cfd_pump.py --preview   # CFD of the whole pump with the vanes moving: half a turn from rest (about 30
-                                     # minutes); without --preview, four turns (about 2 hours, not run yet)
+uv run calcs/cfd_pump.py --preview   # CFD of the whole pump with the vanes moving: half a turn from rest (about 20
+                                     # minutes to solve); without --preview, four turns (about 2 hours, not run yet)
 ```
 
 Each script prints Markdown tables that are pasted into the docs.

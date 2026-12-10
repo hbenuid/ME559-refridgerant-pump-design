@@ -1064,8 +1064,35 @@ What it means:
    the size of the peaks is to confirm on a finer mesh (check).
 
 Limits: no leakage (side gaps, slot clearances, under-vane spaces), which would relieve the trapped pocket; laminar;
-no cavitation; the passages above the slots are left out. Stage 2 joins the moving pockets to the port passages of
-the [CFD above](#cfd-port-passages) and refines the ports' thin ends.
+no cavitation; the passages above the slots are left out. [Stage 2](#whole-pump-stage-2) joins the moving pockets to
+the port passages of the [CFD above](#cfd-port-passages).
+
+### Whole pump, stage 2
+
+[calcs/cfd_pump.py](../calcs/cfd_pump.py) joins the two models above into one run from the inlet pipe to the outlet
+pipe: the port passages and can space, the kidney slots through both end plates with their 0.009 in thin ends, and
+the seven pockets turning along the rotor's whole length. Turbulent (k-ω SST), otherwise as stage 1, on the 2026-12-08
+file with the hub fitted. The mesh has 241,627 cells.
+
+So far it has run only as a preview (`uv run calcs/cfd_pump.py --preview`): the first half turn from rest, at 0.25° a
+step, about 20 minutes to solve on 12 cores. That is too short to settle, so it gives no numbers for the design. Over
+the half turn the flow out of the outlet pipe swings from −25.0 to 41.1 GPM, with a mean of 6.40 GPM against the 11.47
+GPM the pockets displace. The swing is still shrinking at the end (−13.3 to 30.7 GPM over the last 60°). The full run,
+four turns with the last one recorded (about 2 hours), hasn't been done.
+
+What the preview is good for is the picture: the whole flow path at once, for the presentation.
+
+![The whole-pump CFD preview: pressure seen from the front and speed seen from above](figures/cfd/whole_pump_preview.gif)
+
+*The first half turn of the whole-pump CFD, from rest, 581 times slower than real. Left: seen from the front, cut
+through the middle of the rotor, coloured by pressure, with the vanes turning. Right: seen from above, cut through the
+ports, coloured by speed, with the can-space loop through the two drilled holes. Still settling from the start, so
+the colours are not the running pump's.*
+
+For a 3D view, [calcs/cfd_pump_flow.py](../calcs/cfd_pump_flow.py) traces streamlines through every saved moment,
+[calcs/cfd_pump_view.py](../calcs/cfd_pump_view.py) opens the result in ParaView to turn and play, and
+[calcs/cfd_pump_video.py](../calcs/cfd_pump_video.py) renders the frames of a video with the camera circling the pump.
+The frames go in `tmp/` (ignored), and the video is kept outside the repo.
 
 ### Not modelled
 
