@@ -1,21 +1,22 @@
-"""The team's pump assembly (Onshape, 2026-12-08), running.
+"""The team's pump assembly (Onshape, 2026-12-09), running.
 
-Reads the assembly STEP in cad/ and adds the mechanism: the shaft, rotor, keys and inner magnet hub turn as one; the
+Reads the assembly STEP in cad/ and adds the mechanism: the shaft, rotor, keys, inner magnet hub and its nut and
+washer turn as one; the
 outer magnet hub turns with them through the magnetic coupling (1:1, slip ignored); each vane slides in its slot so
 its tip stays on the cam ring bore. WEG's motor (cad/vendor/, D35) replaces the team's placeholder block, seated on
 the adapter by its C-face, feet down (cad/models/weg_motor.py). The motor is one solid, so only the outer hub turns on the motor side.
 
-The vanes are radial. The 2026-12-03 STEP draws them all pushed in; the 2026-12-08 one draws four too deep and two out
-into the ring. Here each vane is moved along its slot to where its 0.25 in tip radius touches the ring: the tip centre
-sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
+The vanes are radial. The 2026-12-03 STEP draws them all pushed in; the 2026-12-08 and 2026-12-09 ones draw four too
+deep and two out into the ring. Here each vane is moved along its slot to where its 0.25 in tip radius touches the
+ring: the tip centre sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
 from the STEP, as calcs/cad_check.py measures them.
 
-The inner magnet hub is redrawn to fit the shaft. The STEP draws it with a plain 0.700 in bore on the shaft's 0.500 in
-step, 0.100 in loose all round, and no keyway for the 1/8 in hub key, which stands 0.0625 in above the shaft. Here the
-bore is closed to 0.500 in (nominal, line to line; the fit is not set) and a keyway is cut right through the hub,
-as wide as the key and as deep as its top, so the key fills it with no gap. ANSI B17.1 hub keyways allow some
-clearance over the key (check). Onshape stays the master: this shows the fix for the team, and the hub as received
-stays in the STEP.
+The inner magnet hub gets the keyway it lacks. The 2026-12-09 STEP draws its bore at 0.500 in, line to line on the
+shaft's 0.500 in step (the 2026-12-08 one drew 0.700 in), but with no keyway for the 1/8 in hub key, which stands
+0.0625 in above the shaft and so runs into the hub. Here the bore is made 0.500 in (nominal, line to line; the fit is
+not set) and a keyway is cut right through the hub, as wide as the key and as deep as its top, so the key fills it
+with no gap. ANSI B17.1 hub keyways allow some clearance over the key (check). Onshape stays the master: this shows
+the fix for the team, and the hub as received stays in the STEP.
 
 Direction of turn: counterclockwise seen from the front cover (-Y), so the chambers grow on the -X side. That follows
 the working assumption of Q34, that the -X housing port is the inlet. Set TURN to +1 to reverse it if the team
@@ -45,17 +46,18 @@ from cad.build123d import configuration_sequence, gear_pair, leaves, mechanism_s
 from weg_motor import weg_motor
 
 HERE = Path(__file__).resolve().parent
-STEP = HERE / ".." / "2026-12-08__Mag_pump_assembly.step"
+STEP = HERE / ".." / "2026-12-09__Mag_pump_assembly.step"
 
 TURN = -1                    # -1: counterclockwise from the front cover (Q34 working assumption)
 REV_SECONDS = 3.0            # one revolution of the animation
 STEP_DEG = 2                 # waypoint spacing; linear between them
 
 IN = 25.4
-HUB_BORE = 0.500 * IN        # inner hub bore, to fit the shaft's 0.500 in step (the STEP draws 0.700 in)
+HUB_BORE = 0.500 * IN        # inner hub bore, to fit the shaft's 0.500 in step (the 2026-12-08 STEP drew 0.700 in)
 KEYWAY_CLEARANCE = 0.0       # hub keyway bottom beyond the hub key's top: none, the key fills the keyway
 
-ROTATING = {"08 Shaft", "06 Rotor", "15a Rotor Key", "15b Hub Key", "10 Inner Magnet Hub"}
+ROTATING = {"08 Shaft", "06 Rotor", "15a Rotor Key", "15b Hub Key", "10 Inner Magnet Hub",
+            "Hex jam nut 3/8-24", "Type A flat washer 3/8 Narrow"}       # the hub nut and washer: 2026-12-09 on
 FRONT = {"02 Front Cover", "03 Front End Plate", "Socket head cap screw with low head 5/16-18 x 1.25"}
 
 COLOURS = {
@@ -212,7 +214,7 @@ def running_pump(open_front):
     shaft_joint = bd.RevoluteJoint("shaft", housing, axis=axis, angular_range=(-360, 360))
     bd.RigidJoint("shaft", shaft, shaft_joint.location)
     shaft_joint.connect_to(shaft.joints["shaft"], angle=0)
-    for name in sorted(ROTATING - {"08 Shaft"}):
+    for name in sorted((ROTATING - {"08 Shaft"}) & set(by_name)):
         part = one(name)
         label = "fix_" + name.split()[0]
         bd.RigidJoint(label, shaft, bd.Location())
@@ -239,7 +241,7 @@ def running_pump(open_front):
         slide = bd.Axis((tx, 0, tz), u)
         e = math.hypot(ring_x, ring_z)
         # The tip centre runs from reach - e to reach + e; the slide is measured from where the STEP draws the vane,
-        # which need not be pushed fully in (the 2026-12-08 file draws some deeper than the slot, some out)
+        # which need not be pushed fully in (the 2026-12-08 and -09 files draw some deeper than the slot, some out)
         guide = bd.LinearJoint(label, rotor, axis=slide,
                                linear_range=(reach - e - drawn - 1.0, reach + e - drawn + 1.0))
         # The STEP places the rotor turned about Y, so the vane's frame takes the rotor's orientation
