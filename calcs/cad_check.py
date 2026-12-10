@@ -21,9 +21,10 @@ sealing face), so draft on their walls doesn't move them.
 The can stresses are thin-shell and flat-plate hand formulas (Roark, Table 11.2 cases 10a and 10b), not FEA.
 
 Prints Markdown tables quoted in docs/functional-design.md (CAD check). Takes about a minute. With --parts, it also
-compares the team's parts-only export with the assembly, part by part.
+compares the team's parts-only export with the assembly, part by part. With --swap, it measures the assembly with
+each part that a later parts-only export has changed put in its place, for an export that comes without its assembly.
 
-    uv run calcs/cad_check.py [assembly.step] [--parts parts.step]
+    uv run calcs/cad_check.py [assembly.step] [--parts parts.step] [--swap parts.step]
 """
 import math
 import re
@@ -710,14 +711,33 @@ def housing_seal_faces(parts):
 
 # ---------- output ----------
 
-def main(path, parts_path=None):
+def swap_in(parts, path):
+    """Put in place of the assembly's part each part of a parts file that has changed: one in the assembly, a
+    different volume in the parts file, and drawn where the assembly has it along Y. Returns the names swapped."""
+    swapped = []
+    for name, solids in load(path).items():
+        mine = parts.get(name, [])
+        if len(mine) != 1 or abs(solids[0].volume - mine[0].volume) <= 1e-4 * MM**3:
+            continue
+        if any(abs(a - b) > 0.01 for a, b in zip(ybox(solids[0]), ybox(mine[0]))):
+            sys.exit(f"{name} in {Path(path).name} isn't where the assembly has it")
+        parts[name] = solids
+        swapped.append(name)
+    return swapped
+
+
+def main(path, parts_path=None, swap_path=None):
     parts = load(path)
+    swapped = swap_in(parts, swap_path) if swap_path else []
     pe = pumping_element(parts)
     po = porting(parts, pe)
     dr = drive(parts)
     st = can_stress(dr)
 
     print(f"## CAD check: {Path(path).name}\n")
+    if swap_path:
+        print(f"With the parts changed in {Path(swap_path).name} put in place of the assembly's: "
+              f"{', '.join(swapped) or 'none'}.\n")
     print(f"{len(parts)} distinct parts, {sum(len(v) for v in parts.values())} in all. Lengths in inches.\n")
     print("### Parts\n")
     print("| Part | Count | Volume of one, in³ |")
@@ -924,9 +944,10 @@ def main(path, parts_path=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    parts_file = None
-    if "--parts" in args:
-        i = args.index("--parts")
-        parts_file = args[i + 1]
-        del args[i:i + 2]
-    main(args[0] if args else STEP, parts_file)
+    files = {}
+    for flag in ("--parts", "--swap"):
+        if flag in args:
+            i = args.index(flag)
+            files[flag] = args[i + 1]
+            del args[i:i + 2]
+    main(args[0] if args else STEP, files.get("--parts"), files.get("--swap"))

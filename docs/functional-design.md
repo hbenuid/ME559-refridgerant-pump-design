@@ -365,9 +365,10 @@ of each other at both 0.0005 and 0.001 in.
 
 The team's latest export came out of Onshape on 2026-12-09 (23:42 local time; the file's stamp is
 2026-12-10T04:42Z) as one file, the assembly:
-[cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step). It revises the snapshot of
-2026-12-08 at which the team locked the design ([D45](decisions.md)): the size and the pumping element are the same,
-and the changes are listed below. The 2026-12-08 files
+[cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step). A parts file followed on
+2026-12-10, with three parts changed and every face coloured by class ([below](#the-parts-file-of-2026-12-10)). The
+2026-12-09 file revises the snapshot of 2026-12-08 at which the team locked the design ([D45](decisions.md)): the
+size and the pumping element are the same, and the changes are listed below. The 2026-12-08 files
 ([assembly](../cad/2026-12-08__Mag_pump_assembly.step) and [parts file](../cad/2026-12-08__Mag_pump_parts.step))
 stay in `cad/` for comparison, as do those of 2026-12-03
 ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)) and 2026-11-19
@@ -429,6 +430,33 @@ stand like this in the 2026-12-09 STEP:
 - Manufacturability: the castings are drafted, but the rounds are still smaller than the tracker's minimum, the
   bore's lead-in chamfer isn't there (point 10), and the adapter's pilot, a machined bore, is now drafted (point 1).
 - Displacement: unchanged at 0.754 in³/rev, against the tracker's 0.795 ([Q33](open-questions.md)).
+
+### The parts file of 2026-12-10
+
+On 2026-12-10 the team exported a parts file, one of each of the 12 parts it makes, with every face coloured by class
+(Onshape's time stamp 2026-12-10T07:47:42Z):
+[cad/2026-12-10__Mag_pump_parts_classing.step](../cad/2026-12-10__Mag_pump_parts_classing.step). The colours are
+checked and finished in [manufacturing.md](manufacturing.md#surface-classing). No assembly came with it. Nine parts
+match the 2026-12-09 assembly to 0.0001 in³. The housing, the rear end plate and the motor adapter have changed.
+Measured with those three put in place of the assembly's
+(`uv run calcs/cad_check.py cad/2026-12-09__Mag_pump_assembly.step --swap cad/2026-12-10__Mag_pump_parts_classing.step`):
+
+| Item | 2026-12-09 | 2026-12-10 |
+|---|---|---|
+| Motor adapter | 45.655 in³; the cored inside is widest at Y 3.14 and draws both ways from there; R0.1 × 49, R0.5 × 16 | 40.637 in³; the cored inside and the four side windows draw one way, to the rear, from the housing joint (Y 2.04), as on 2026-12-08; R0.1 × 53, R0.5 × 8. The pilot bore is still drafted 6°, Ø4.3949 at the motor face |
+| Anti-rotation pin (3/16 × 0.5), housing and rear end plate | Holes 0.1950: 0.0073 clearance in both | Holes 0.1873: 0.0004 press fit in both, as on 2026-12-08 |
+
+Everything else measures as on 2026-12-09. What it means:
+
+- **The adapter's core box no longer has to split** (point 7). One core, drawn out to the rear, forms the inside and
+  the windows again, as on 2026-12-08.
+- **The housing holds the pin again, but so does the rear plate.** [D48](decisions.md) has a Ø0.1873 press fit in
+  the housing and a Ø0.1950 clearance hole in the plate. The housing now follows it; the plate doesn't. With the pin
+  pressed into both, the plate's hole has to line up with the pin within the cartridge's float in the bore, so stack
+  S6 fails: about a quarter of assemblies would need the pin or the cartridge forced
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)). The cartridge would also have to be pulled
+  off a pressed pin at every service. The plate's hole goes back to Ø0.1950.
+- **The motor still can't go on** (point 1): the pilot bore is drafted as on 2026-12-09.
 
 ### Parts
 
@@ -836,14 +864,17 @@ the analysis, the report and any later revision account for them.
 In the parts:
 
 - **Motor pilot:** the adapter's pilot bore is drafted 6°, under the motor's Ø4.500 spigot, so the motor can't go on
-  as drawn. It should be a straight machined bore (point 1). New on 2026-12-09.
+  as drawn. It should be a straight machined bore (point 1). New on 2026-12-09, and still there in the parts file of
+  2026-12-10.
 - **Inner hub:** its bore now fits the shaft, but it has no keyway, so the hub key runs into it and nothing drives
   it. It needs a 1/8 in keyway (point 2).
 - **Hub nut:** the hub is flush with the end of its shaft step, so the nut may clamp the step instead of the hub, and
   the washer's bore rests on the thread's root fillet (point 3). New on 2026-12-09.
 - **Pins:** the anti-rotation pin is loose in both its holes, where the housing should hold it, and stack S6 is still
   to be rerun with it loose in the housing (point 5). [D48](decisions.md) puts the housing hole back to a press
-  fit. The ring dowels are loose in every part (point 16).
+  fit. The parts file of 2026-12-10 does that, but presses the pin into the rear plate too, against D48, so stack S6
+  fails ([parts file of 2026-12-10](#the-parts-file-of-2026-12-10)). The ring dowels are loose in every part
+  (point 16).
 - **Casting rounds** are R0.1 everywhere, under the tracker's R0.12 minimum (point 10).
 - **No lead-in chamfer** at the front of the housing's Ø4.375 bore, where the cover O-ring goes in (point 10).
 - **No can O-ring**, and no face groove for one in the housing or the can.
