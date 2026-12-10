@@ -8,8 +8,11 @@ of 2026-11-30 are kept, with what changed, under [team's choices](#teams-choices
 maker's material. Candidates further down are the starting points the screens worked from; material properties are
 typical values to confirm against a specific grade's data sheet.
 
-A material comparison document (PDF) is one of the [final deliverables](requirements.md#final-deliverables). The
-candidate tables here are its starting point.
+A material comparison document (PDF) is one of the [final deliverables](requirements.md#final-deliverables). It is
+[material-comparison.pdf](material-comparison.pdf) (11 pages, 2026-12-10), built from this file's Granta screens and
+D37–D44 by [calcs/material_comparison.py](../calcs/material_comparison.py): for each made part, the candidates, their
+Granta data, the deciding chart and why the choice won; then the bought parts, what was ruled out, and the check
+against refrigerant machinery. Edit the script and rerun it, rather than editing the PDF.
 
 ## Current choices
 
@@ -25,7 +28,7 @@ checked against what real refrigerant pumps and compressors use.
 | Rotor | AISI 4140, quenched and tempered, gas nitrided to AMS 2759/6 ([D41](decisions.md), 2026-12-03) | Both gray iron and steel pass the stack screen and match its expansion; 4140 has about three times gray iron's fatigue strength for the 10¹⁰ slot load cycles ([rotor steel](#rotor-steel)). Nitriding gives the hard, galling-resistant faces. | The rotor stress estimate sets the margin on Granta's fatigue strength. |
 | Vanes | Antimony-impregnated carbon-graphite ([D39](decisions.md), 2026-12-03) | Light, so a low tip force; the strongest and hardest carbon in Granta, and better against oil than the resin grades ([vane screen](#vane-screen-in-granta)). Carbon, filled polymer and tool steel are all used in real vane pumps; running oil-free favours carbon. The team's wear estimate argues for nitrided or PVD-coated steel on a hardened ring ([vane tip wear](functional-design.md#vane-tip-wear)), and the team expects to add a lubricant ([Q3](open-questions.md)). | Supplier grade and PV rating ([D23](decisions.md)); vane bending stress; settle oil ([Q3](open-questions.md)). |
 | Housing | Ductile iron ASTM A536 60-40-18 ([D37](decisions.md), 2026-12-03) | Same price as gray iron (about 74–86 USD/ft³) with about 1.7× the yield strength and twice the toughness. The wall-cost and leak-before-break lines (2026-12-03) put ductile iron ahead of gray iron and every castable metal except cast steels, which cost more ([housing screen](#housing-screen-in-granta)). The common US grade; it replaces the low-temperature EN GJS 350-22-LT ([D25](decisions.md)). | Toughness at −20 °F isn't certified by A536 ([Q40](open-questions.md)). |
-| Shaft | 17-4PH stainless H1025, HVOF WC-Co journals ([D42](decisions.md), 2026-12-03) | The strongest, toughest and most water-resistant of the shaft steels read in the [shaft screen](#shaft-screen-in-granta); about four times 4140's price per volume, on a small part. Steels have a true endurance limit, which a part loaded about 10¹⁰ times needs. | Cost per shaft in aPriori; coating spec on the drawing. |
+| Shaft | 17-4PH stainless H1025, HVOF WC-Co journals ([D42](decisions.md), 2026-12-03) | The strongest, toughest and most water-resistant of the shaft steels read in the [shaft screen](#shaft-screen-in-granta); about four times 4140's price per volume, on a small part. Steels have a true endurance limit, which a part loaded about 10¹⁰ times needs. | Cost per shaft in the rough cost estimate; coating spec on the drawing. |
 | Containment can | Not chosen: 316 stainless or Hastelloy; carbon-fibre PEEK or ceramic | Holds the 300 psig design pressure ([D32](decisions.md)) inside the coupling's magnetic gap ([D33](decisions.md)). Metal is strong and simple but heats the liquid with eddy currents. Austenitic stainless is ruled out only in the stack. | [Q28](open-questions.md). |
 | O-rings, bearings, motor, magnetic coupling | Set by the supplier | Purchased parts; compatibility with R-134a (and POE) is checked for the parts in the liquid. The motor runs in air ([D33](decisions.md)). O-rings in HNBR or neoprene, not FKM ([candidates](#candidates-by-component)). | Confirm against compatibility charts. |
 
@@ -102,7 +105,8 @@ Ashby's method, which Granta EduPack is built around ([D21](decisions.md)). For 
    check fails, tighten that constraint and screen again.
 6. **Pair with a process and cost it.** Material and process go together (PM steel with powder metallurgy, gray iron
    with sand casting). Granta's Part Cost Estimator at 7,000/yr over 35,000 units ([D18](decisions.md)) compares
-   the candidates during screening. The final part costs come from aPriori ([economics.md](economics.md)).
+   the candidates during screening. The final part costs were to come from aPriori; since 2026-12-10 a rough hand
+   estimate replaces it ([economics.md](economics.md#cost-model-structure)).
 7. **Record** each group's choice in [decisions.md](decisions.md): constraints, chart, finalists, choice and reason.
 
 ### Part groups
@@ -777,7 +781,7 @@ What it shows:
   highest fatigue strength, with toughness over 100 ksi·in^0.5. Granta lists it for "processing of potentially
   corrosive liquids" and rates it Excellent in fresh water, which matters if moisture gets into the refrigerant.
 - **It costs about four times as much per volume** as 4140 or 416 and machines slowest (44 sfm). The shaft is small
-  (0.625 in at the bushings), so the material cost per pump stays small (check with aPriori,
+  (0.625 in at the bushings), so the material cost per pump stays small (check in the rough cost estimate,
   [economics.md](economics.md)).
 - **4140 is close in fatigue strength at a quarter of the price**, but it is a plain alloy steel: it would need a
   coating or plating against moisture, and Granta doesn't rate its water resistance here.

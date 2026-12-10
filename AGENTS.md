@@ -16,9 +16,11 @@ Not everything happens here:
   Design studies in code, FEA and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad),
   which is installed on one team member's machine only. If the `cad` command isn't there, say so instead of
   installing it.
-- **Materials** are screened in Granta EduPack and **cost** is estimated in aPriori, both in the university's Citrix.
-  People run them; the results come back as exported files (for example `data/granta/*.tsv`) and are written up in
-  the docs.
+- **CFD** uses OpenFOAM v2606 ([D6](docs/decisions.md#d6-tooling)), also on one team member's machine only. If the
+  `openfoam` command isn't there, say so instead of installing it.
+- **Materials** are screened in Granta EduPack, in the university's Citrix. People run it; the results come back as
+  exported files (for example `data/granta/*.tsv`) and are written up in the docs. **Cost** was to come from aPriori,
+  but the cost analysis was cancelled on 2026-12-10; a rough hand estimate in `calcs/` replaces it.
 
 ## Design basis
 
@@ -33,7 +35,8 @@ file wins.
 - 7,000 units a year over 5 years (D18).
 - A standard motor outside the housing drives the pump through a magnetic coupling (D33).
 - The physical design is locked for now at the team's CAD of 2026-12-08, size included: 0.754 in³/rev, 11.75 GPM
-  (D45). Record what the CAD check finds as known issues, not as changes for the team.
+  (D45). The team's revision of 2026-12-09 keeps that size and is the snapshot the docs describe. Record what the CAD
+  check finds as known issues, not as changes for the team.
 
 ## Where things go
 
@@ -52,6 +55,7 @@ file wins.
 | Vendor CAD | `cad/vendor/` | A maker's STEP of a purchased part, kept as received. List it in [references.md](docs/references.md#vendor-cad) and check it against the maker's drawing. |
 | A design study in code | `cad/models/` | A build123d script run with `cad run`, for options the team hasn't drawn (for example a thicker can end). A chosen option goes back to the team for Onshape; the next snapshot is checked here. |
 | An FEA study | `calcs/fea_<part>.py` | Solves with CalculiX through text-to-cad (`cad step solve`) and prints Markdown tables, like any calc. Raw results go in `tmp/` (ignored); stress and deflection images in `docs/figures/fea/`. Check each against a hand estimate. |
+| A CFD study | `calcs/cfd_<topic>.py` | Builds an OpenFOAM case from the team's STEP, meshes and solves it through the `openfoam` launcher, and prints Markdown tables, like any calc. The case and raw results go in `tmp/` (ignored); flow pictures in `docs/figures/cfd/`. Check each against a hand estimate. |
 | A review drawing | `cad/drawings/` | A PDF check print from text-to-cad. The deliverable drawings come from Onshape. |
 
 The plan for the analysis is the [order of work](docs/functional-design.md#order-of-work), with the tool for each

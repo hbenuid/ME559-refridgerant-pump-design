@@ -4,9 +4,10 @@ The BOM for the assembly drawing R3-00, in the drawing's format: item number, pa
 It goes in the upper-left corner of the sheet, with the item numbers as balloons on the exploded view
 ([final deliverables](requirements.md#final-deliverables)).
 
-[calcs/bom.py](../calcs/bom.py) builds it from the team's locked CAD of 2026-12-08 ([D45](decisions.md)). The script
-counts each part in the STEP and stops if a part in the file has no row, so the BOM can't miss a part. First written
-2026-12-08.
+[calcs/bom.py](../calcs/bom.py) builds it from the team's CAD of 2026-12-09, its revision of the design locked on
+2026-12-08 ([D45](decisions.md)). The script counts each part in the STEP and stops if a part in the file has no row,
+so the BOM can't miss a part. First written 2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which draws the
+hub nut, washer and motor screws that were added by hand before.
 
 - **Part numbers** are the team's R3-xx, after the Onshape part names. Bought parts, fasteners and consumables carry
   on from R3-16 ([D46](decisions.md)).
@@ -15,12 +16,12 @@ counts each part in the STEP and stops if a part in the file has no row, so the 
   ([D20](decisions.md)).
 - **Screws** are alloy steel ASTM A574, black oxide ([D47](decisions.md)).
 - **Onshape is the master.** The drawing's BOM table fills itself from each part's *Part number* and *Description*
-  properties. The team enters the values below in Onshape. The four rows not in the model (items 23 to 26) are added
-  to the table by hand. The extra 4 screws of item 22 are added too, unless the team draws them.
+  properties. The team enters the values below in Onshape. The two rows not in the model (items 23 and 26) are added
+  to the table by hand.
 
 ## BOM
 
-From `uv run calcs/bom.py`. The CAD has 22 distinct parts, 43 in all, and every one has a row.
+From `uv run calcs/bom.py`. The CAD has 24 distinct parts, 49 in all, and every one has a row.
 
 | ITEM NO. | PART NUMBER | DESCRIPTION | QTY. |
 |---|---|---|---|
@@ -55,16 +56,14 @@ A/R: as required.
 
 ### Rows not in the CAD
 
-The locked CAD leaves these out. They are listed because the pump can't be assembled without them. They get a
-balloon only if the team draws them. Until then they stay on the
-[known issues](functional-design.md#known-issues-in-the-locked-design).
+The CAD leaves these out. They are listed because the pump can't be assembled without them. The can O-ring gets a
+balloon only if the team draws it; until then it stays on the
+[known issues](functional-design.md#known-issues-in-the-locked-design). The hub nut, washer and motor screws were on
+this list until the CAD of 2026-12-09 drew them.
 
 | Item | Part number | What |
 |---|---|---|
-| 22 | R3-21 | 4 drawn (housing to adapter); 4 not drawn (adapter to motor) |
 | 23 | R3-22 | Not drawn, and no groove for it in the housing or the can |
-| 24 | R3-23 | Not drawn |
-| 25 | R3-24 | Not drawn |
 | 26 | R3-25 | Consumable |
 
 ## Screw torques
@@ -90,8 +89,8 @@ From `uv run calcs/bom.py`:
 |---|---|---|---|---|---|---|---|---|---|
 | Socket head cap screw 1/4-20 x 0.5 | 11 Containment CAN | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.400 | 0.0318 | 3,341 | 165 in·lbf (14 ft·lbf) | 11,904 / 5,728 = 2.08 | 6.5 (516 lbf each) |
 | Socket head cap screw 3/8-16 x 1 | 01 Housing | 13 Motor Adapter (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
-| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.490 | 0.0524 | 5,505 | 345 in·lbf (29 ft·lbf) | 18,427 / 9,437 = 1.95 | 7.3 (752 lbf each) |
-| Motor screws (not in CAD) | 13 Motor Adapter | 14 Motor (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
+| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.590 | 0.0524 | 5,505 | 345 in·lbf (29 ft·lbf) | 22,188 / 9,437 = 2.35 | 7.3 (752 lbf each) |
+| Socket head cap screw 3/8-16 x 1 | 13 Motor Adapter | 14 Motor (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
 
 The front cover is sealed at the housing bore, Ø4.375 in (15.03 in²). The can's seal isn't drawn, so the area inside
 its bolt circle, Ø3.626 in (10.32 in²), is used as an upper bound.
@@ -112,9 +111,10 @@ What it means:
 
 ### Motor screw length
 
-The motor screws aren't drawn, so the script picks their length. It takes the shortest standard screw whose thread in
-the motor passes the strip check and stays clear of the last 5 threads of the motor's 0.866 in drilled hole. Those
-last threads are incomplete because of the tap's chamfer. The hole's depth was measured on WEG's STEP
+The team drew the motor screws on 2026-12-09, as 3/8-16 × 1. The script checks that length: it takes the shortest
+standard screw whose thread in the motor passes the strip check and stays clear of the last 5 threads of the motor's
+0.866 in drilled hole, and stops if that isn't the length drawn. Those last threads are incomplete because of the
+tap's chamfer. The hole's depth was measured on WEG's STEP
 ([motor fit](functional-design.md#fit-on-the-teams-adapter)).
 
 | Screw length, in | Thread in the motor, in | Strip load / screw breaking load | Within the full thread |
@@ -123,22 +123,26 @@ last threads are incomplete because of the tap's chamfer. The hole's depth was m
 | 7/8 | 0.375 | 0.88 | yes |
 | 1 | 0.500 | 1.17 | yes |
 
-The adapter's motor flange is 0.500 in thick, which leaves 0.553 in of full thread. 3/8-16 × 1 is the same screw as
-the housing-to-adapter joint, so both share item 22.
+The adapter's motor flange is 0.500 in thick, which leaves 0.553 in of full thread. 1 in is the shortest length that
+passes, and the length drawn. 3/8-16 × 1 is the same screw as the housing-to-adapter joint, so both share item 22.
 
 ## Hub nut and washer
 
-Nothing holds the inner magnet hub on the shaft in the CAD. The tracker has a hub nut and washer as an open item
-([Q35](open-questions.md)). The shaft ends in 0.350 in of 3/8-24 thread, from Y 3.480 to 3.830 in, just behind the
-hub's end face at Y 3.450 in.
+The CAD of 2026-12-09 draws a 3/8-24 hex jam nut on a 3/8 Type A narrow washer behind the inner magnet hub, the stack
+chosen here on 2026-12-08 ([Q35](open-questions.md)). The shaft ends in 0.350 in of 3/8-24 thread, from Y 3.480 to
+3.830 in, just behind the hub's end face at Y 3.450 in.
 
 | Stack on the hub face | Height, in | Fits the thread | Thread left beyond the nut, in |
 |---|---|---|---|
-| SAE washer + jam nut | 0.307 | yes | +0.073 |
-| SAE washer + full hex nut | 0.417 | no | -0.037 |
+| As drawn: washer 0.065 + jam nut 0.227 | 0.292 | yes | +0.088 |
+| SAE washer + jam nut, largest | 0.307 | yes | +0.073 |
+| SAE washer + full hex nut, largest | 0.417 | no | -0.037 |
 
-Heights are the largest allowed (ASME B18.2.2 and B18.22.1, check). A full nut would hang off the end of the thread,
-so the BOM takes a jam nut. The shaft end is 0.180 in from the inside of the can's end, so the nut clears the can.
+The last two rows use the largest heights allowed (ASME B18.2.2 and B18.22.1, check). A full nut would hang off the
+end of the thread, so the BOM takes a jam nut, as drawn. The shaft end is 0.180 in from the inside of the can's end,
+so the nut clears the can. The [CAD check](functional-design.md#cad-check) (point 3) notes two details of the
+drawn stack: the hub is flush with the end of its shaft step, so the nut may clamp the step instead of the hub, and the
+washer's bore rests on the thread's root fillet.
 
 The nut sits in liquid R-134a inside the can. How it is locked, and so its torque, are still open
 ([Q21](open-questions.md), [Q35](open-questions.md)). Mechanical locking is preferred to thread locker inside the

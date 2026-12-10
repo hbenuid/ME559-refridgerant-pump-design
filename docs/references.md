@@ -57,8 +57,6 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - Rotary vane compressor patents: cast iron cylinder with steel or cast iron rotor and cast iron side plates (US
   4,526,524; US 5,356,277); aluminium body cast around a sintered iron liner (US 5,133,652); nodular iron vanes (US
   9,644,245).
-- Course handout, *Final Report and Presentation* (headed ME500). Not kept in the repo; its content is recorded in
-  [final deliverables](requirements.md#final-deliverables).
 - Young, W. C., Budynas, R. G. (2002). *Roark's Formulas for Stress and Strain*, 7th ed. McGraw-Hill. Table 11.2,
   cases 10a and 10b: a solid circular plate under uniform pressure, edge simply supported or fixed. Used for the
   containment can's end in the [CAD check](functional-design.md#cad-check). The formulas are not yet checked against
@@ -73,6 +71,16 @@ Add each source when it is first used, and say what it's used for. Mark anything
   tap drill chart (check).
 - build123d, a Python CAD library on the OpenCascade kernel (<https://github.com/gumyr/build123d>). Reads the STEP
   files in [calcs/cad_check.py](../calcs/cad_check.py).
+- OpenFOAM v2606 (<https://www.openfoam.com>), in the macOS build of openfoam-app 2.3.0
+  (<https://github.com/gerlero/openfoam-app>). Meshes (snappyHexMesh) and solves (simpleFoam, k-ω SST) the
+  [CFD of the port passages](functional-design.md#cfd-port-passages) in [calcs/cfd_ports.py](../calcs/cfd_ports.py).
+- Menter, F. R. (1994). Two-equation eddy-viscosity turbulence models for engineering applications. *AIAA Journal*,
+  32(8), 1598–1605. The k-ω SST turbulence model used in the [CFD](functional-design.md#cfd-port-passages).
+- PyVista (<https://pyvista.org>), on VTK. Reads the OpenFOAM results and draws the
+  [CFD](functional-design.md#cfd-port-passages) pictures in `docs/figures/cfd/`.
+- Loss coefficients for the CFD hand check: 0.5 for a sharp-edged entry and 1.0 for an exit into a large space, with
+  the Blasius friction factor 0.316 Re^−0.25 for a smooth pipe, as in standard fluid mechanics texts (for example
+  White, *Fluid Mechanics*, chapter 6). From memory, not yet checked against the book (check).
 - text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11, and 0.11.21 on 2026-12-03. A second
   STEP reader for the [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
 - Fastenal, *Mechanical Properties of Inch Fasteners* (rev. 2009-08-25,
@@ -168,11 +176,49 @@ Where a page refused automated reading, the claim rests on a search summary and 
   gives no package part numbers. Nu-Calgon 4314-66 is the gallon (Zoro, <https://www.zoro.com/k/ultra-32-3maf/>) and
   4314-64 the quart; Copeland 2311777 is RL32-3MAF in a gallon. All three from search summaries.
 
+## Cost estimate sources
+
+Found on 2026-12-10 for the [rough cost per pump](economics.md#rough-cost-per-pump). Most prices for the bought and
+made parts aren't published; where a page refused automated reading, the claim rests on a search summary and says so.
+The motor prices are under [supplier sources](#supplier-sources) and the material prices in
+[materials.md](materials.md) (Granta).
+
+- Fabcon, *CNC Machining Hourly Rates 2026: Complete US Pricing Guide*, last updated 2026-04-17
+  (<https://fabcon.com/articles/?p=302>). Read directly. CNC lathe about $50–100/h, 3-axis mill $35–60/h,
+  production work $70–150/h. A machining vendor's article that quotes third-party sources and gives no method of its
+  own (check). Used for the shop rate.
+- Global Sources, *Magnetic coupling suits drive pumps*, model RM-04-01, $300, 2023, torque not given
+  (<https://www.globalsources.com/knowledge/magnetic-coupling-suits-drive-pumps/>). From a search summary (check).
+  The low end of the coupling price.
+- IndiaMART, *Magnetic Couplings* listings (<https://m.indiamart.com/impcat/magnetic-couplings.html>): a 4 in
+  disc-type permanent magnetic coupling, 5 N·m (44 in·lbf), 1,000 RPM, ₹125,000, no can stated. From a search summary
+  (check). The high end of the coupling price, converted at 88 ₹/$ (check the rate).
+- Dandong Foundry, gray iron sand castings listed at 1.20–1.31 USD/kg (about $0.54–0.59/lb), undated, terms not stated
+  (<http://www.iron-foundry.com>). From a search summary (check). Below our $1.00/lb low end, which allows for a US
+  foundry.
+- Alibaba.com Seller Blog, *Nitriding Surface Hardening: Technical Guide for B2B Suppliers*, 2026
+  (<https://seller.alibaba.com/blogs/2026/southeast-asia/metalworking/nitriding-surface-hardening-guide-alibaba-b2b>):
+  gas nitriding about $10–50 per part at high volume, with no source given. From a search summary (check). Used for
+  the rotor's nitriding.
+- Zoro listings, for the check against market prices: a Fluid-o-Tech stainless rotary vane pump, 9.9 GPM, $870.99
+  (<https://zoro.com/fluid-o-tech-rotary-vane-pump-stainless-steel-99-gpm-lo1800cn0nv0000/i/G9347186>), and an
+  Oberdorfer 1 hp stainless magnetic-drive gear pump, $8,481.99
+  (<https://www.zoro.com/oberdorfer-1-hp-stainless-steel-magnetic-drive-gear-pump-115230v-sm21016cwm1-n47/i/G7890093>).
+  Zoro refused automated reading, so both rest on search summaries (check).
+- No price was found for HVOF coating, assembly labour, casting patterns or the carbon-graphite parts. Those inputs
+  are our estimates.
+
 ## Course material
 
-Lecture files received 2026-12-03 as a Google Drive download. They are kept in `course/`, which git ignores: the repo
-is public, and the GE deck below is marked non-public. Their content is written into the docs in our own words.
+Lecture files received 2026-12-03 as a Google Drive download, and the deliverables handout as a PDF on 2026-12-10.
+They are kept in `course/`, which git ignores: the repo is public, and the GE deck below is marked non-public. Their
+content is written into the docs in our own words.
 
+- Course handout, *Final Report and Presentation* (`course/final-report-and-presentation.pdf`, 2 pages, headed ME500;
+  received as *ME559 - Final Documentation and Presentation*). What is due on the day of the final presentation: CAD,
+  part and assembly drawings on paper, the digital team folder, and the 10-minute talk, and how they are judged. Its
+  content was first recorded on 2026-10-29; the PDF was checked against that record on 2026-12-10 and nothing was
+  missing. Used in [final deliverables](requirements.md#final-deliverables).
 - ME559 lecture, *Tolerance Analysis* (`course/tolerance-analysis.pptx`, 13 slides). What a tolerance and a
   tolerance analysis are; the three methods, worst case, root sum square (RSS) and Monte Carlo; a tolerance vector
   loop to get the mean, worst-case and RSS clearance; SolidWorks TolAnalyst, which needs the dimensions and
@@ -291,13 +337,19 @@ tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([ab
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
-- *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
-  18:57:30Z), the latest: the assembly
-  ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one
-  of each part the team makes ([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)).
-  Measured by [calcs/cad_check.py](../calcs/cad_check.py) and written up in the
-  [CAD check](functional-design.md#cad-check), with what changed since 2026-12-03. Used by the text-to-cad models in
+- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z), the
+  latest: the assembly only ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)),
+  received 2026-12-10. The team's revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
+  [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check), with
+  what changed since 2026-12-08. Used by [calcs/bom.py](../calcs/bom.py) and the text-to-cad models in
   [cad/models/](../cad/models/).
+- *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
+  18:57:30Z): the assembly
+  ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one
+  of each part the team makes ([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)), the
+  snapshot the team locked ([D45](decisions.md)). Measured by [calcs/cad_check.py](../calcs/cad_check.py); its
+  changes from 2026-12-03 and its parts-file comparison are in the git history of the
+  [CAD check](functional-design.md#cad-check).
 - *Mag_pump_assembly*, exported 2026-12-03 (Onshape's time stamp 2026-12-03T18:43:24Z): the assembly only
   ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)). Measured by
   [calcs/cad_check.py](../calcs/cad_check.py); its changes from 2026-11-19 are in the git history of the
