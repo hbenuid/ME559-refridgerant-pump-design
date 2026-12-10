@@ -161,12 +161,21 @@ These are the features where tolerance drives performance, and so drives process
 
 ## Tolerance analysis
 
-The team's work, from the tracker of 2026-12-03. The workbook and write-up aren't in the repo
-([references.md](references.md#team-files-not-in-the-repo)), so these are the team's results, not reproduced.
+The team's workbook, *R3 Vane Pump · Tolerance analysis*, first pass of 2026-11-30, received 2026-12-10
+([notes/tolerance-analysis-2026-11-30.xlsx](../notes/tolerance-analysis-2026-11-30.xlsx),
+[references.md](references.md#received-2026-12-10)). It has one sheet per stack, S1 to S8, plus a summary, the method
+and the design changes the stacks led to. [calcs/tolerance_stacks.py](../calcs/tolerance_stacks.py) reads it and works
+every stack out again; every number in this section comes from that script (`uv run calcs/tolerance_stacks.py`).
+Inches throughout; a gap is positive when there is clearance. The write-up of 2026-12-01 still isn't in the repo.
 
-**Method:** a vector loop per stack, in the class method: one gap per loop, radii not diameters, and geometric
-tolerances as ± zero-length vectors. Each stack is run worst case, RSS and Monte Carlo (200,000 assemblies, seed 559;
-2-D for S3, S6 and S8).
+**Method:** a vector loop per stack, in the class method: one gap per loop, radii not diameters (a diameter enters at
+half), and position and runout zones as ± zero-length vectors. Limits that aren't equal are first turned into a
+mid-limit ± half-range, so a slot of 0.1252 +0.0003/−0 counts as 0.12535 ± 0.00015. The Monte Carlo builds 200,000
+assemblies (seed 559). Each size is normal about its mid-limit, with σ a third of its half-range, cut off at its
+limits. Each position or runout error is a vector in a random direction inside its zone, and each dowel or screw float
+lies anywhere inside its clearance circle. S3, S6 and S8 add these as vectors in 2-D, so errors sideways to the gap
+barely change it and the spread comes out narrower than RSS. A stack passes worst case or RSS when both limits sit
+inside the requirement, and passes Monte Carlo with none of the 200,000 out of spec.
 
 **The class method** is the ME559 *Tolerance Analysis* lecture ([references.md](references.md#course-material)).
 Worst case puts every part at its limit at once. It all but guarantees that every pump assembles and works, but it
@@ -175,22 +184,156 @@ as the square root of the sum of their squares. Monte Carlo builds many random a
 reports how many fail. The lecture also shows SolidWorks TolAnalyst, which needs the tolerances in a SolidWorks
 model; our CAD is in Onshape ([D6](decisions.md#d6-tooling)).
 
-**First pass, 2026-11-30: all eight stacks pass.** The GD&T evaluation workbook of the same date has 23 of 23 fits
-passing, 44 of 44 GD&T zones OK and 2 fastener checks open.
+### Results: all eight stacks pass
 
-| Stack | Parts in the loop | Notes in the tracker |
-|---|---|---|
-| S1, S2 | Cam ring, rotor, vane, bushings | — |
-| S3 | Cam bore, dowels, bushings, shaft, rotor | 2-D Monte Carlo |
-| S4 | Vane slot, vane | Set the vane at 0.1248 in, so the slot became 0.1252 in |
-| S5 | Front cover, housing depth, end plates, cam ring | Assumes a cover flange-to-spigot length of 0.885 in (to measure) |
-| S6, S7 | Anti-rotation pin holes | S6 2-D |
-| S8 | Motor adapter, motor | 2-D. Offset 0.029 in; about 0.015 in with a pump-end pilot register on the adapter |
+With the team's tolerances, every stack passes all three ways at the 68 °F build. The GD&T evaluation workbook of the
+same date (not in the repo) has 23 of 23 fits passing, 44 of 44 GD&T zones OK and 2 fastener checks open.
 
-**Still to do (tracker):** list which manufacturability changes touch which stack, redraw those loops, rerun all
-three methods, add stacks for new critical gaps (for example O-ring squeeze and extrusion gap if the cover or housing
-bore changes), and recheck each GD&T zone: no larger than its functional limit, no smaller than the process can hold.
-Each Onshape variable change goes into a change log with old and new values, which the reruns read from.
+| Stack | What must hold | Required | Mean | Worst case | RSS | Monte Carlo mean, σ | Out of spec (ppm) | Worst case / RSS / Monte Carlo | Largest share of the RSS variance |
+|---|---|---|---|---|---|---|---|---|---|
+| S1 | Rotor side clearance (rotor floats between the end plates) | 0.00060 to 0.00160 | 0.00110 | 0.00080 to 0.00140 | 0.00094 to 0.00126 | 0.00110, 0.00005 | 0 | PASS / PASS / PASS | Cam ring thickness, 40% |
+| S2 | Vane side clearance (vanes slide freely between the end plates) | 0.00060 to 0.00160 | 0.00140 | 0.00120 to 0.00160 | 0.00126 to 0.00154 | 0.00140, 0.00005 | 0 | PASS / PASS / PASS | Cam ring thickness, 50% |
+| S3 | Rotor-to-cam radial gap at TDC (sealing gap, no rotor–ring contact) | 0.00050 to 0.00600 | 0.00312 | 0.00115 to 0.00510 | 0.00244 to 0.00381 | 0.00312, 0.00026 | 0 | PASS / PASS / PASS | Dowel float in ring holes (radial), 19% |
+| S4 | Vane-to-slot clearance (vane slides freely, does not rock or leak) | 0.00030 to 0.00080 | 0.00055 | 0.00030 to 0.00080 | 0.00037 to 0.00073 | 0.00055, 0.00006 | 0 | PASS / PASS / PASS | Vane slot width (PROPOSED limits), 69% |
+| S5 | Cover flange gap (the cover clamps the cartridge before its flange lands) | 0.00200 to 0.0200 | 0.01000 | 0.00390 to 0.0161 | 0.00632 to 0.0137 | 0.01000, 0.00122 | 0 | PASS / PASS / PASS | Cover spigot length, flange face to spigot face, 67% |
+| S6 | Anti-rotation pin always enters the rear-plate hole (assembly) | ≥ 0 | 0.00472 | 0.00035 to 0.00910 | 0.00261 to 0.00684 | 0.00418, 0.00044 | 0 | PASS / PASS / PASS | Pin hole position in housing, 50% |
+| S7 | Pin can never hold the cartridge off the housing rear wall (axial) | ≥ 0.0100 | 0.0500 | 0.0300 to 0.0700 | 0.0378 to 0.0622 | 0.0500, 0.00407 | 0 | PASS / PASS / PASS | Pin length, 3/16 × 1/2, 67% |
+| S8 | Outer magnet hub to containment can, smallest running gap | ≥ 0.0500 | 0.1400 | 0.1115 to 0.1685 | 0.1230 to 0.1570 | 0.1292, 0.00428 | 0 | PASS / PASS / PASS | Adapter float: screws in housing clearance holes (no register), 83% |
+
+What each stack means for the design:
+
+- **S1, S2: side clearances.** The ring (0.5800), rotor (0.5788) and vanes (0.5786) are each held to ±0.0001 in, as
+  matched pairs, and the bushing ends are lapped flush to +0.0001 in. The rotor then has 0.0008–0.0014 in in all,
+  0.0004–0.0007 in a face if centred. The lower limit keeps a liquid film over 0.0002 in of plate flatness; the upper
+  one, 0.0008 in a face, is the team's limit on face leakage, which grows with the gap cubed. The ring's thickness is
+  the largest share in both.
+- **S3: the rotor never touches the ring.** It passes 0.003 in from the bore at the top; the worst case leaves
+  0.00115 in. The largest share is the ring dowels' float in their Ø0.1880–0.1882 holes. The workbook leaves out the
+  bushing and rotor-bore running clearances, because the hydraulic load (about 115° from the top) and gravity both
+  push the rotor away from the top (team's reasoning; the load's direction isn't checked against the vane-pocket
+  model).
+- **S4: the vane slides but doesn't rock.** 0.0003–0.0008 in. The lower limit lets the carbon vane swell slightly in
+  refrigerant; the upper one stops it rocking, wearing the slot edge and leaking under-vane liquid. It passes only
+  with the slot change below. Rule #1 (the envelope rule) keeps form error inside the size limits, so it isn't added.
+- **S5: the cover clamps the cartridge.** The cover's flange stands 0.004–0.016 in off the housing, so its spigot
+  always lands on the front plate first. The cover's radial O-ring seals whatever that gap is.
+- **S6, S7: the anti-rotation pin.** The rear plate always goes over the pin, with 0.00035 in to spare in the worst
+  case; the housing's pin-hole position is half the variance. The cartridge can then turn at most 0.40° on the pin,
+  against 2° allowed (the housing ribs overlap the plate port ends by 5°, team's figure). The pin always clears the
+  bottom of the plate's hole by at least 0.030 in, so it can't hold the cartridge off the housing's rear wall, and at
+  least 0.185 in of it reaches into the plate.
+- **S8: the outer magnet hub clears the can.** At least 0.112 in of the 0.140 in gap is left. The adapter's float on
+  its screws in the housing's Ø0.406 holes is 83% of the variance. A pilot register at the pump end would cut the
+  offset from 0.029 to about 0.015 in (team's figure); the team made it optional, as the stack passes without it.
+
+The pin's load: 25 in·lbf of reaction torque at the 1.30 in radius is 19 lbf, 696 psi of shear on the 3/16 in pin.
+The workbook's 25 in·lbf is close to the model's highest running peak at the CAD size, 23.9 in·lbf
+([motor](functional-design.md#motor)). At the team's 90 in·lbf slip torque for the coupling it is 69 lbf and
+2,507 psi, still small for a hardened pin (check against ASME B18.8.2).
+
+### The team's changes from the stacks
+
+The workbook's Changes sheet, and where each stands in the locked CAD of 2026-12-08 ([D45](decisions.md)):
+
+| # | Part | Change | Stack | In the CAD of 2026-12-08 |
+|---|---|---|---|---|
+| 1 | 06 Rotor | Vane slot 0.1252/0.1255 in, was 0.1252/0.1256, with the vane at 0.1248 | S4 | Slot 0.1252 nominal; the limits go on the drawing |
+| 2 | 01 Housing | New anti-rotation pin hole: Ø0.1873 +0.0002/−0, 0.300 ±0.005 deep, at R1.30 at the top; position Ø0.003 to A and B. A 0.0001–0.0005 in press fit on the pin | S6, S7 | As drawn |
+| 3 | 05 Rear plate | New pin hole: Ø0.1950 +0.0010/−0, a clearance hole, 0.250 ±0.005 deep, at R1.30 at the top; position Ø0.002 to A, B and C | S6, S7 | 0.250 deep at R1.30, but Ø0.1873, a press fit ([below](#checked-against-the-locked-cad)) |
+| 4 | Assembly | One dowel pin, 3/16 × 1/2, ASME B18.8.2 hardened ground, standard series | S6, S7 | As drawn |
+| 5 | 06 Rotor | Raised hub ring (Ø0.84 × 0.0003 in a side) dropped for now: Onshape couldn't add a 0.0003 in step. A rotor pushed to one side runs on a liquid film against that plate | S1, S2 | Plain rotor |
+| 6 | 13 Adapter | Optional pilot register at the pump end | S8 | Not drawn: screws only |
+
+With the slot as it was (0.1252/0.1256), S4 would fail all three ways:
+
+| Case | Required | Mean | Worst case | RSS | Monte Carlo mean, σ | Out of spec (ppm) | Worst case / RSS / Monte Carlo |
+|---|---|---|---|---|---|---|---|
+| S4 with the slot limits before the workbook's change, 0.1252/0.1256 | 0.00030 to 0.00080 | 0.00060 | 0.00030 to 0.00090 | 0.00038 to 0.00082 | 0.00060, 0.00007 | 3,415 | FAIL / FAIL / FAIL |
+
+### Checked against the locked CAD
+
+The physical design is locked at the CAD of 2026-12-08 ([D45](decisions.md)), so what follows is recorded as known
+issues, not changes ([CAD check](functional-design.md#known-issues-in-the-locked-design)). The workbook's sizes match
+the CAD's wherever both give one: ring 0.5800, rotor 0.5788 and Ø3.100, vane 0.5786 and 0.1248, slot 0.1252, cam bore
+Ø3.246 at e = 0.070, ring dowel holes Ø0.1881, cover spigot 0.885, housing depth 3.455, end plates 1.000, housing bore
+Ø4.375, pin holes 0.300 and 0.250 deep at R1.30, outer hub Ø2.80 over a Ø2.52 can. Three things differ:
+
+| Case | Required | Mean | Worst case | RSS | Monte Carlo mean, σ | Out of spec (ppm) | Worst case / RSS / Monte Carlo |
+|---|---|---|---|---|---|---|---|
+| S3 with the rear plate's dowel float, as in the CAD | 0.00050 to 0.00600 | 0.00312 | 0.00100 to 0.00525 | 0.00243 to 0.00382 | 0.00312, 0.00027 | 0 | PASS / PASS / PASS |
+| S6 with the rear plate's pin hole a press fit, as in the CAD: the hole must line up with the pin within the cartridge's float | ≥ 0 | 0.00082 | -0.00325 to 0.00490 | -0.00128 to 0.00293 | 0.00028, 0.00043 | 238,320 | FAIL / FAIL / FAIL |
+| S8 with the can's float on its screws (no register), as in the CAD | ≥ 0.0500 | 0.1400 | 0.0960 to 0.1840 | 0.1170 to 0.1630 | 0.1256, 0.00684 | 0 | PASS / PASS / PASS |
+
+1. **S3 leaves out the rear plate's dowel float.** S3 has the ring dowels loose in the ring and the front plate, but
+   in the CAD they are loose in the rear plate too (Ø0.1881 holes, [dowels](functional-design.md#dowels)). Counted
+   like the front plate's, at half, the worst case falls from 0.00115 to 0.00100 in: still a pass.
+2. **S6 fails with the rear plate's pin hole as drawn.** The CAD has it at Ø0.1873, the housing's press-fit size,
+   where the workbook and the tracker have a Ø0.1950 clearance hole. With the pin pressed into both parts, the plate's
+   hole has to line up with the pin within the cartridge's float in the housing bore, 0.00082 in on average, against
+   up to 0.0035 in of position error in the three zones. About 24% of assemblies would need the pin or the cartridge
+   forced. The workbook's clearance hole passes.
+3. **S8 leaves out the can's own float.** The drawn can has no register: its six 1/4-20 screws in Ø0.281 holes are all
+   that centre it, so it can sit up to 0.0155 in off the shaft axis. Added, the worst-case gap falls from 0.1115 to
+   0.0960 in, still over 0.050. The same float takes 22% of the 0.0700 in gap between the inner magnet hub and the
+   can, which no stack checks. The can is bought with the coupling ([Q28](open-questions.md)), so the maker's drawing
+   settles both; the drawn can stands in until then.
+
+### Temperature
+
+The stacks are at the 68 °F build. The workbook's only thermal note is on S1, the gray iron ring against the 4140
+rotor: −0.00005 in per 100 °F. The carbon parts move more, since carbon-graphite expands about 2–3 µstrain/°F against
+6.0 for the gray iron ring and plates (a class value from [materials.md](materials.md), not the supplier's grade:
+check).
+
+| Stack | Required | At 68 °F | At −20 °F | At 150 °F | Result at −20 °F / 150 °F |
+|---|---|---|---|---|---|
+| S1, ring against rotor (the workbook's note) | 0.00060 to 0.00160 | 0.00080 to 0.00140 | 0.00084 to 0.00144 | 0.00076 to 0.00136 | PASS / PASS |
+| S1, with the carbon bushings free to slide in their bores (a bound) | 0.00060 to 0.00160 | 0.00080 to 0.00140 | 0.00022 to 0.00098 | 0.00096 to 0.00136 | FAIL / PASS |
+| S2, ring against carbon vanes | 0.00060 to 0.00160 | 0.00120 to 0.00160 | 0.00100 to 0.00145 | 0.00134 to 0.00179 | PASS / FAIL |
+| S3, cam bore against rotor at the top | 0.00050 to 0.00600 | 0.00115 to 0.00510 | 0.00126 to 0.00521 | 0.00105 to 0.00500 | PASS / PASS |
+| S4, rotor slot against carbon vane | 0.00030 to 0.00080 | 0.00030 to 0.00080 | 0.00025 to 0.00076 | 0.00034 to 0.00085 | FAIL / FAIL |
+
+- **S2 opens past its leakage limit when hot.** At 150 °F the vane ends gain up to 0.00019 in, and the worst case
+  reaches 0.00179 in against 0.0016. 150 °F is the case that sets volumetric efficiency ([D34](decisions.md)).
+- **S1 may close when cold, through the bushings.** Each bushing's sleeve runs 0.875 in from its flange seat to the
+  plate face. If it could slide in its bore, at −20 °F its end would stand 0.00023–0.00031 in further proud, and the
+  rotor's worst-case clearance would fall to 0.00022 in: under the 0.0006 in film limit, though not touching. The
+  press fit should hold the sleeve with the plate (check). At 150 °F the ends sink below the plate face, and the face
+  sets the gap.
+- **S4 misses each limit by about 0.00005 in**: the slot in the 4140 rotor closes on the carbon vane when cold and
+  opens when hot.
+- **S3 moves by about 0.0001 in** and passes at both ends.
+
+### Side gap and leakage
+
+The workbook's upper limit on the rotor's side clearance, 0.0008 in a face, was set "for 10 gpm"; the locked size is
+11.75 GPM ([D45](decisions.md)). The vane-pocket model hasn't been run at the CAD's size, so whether S1's worst case,
+0.0007 in a face with the rotor centred, still gives 85% at 150 °F ([D34](decisions.md)) is open
+([Q31](open-questions.md)). The rotor floats on its key, and with nothing to centre it, it can run against one plate.
+With the worst-case 0.0014 in all on one face, face leakage is 4 times that of the rotor centred.
+
+### How it was checked
+
+- **Against the workbook:** the script stops unless its worst-case and RSS limits match the workbook's formulas; they
+  agree to within 1e-15 in. Its Monte Carlo means and σ agree with the team's pasted values to within 0.00001 in,
+  with no assembly out of spec in either. The draws differ, since the random sequences do.
+- **By hand:** S3's Monte Carlo σ is the root sum of the vertical spreads: five zones at (0.00025/3)² each, the
+  ring's dowel float 0.0003²/4 and the front plate's (0.00015)²/4 (uniform in a circle), the bore 0.00005² and the
+  rotor (0.000125/3)², which give 0.000259 in, as in the workbook. S6's Monte Carlo mean is the linear 0.004725 in less
+  the mean size of the radial misalignment, 0.000687 × √(2/π) = 0.000548 in, so 0.00418 in. S2 at 150 °F:
+  0.0016 + (0.580 × 6.0 − 0.5786 × 2.0) × 10⁻⁶ × 82 = 0.00179 in.
+- **Validation:** none. The tolerances are the team's, not yet checked against what the processes hold.
+
+### Still to do
+
+From the tracker: list which manufacturability changes touch which stack, redraw those loops, rerun all three
+methods, add stacks for new critical gaps (for example O-ring squeeze and extrusion gap if the cover or housing bore
+changes), and recheck each GD&T zone: no larger than its functional limit, no smaller than the process can hold. Each
+Onshape variable change goes into a change log with old and new values, which the reruns read from.
+
+From the checks above: the cover O-ring's squeeze and extrusion gap, and the inner magnet hub to the can, have no
+stack yet; the stacks don't carry temperature; and the side-gap limit needs the vane-pocket model at the CAD's size.
+When the team sends a new workbook, `uv run calcs/tolerance_stacks.py <workbook.xlsx>` checks it the same way.
 
 ## Drawing requirements
 
