@@ -93,6 +93,13 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - ASME B18.2.2 (3/8 in hex and jam nut heights, 0.337 and 0.227 in at most), ASME B18.22.1 (3/8 in SAE flat washer,
   0.080 in thick at most), ASME B18.8.2 (hardened ground dowel pins) and ANSI B17.1 (key sizes against shaft
   diameter). Used in [bom.md](bom.md). From memory (check).
+- ASME B18.8.2 and NEMA MG 1 as the team's tolerance workbook uses them: a 3/16 in hardened ground dowel pin, standard
+  series, is Ø0.1876–0.1878 in and ±0.010 in long, with a Ø0.1870–0.1875 in hole for a press fit; the 56C pilot is
+  Ø4.500 +0/−0.003 in, with 0.004 in TIR from the motor shaft to it. Used in the
+  [tolerance analysis](manufacturing.md#tolerance-analysis). The team's values, not checked against the standards
+  (check).
+- openpyxl, a Python library for Excel files (<https://openpyxl.readthedocs.io>). Reads the team's tolerance workbook
+  in [calcs/tolerance_stacks.py](../calcs/tolerance_stacks.py).
 
 ## Motor catalogs
 
@@ -246,13 +253,24 @@ numbers is reproduced in `calcs/` yet; the docs mark them as the team's.
   [economics.md](economics.md#cost-model-structure), [D36](decisions.md), and
   [Q2, Q7, Q14, Q27, Q28, Q31, Q33 and Q35–Q39](open-questions.md).
 
+### Received 2026-12-10
+
+- *R3 Vane Pump · Tolerance analysis*, received as `R3_Tolerance_Analysis.xlsx`, first pass of 2026-11-30
+  ([notes/tolerance-analysis-2026-11-30.xlsx](../notes/tolerance-analysis-2026-11-30.xlsx)): eight stacks, S1 to
+  S8, each worked worst case, RSS and Monte Carlo, with a summary, a method sheet and a sheet of the design changes
+  the stacks led to. The Monte Carlo values are pasted in from the team's script (`build_tol.py`, not received).
+  Reproduced by [calcs/tolerance_stacks.py](../calcs/tolerance_stacks.py), which matches it, and written up in
+  [manufacturing.md](manufacturing.md#tolerance-analysis). It cites the GD&T evaluation workbook and the CAD guide
+  v1.1 for its part sizes (neither received). Its sizes match the CAD of 2026-12-08 apart from three, listed in
+  [manufacturing.md](manufacturing.md#checked-against-the-locked-cad).
+
 ### Team files not in the repo
 
 The tracker cites these. They aren't available to the repo (2026-12-03), so their results are quoted from the
-tracker and marked as the team's.
+tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([above](#received-2026-12-10)).
 
-- *R3_Tolerance_Analysis.xlsx*: stacks S1–S8, one sheet per stack.
 - The tolerance analysis document, first version 2026-12-01.
+- The team's CAD guide v1.1, which the tolerance workbook cites for part sizes.
 - The GD&T evaluation workbook, first pass 2026-11-30.
 - Drawings R3-04 Cam Ring and R3-06 Rotor, Rev A reference PDFs, 2026-12-01.
 - The fastener and thread calculations.

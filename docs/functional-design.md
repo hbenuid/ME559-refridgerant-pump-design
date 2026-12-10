@@ -685,7 +685,10 @@ New on 2026-12-09:
    tracker has a clearance hole in the plate, so that end is now as planned, but the housing end should still hold
    the pin. As drawn, the pin can drop out when the cartridge comes out, and the cartridge can turn on it by both
    clearances. A press fit in the housing and a close clearance in the plate gives what the tracker asks (check with
-   the team, [serviceability.md](serviceability.md)).
+   the team, [serviceability.md](serviceability.md)). The plate's Ø0.1950 is the clearance hole of the team's tolerance
+   workbook, so the stack S6 failure found on the 2026-12-08 CAD, where the plate's hole was a press fit, no longer
+   applies as drawn. The workbook has no clearance in the housing, though, so S6 and its clocking play are still to be
+   rerun with the pin loose there ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
 6. **The cover screws sit in counterbores.** Each of the six cover screw holes has a Ø0.531 counterbore, 0.100 deep,
    and the low-head screws sit 0.100 deeper. They now have 0.590 of thread in the housing's 0.650 tapped holes, where
    they had 0.490, which raises their strip margin from 1.95 to 2.35 ([bom.md](bom.md#screw-torques)).
@@ -752,10 +755,11 @@ Carried over from 2026-12-08 and before, updated where the new file changes them
 16. **The ring dowels are now loose in every part.** The two 3/16 × 1.5 pins that line up the ring and end plates have
     0.0004 clearance in the ring and both plates, where they had 0.0002 interference in all three. The cartridge then
     comes apart by hand for remanufacture, but a pin can fall out when it does, and the ring can shift on the plates by
-    up to the clearance, small next to the 0.003 rotor-to-ring gap at the top. Stack S3 has these dowels in its loop, so
-    it needs rerunning with the clearance ([tolerance analysis](manufacturing.md#tolerance-analysis)). A press fit in
-    one part, usually the plate, keeps the pins with it (check with the team which they intend). The anti-rotation pin
-    is now loose too (point 5).
+    up to the clearance, small next to the 0.003 rotor-to-ring gap at the top. The team's stack S3 already has this
+    clearance in the ring and the front plate, but not the rear plate; with all three it still passes, with 0.00100
+    left in the worst case ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad), 2026-12-10). A
+    press fit in one part, usually the plate, keeps the pins with it (check with the team which they intend). The
+    anti-rotation pin is now loose too (point 5).
 17. **The housing ports have lost their spot faces.** The bores are the same, 1.547 and 1.234 (the tap drills for SAE
     −20 and −16 straight-thread O-ring ports, check), and now 1.264 and 1.217 long. Each boss face is 2.400 or 2.050
     wide, wider than the old spot faces of 2.300 and 1.950, so the whole boss face can be the port's machined seal face
@@ -830,13 +834,16 @@ In the parts:
   it. It needs a 1/8 in keyway (point 2).
 - **Hub nut:** the hub is flush with the end of its shaft step, so the nut may clamp the step instead of the hub, and
   the washer's bore rests on the thread's root fillet (point 3). New on 2026-12-09.
-- **Pins:** the anti-rotation pin is loose in both its holes, where the housing should hold it (point 5), and the
-  ring dowels are loose in every part (point 16).
+- **Pins:** the anti-rotation pin is loose in both its holes, where the housing should hold it, and stack S6 is still
+  to be rerun with it loose in the housing (point 5). The ring dowels are loose in every part (point 16).
 - **Casting rounds** are R0.1 everywhere, under the tracker's R0.12 minimum (point 10).
 - **No lead-in chamfer** at the front of the housing's Ø4.375 bore, where the cover O-ring goes in (point 10).
 - **No can O-ring**, and no face groove for one in the housing or the can.
 - **The two side screw heads** sit on the boss round, and a port fitting may block a hex key (point 14).
 - **Mounting:** the bottom ears hang 1.013 below the motor feet (point 13).
+- **Can centring:** the drawn can has no register, so it can float 0.0155 on its screws. Stack S8 still passes with
+  it, but it takes 22% of the 0.070 gap between the inner magnet hub and the can, which no stack checks
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
 - **Outer hub:** its bore has no keyway for the motor's 3/16 in key ([motor fit](#fit-on-the-teams-adapter)).
 - **The can's flat end** is far too thin for 300 psig; the drawn can stands in for the bought one (point 26).
 
