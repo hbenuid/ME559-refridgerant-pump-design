@@ -359,103 +359,103 @@ of each other at both 0.0005 and 0.001 in.
 
 ## CAD check
 
-The team's latest export came out of Onshape on 2026-12-08 as two files: the assembly,
-[cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step), and a parts file,
-[cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step), with one of each part the team makes.
-They replace the snapshot of 2026-12-03
-([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)), which stays in `cad/` for
-comparison, as does the first one of 2026-11-19
+The team's latest export came out of Onshape on 2026-12-09 (23:42 local time; the file's stamp is
+2026-12-10T04:42Z) as one file, the assembly:
+[cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step). It revises the snapshot of
+2026-12-08 at which the team locked the design ([D45](decisions.md)): the size and the pumping element are the same,
+and the changes are listed below. The 2026-12-08 files
+([assembly](../cad/2026-12-08__Mag_pump_assembly.step) and [parts file](../cad/2026-12-08__Mag_pump_parts.step))
+stay in `cad/` for comparison, as do those of 2026-12-03
+([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)) and 2026-11-19
 ([cad/2026-11-19__Mag_pump_assembly.step](../cad/2026-11-19__Mag_pump_assembly.step), with one STEP per part in
 [cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/)).
 [calcs/cad_check.py](../calcs/cad_check.py) reads the assembly and measures it; every number in this section comes
-from that script, run on the 2026-12-08 files
-(`uv run calcs/cad_check.py --parts cad/2026-12-08__Mag_pump_parts.step`) unless it says otherwise. Lengths are in
+from that script, run on the 2026-12-09 file (`uv run calcs/cad_check.py`) unless it says otherwise. Lengths are in
 inches. The shaft axis is Y, from the front cover (−Y) to the motor (+Y), and angles run from the top (+Z), where the
 rotor comes closest to the ring, towards +X.
 
-### Changes since the 2026-12-03 snapshot
+### Changes since the 2026-12-08 snapshot
 
-Measured by the script on both files (`uv run calcs/cad_check.py cad/2026-12-03__Mag_pump_assembly.step` for the
+Measured by the script on both files (`uv run calcs/cad_check.py cad/2026-12-08__Mag_pump_assembly.step` for the
 older one):
 
-| Item | 2026-12-03 | 2026-12-08 |
+| Item | 2026-12-08 | 2026-12-09 |
 |---|---|---|
-| Housing, front cover, motor adapter | Drawn as turned shapes: no draft on any wall | Drawn as castings: draft on every as-cast wall, R0.1 rounds ([cast parts](#cast-parts)) |
-| Housing | 68.217 in³; round Ø7.750 rear flange | 86.897 in³; the rear flange has four bolt ears at the top, bottom and sides, reaching 4.51 from the axis |
-| Motor adapter | 38.760 in³; plain Ø6.000–7.000 body | 43.037 in³; drafted body with four cored side windows, and four bolt ears matching the housing's |
-| Screws, housing to adapter | 4 on a 6.749 circle; 0.600 of thread in a hole 0.700 deep | 4 through the ears, on an 8.200 circle; 0.500 of thread in a hole drilled through the adapter's 0.500 ear |
-| Screws, adapter to motor | 4 drawn | None drawn; the adapter's four holes on the 5.875 circle stay |
-| Housing ports | Bores 1.547 and 1.234, 1.077 and 1.033 long, with 2.300 and 1.950 spot faces; boss faces run back to the flange at Y 1.64 | Same bores, 1.264 and 1.217 long, no spot faces; boss faces end at Y 1.27 |
-| Front cover | A Ø4.500 band 0.0625 into the housing bore (the clash); 34.246 in³ | The band is now the O-ring groove, root Ø4.155; 33.584 in³ |
-| Cover O-ring | Not drawn | AS568-243 drawn, half out of its groove ([O-ring gland](#front-cover-o-ring-gland)) |
-| End-plate draft | 5° on 17 of 20 port, groove and notch walls | None; the plates grow from 12.007 and 12.000 in³ to 12.528 and 12.521 |
-| Ring dowels (3/16 × 1.5) | Holes 0.1875: 0.0002 press fit in the ring and both end plates | Holes 0.1881: 0.0004 clearance in all three |
-| Shaft | Ø0.500 from Y 1.45 to 3.45; collar behind the rear bushing to Y 1.42 | Ø0.625 from Y 1.45 to a shoulder at 2.20, where the inner magnet hub starts, then Ø0.500; collar to Y 1.39 |
-| Vanes as drawn | All pushed fully into their slots | Four reach 1.005 from the axis, into the rotor below their slots; two reach into the ring ([parts that share volume](#parts-that-share-volume)) |
-| Housing's part name | Housing | 01 Housing again |
+| Inner magnet hub | Bore 0.700 on the shaft's 0.500 step, 0.100 loose all round; 4.712 in³ | Bore 0.500, line to line on the step; 4.948 in³. Still no keyway, so the hub key now runs 0.0625 into the hub |
+| Hub nut and washer | Not drawn | 3/8-24 hex jam nut on a 3/8 Type A narrow washer, Y 3.450 to 3.742 |
+| Screws, adapter to motor | None drawn | 4 × 3/8-16 × 1 through the adapter's holes on the 5.875 circle |
+| Motor adapter | 43.037 in³; Ø4.500 pilot bore with no draft; the cored inside draws one way, to the rear, from the housing joint (Y 2.04) | 45.655 in³; the pilot bore is drafted 6°, Ø4.481 at its bottom to Ø4.395 at the motor face; the cored inside is widest at Y 3.14 and draws both ways from there |
+| Housing | 86.897 in³; R0.1 × 59; two gallery end walls at the bottom with no draft | 87.026 in³; R0.1 × 68, the new ones on the bolt ears' front edges; those two walls now drafted 6° |
+| Anti-rotation pin (3/16 × 0.5), housing and rear end plate | Holes 0.1873: 0.0004 press fit in both | Holes 0.1950: 0.0073 clearance in both |
+| Front cover | 33.584 in³; plain 0.344 screw holes | 33.507 in³; each screw hole counterbored Ø0.531, 0.100 deep |
+| Cover screws (5/16-18 low head) | 0.490 of thread in the 0.650 tapped hole | Seated 0.100 deeper: 0.590 of thread |
+| Bushings | Flange OD 1.125 | Flange OD 1.120 |
+| Parts | 22 distinct, 43 in all | 24 distinct, 49 in all |
 
-Everything else measures the same: the rotor, ring, vanes, side gaps, ports, lands and under-vane grooves of the
-pumping element, the bushings, can, magnet hubs, motor block, the cover and can screws, the drain holes and the
-anti-rotation pin. The pump's size hasn't changed, so the [motor sizing](#motor) still holds. The
-[motor fit](#fit-on-the-teams-adapter) is rerun on the new adapter.
+Everything else measures the same: the rotor, ring, vanes, end plates' porting, side gaps, shaft, keys, can, outer
+hub, motor block, ring dowels, cover O-ring and gland, drain holes and housing ports. The pump's size hasn't changed,
+so the [motor sizing](#motor) still holds. The [motor fit](#fit-on-the-teams-adapter) and the
+[running model](#running-motion) are rerun on the new file.
 
-**The parts file** holds the 12 parts the team makes: 01 to 06, 08, 13, 15a and 15b, one vane and one bushing. Each
-has the same volume as in the assembly, to 0.0001 in³. It leaves out the bought parts: the coupling's two magnet hubs
-and its can ([magnetic drive](#magnetic-drive)), the motor ([D35](decisions.md)), and the screws, pins and O-ring.
+**No parts file** came with this export. The 2026-12-08 parts file
+([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)) held the 12 parts the team makes,
+each the same as in its assembly to 0.0001 in³; since then the housing, front cover, rear end plate, bushing and
+motor adapter have changed, so it no longer matches the assembly.
 
 **Against the team's task tracker** of 2026-12-03 ([references.md](references.md#received-2026-12-03)), the open items
-stand like this in the 2026-12-08 STEP. The team has since locked the physical design at this snapshot
-([D45](decisions.md)), so those not done stay as they are:
+stand like this in the 2026-12-09 STEP:
 
 - Cover O-ring (AS568-243) into its groove: drawn, and the groove is the tracker's (root Ø4.155, 0.188 wide), but
-  the O-ring is mated off centre (point 3 below).
+  the O-ring is still mated off centre (point 11 below).
 - Can O-ring: not drawn, and there is no face groove for it in the housing's rear face, which has only the Ø1.000
   shaft passage. The tracker disagrees with itself on whether the groove goes in the housing or in the bought can's
   flange ([manufacturing.md](manufacturing.md#01-housing)).
-- Shoulder at Y 2.20: done. The shaft now steps from Ø0.625 to Ø0.500 at Y 2.20, where the inner hub starts
-  ([Q35](open-questions.md)). The hub nut and washer aren't drawn.
-- Inner magnet hub keyway: not cut; the hub is unchanged (4.712 in³).
-- Adapter thread depth (0.68 to 0.64): overtaken. The adapter is redrawn, and the housing screws now thread through
-  its 0.500 ears (point 7).
+- Shoulder at Y 2.20, hub nut and washer: done. The shaft steps from Ø0.625 to Ø0.500 at Y 2.20, where the inner hub
+  starts, and a jam nut and washer now hold the hub's rear end ([Q35](open-questions.md), point 3).
+- Inner magnet hub keyway: not cut. The bore is now 0.500, so the hub sits on the shaft, but the hub key runs into
+  the hub instead of a keyway (point 2).
+- Adapter thread depth (0.68 to 0.64): overtaken. The housing screws thread through the adapter's 0.500 ears
+  (point 15).
 - Cover flange-to-spigot length: 0.885, what stack S5 assumes
   ([tolerance analysis](manufacturing.md#tolerance-analysis)). The rotor keyway depth isn't measured here.
 - Interference detection: the team's intended fits aren't the only overlaps yet. The vanes, the O-ring and two screw
-  heads still share volume with other parts ([parts that share volume](#parts-that-share-volume)).
+  heads still share volume with other parts, and now the motor's spigot with the adapter's pilot, the hub key with
+  the hub, and the hub washer with the shaft ([parts that share volume](#parts-that-share-volume)).
 - Mass properties: the [parts table](#parts) gives each part's volume; mass needs its material's density.
-- Manufacturability: the castings are drafted and rounded and the end plates' draft is out, but the rounds are
-  smaller than the tracker's minimum and the bore's lead-in chamfer isn't there (points 1 and 2).
+- Manufacturability: the castings are drafted, but the rounds are still smaller than the tracker's minimum, the
+  bore's lead-in chamfer isn't there (point 10), and the adapter's pilot, a machined bore, is now drafted (point 1).
 - Displacement: unchanged at 0.754 in³/rev, against the tracker's 0.795 ([Q33](open-questions.md)).
-
-The front cover clash, which the tracker didn't list, is gone: the band that clashed is now the O-ring groove.
 
 ### Parts
 
-22 distinct parts, 43 in all. No part has a material assigned in the file.
+24 distinct parts, 49 in all. No part has a material assigned in the file.
 
 | Part | Count | Volume of one, in³ |
 |---|---|---|
-| 01 Housing | 1 | 86.897 |
-| 02 Front Cover | 1 | 33.584 |
+| 01 Housing | 1 | 87.026 |
+| 02 Front Cover | 1 | 33.507 |
 | 03 Front End Plate | 1 | 12.528 |
 | 04 Cam Ring | 1 | 3.886 |
 | 05 Rear End Plate | 1 | 12.521 |
 | 06 Rotor | 1 | 3.898 |
 | 07 Vane | 7 | 0.029 |
 | 08 Shaft | 1 | 1.367 |
-| 09 Bushing | 2 | 0.340 |
-| 10 Inner Magnet Hub | 1 | 4.712 |
+| 09 Bushing | 2 | 0.339 |
+| 10 Inner Magnet Hub | 1 | 4.948 |
 | 11 Containment CAN | 1 | 1.614 |
 | 12 Outer Magnet Hub | 1 | 5.407 |
-| 13 Motor Adapter | 1 | 43.037 |
+| 13 Motor Adapter | 1 | 45.655 |
 | 14 Motor | 1 | 334.747 |
 | 15a Rotor Key | 1 | 0.016 |
 | 15b Hub Key | 1 | 0.015 |
 | Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 0.014 |
 | Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 0.041 |
+| Hex jam nut 3/8-24 | 1 | 0.042 |
 | O-ring -243 4.109 x 0.139 | 1 | 0.203 |
 | Socket head cap screw 1/4-20 x 0.5 | 6 | 0.047 |
-| Socket head cap screw 3/8-16 x 1 | 4 | 0.184 |
+| Socket head cap screw 3/8-16 x 1 | 8 | 0.184 |
 | Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.116 |
+| Type A flat washer 3/8 Narrow | 1 | 0.025 |
 
 ### Pumping element
 
@@ -504,17 +504,22 @@ sealing face).
 
 | Item | CAD | Docs |
 |---|---|---|
-| Bushings | 2 flanged sleeves, bore 0.6265, OD 0.875 / 1.125, 1.000 long | Sleeve option of [D16](decisions.md) (open) |
+| Bushings | 2 flanged sleeves, bore 0.6265, OD 0.875 / 1.120, 1.000 long | Sleeve option of [D16](decisions.md) (open) |
 | Shaft journal, diametral clearance | 0.6250, 0.0015 | — |
 | Shaft diameters, front to rear | 0.625 from Y -1.22 to 1.27; 0.875 from Y 1.29 to 1.39; 0.625 from Y 1.45 to 2.20; 0.500 from Y 2.20 to 3.45; 0.375 from Y 3.48 to 3.83 | — |
 | Bushing centres apart; inner hub centre beyond the rear bushing | 1.580, 2.035 | For step 5 (bearing load) |
 | Containment can | ID 2.440, OD 2.520, wall 0.040, flat end 0.040 thick, flange 0.100 | Material open ([Q28](open-questions.md)) |
 | Inner magnet hub | OD 2.300, Y 2.20 to 3.45 | Magnets not drawn |
+| Inner hub bore on the shaft step under it; radial gap; keyway | 0.500 on 0.500; 0.000; none | — |
+| Hub key: top above the shaft, top below the hub bore | 0.0625, -0.0625 | — |
+| Inner hub's rear end proud of the end of its shaft step | 0.000 | More than 0 for a nut to clamp the hub |
+| Hub nut and washer: Y; shaft thread left past the nut; room from the nut to the can end | Hex jam nut 3/8-24, Type A flat washer 3/8 Narrow: Y 3.450 to 3.742; 0.088; 0.268 | — |
 | Outer magnet hub bore | 2.800, Y 2.30 to 4.15 | Magnets not drawn |
 | Radial gaps: inner hub to can, can to outer hub, total | 0.070, 0.140, 0.250 | — |
 | Axial overlap of the two hubs | 1.150 | — |
 | Axial room at the can end: inside (to the inner hub), outside (to the outer hub) | 0.560, 0.100 | — |
-| Motor face: pilot, bolt circle, shaft | 4.500, 5.875, 0.625 | NEMA 56C: pilot (AK) 4.500, bolt circle (AJ) 5.875, shaft (U) 0.625 |
+| Motor face: pilot, bolt circle, shaft | 4.395, 5.875, 0.625 | NEMA 56C: pilot (AK) 4.500, bolt circle (AJ) 5.875, shaft (U) 0.625 |
+| Adapter pilot bore: at the motor face, at its bottom, depth, draft; motor spigot | Ø4.3949, Ø4.4812, 0.410, 6.0°; the motor's Ø4.500 spigot goes 0.150 in, diametral clearance -0.1051 at the tightest point | Pilot 4.505/4.503, machined ([manufacturing.md](manufacturing.md)) |
 
 ### Containment can at 300 psig
 
@@ -537,18 +542,19 @@ A flat end reaches the yield stress at 0.106 in thick with a fixed edge, or 0.13
 | Screw | Through | Hole dia | On a circle of | Holes | Screws placed | Threads into | Tap drill | Screw length in the tapped hole | Tapped hole depth |
 |---|---|---|---|---|---|---|---|---|---|
 | Socket head cap screw 3/8-16 x 1 | 01 Housing | 0.406 | 8.200 | 4 | 4 | 13 Motor Adapter | 0.312 | 0.500 | 0.500 |
-| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 0.344 | 5.249 | 6 | 6 | 01 Housing | 0.257 | 0.490 | 0.650 |
+| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 0.344 | 5.249 | 6 | 6 | 01 Housing | 0.257 | 0.590 | 0.650 |
 | Socket head cap screw 1/4-20 x 0.5 | 11 Containment CAN | 0.281 | 3.626 | 6 | 6 | 01 Housing | 0.201 | 0.400 | 0.550 |
+| Socket head cap screw 3/8-16 x 1 | 13 Motor Adapter | 0.406 | 5.875 | 4 | 4 | none: no tapped hole | 0.000 | 0.000 | 0.000 |
 
-The adapter's four 0.406 holes on the 5.875 motor bolt circle have no screws in this file
-([motor fit](#fit-on-the-teams-adapter)).
+The motor screws find no tapped hole because the team's motor is a plain block. On WEG's motor they reach 0.500 in
+into its 0.866 in holes ([motor fit](#fit-on-the-teams-adapter)).
 
 ### Dowels
 
 | Dowel | Pins | Radius and angle | Into | Pin dia | Hole dia | Interference | Length in the hole |
 |---|---|---|---|---|---|---|---|
-| Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 1.300 at 0° | 05 Rear End Plate | 0.1877 | 0.1873 | 0.0004 | 0.200 |
-| Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 1.300 at 0° | 01 Housing | 0.1877 | 0.1873 | 0.0004 | 0.300 |
+| Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 1.300 at 0° | 05 Rear End Plate | 0.1877 | 0.1950 | -0.0073 | 0.200 |
+| Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 1.300 at 0° | 01 Housing | 0.1877 | 0.1950 | -0.0073 | 0.300 |
 | Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 1.940 at 160°, 345° | 03 Front End Plate | 0.1877 | 0.1881 | -0.0004 | 0.460 |
 | Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 1.940 at 160°, 345° | 04 Cam Ring | 0.1877 | 0.1881 | -0.0004 | 0.580 |
 | Hardened ground machine dowel pin 3/16 x 1.5 | 2 | 1.940 at 160°, 345° | 05 Rear End Plate | 0.1877 | 0.1881 | -0.0004 | 0.460 |
@@ -563,14 +569,18 @@ centre.
 
 | Part | Walls with draft: angle, which way it draws, how many, how far from the axis, Y | Walls with no draft | Rounds |
 |---|---|---|---|
-| 01 Housing | 6° to +Y, 1, 3.20–3.20, Y -2.17 to 1.55; 6° to −Y, 4, 2.27–2.43, Y -1.20 to 1.18; 3° to +Y, 6, 3.55–3.73, Y -0.14 to 1.55; 2° to +Y, 32, 3.88–4.51, Y 1.64 to 2.04 | 2 × flat, 2.27 from the axis; 2 × flat, 3.55 from the axis; Ø0.187; 6 × Ø0.201; 6 × Ø0.257; 4 × Ø0.406; Ø1.000; Ø4.375 | R0.005 × 14, R0.1 × 59 |
-| 02 Front Cover | 2° to +Y, 1, 2.99–2.99, Y -2.83 to -2.17 | 6 × Ø0.344; Ø4.155; 2 × Ø4.373 | R0.1 × 1 |
-| 13 Motor Adapter | 6° to +Y, 1, 3.16–3.16, Y 2.04 to 5.86; 6° to −Y, 1, 3.60–3.60, Y 2.57 to 6.45; 3° to +Y, 8, 3.37–3.37, Y 3.07 to 5.48; 3° to −Y, 32, 3.88–4.51, Y 2.04 to 2.45 | 4 × Ø0.312; 4 × Ø0.406; Ø4.500 | R0.1 × 57, R0.5 × 16 |
+| 01 Housing | 6° to +Y, 1, 3.20–3.20, Y -2.17 to 1.55; 6° to −Y, 6, 2.27–2.43, Y -1.20 to 1.18; 3° to +Y, 6, 3.55–3.73, Y -0.14 to 1.55; 2° to +Y, 32, 3.88–4.51, Y 1.70 to 2.04 | 2 × flat, 3.55 from the axis; Ø0.195; 6 × Ø0.201; 6 × Ø0.257; 4 × Ø0.406; Ø1.000; Ø4.375 | R0.005 × 14, R0.1 × 68 |
+| 02 Front Cover | 2° to +Y, 1, 2.99–2.99, Y -2.83 to -2.17 | 6 × Ø0.344; 6 × Ø0.531; Ø4.155; 2 × Ø4.373 | R0.1 × 1 |
+| 13 Motor Adapter | 6° to +Y, 5, 2.22–3.10, Y 3.14 to 6.45; 6° to −Y, 2, 3.19–3.60, Y 2.04 to 6.45; 3° to +Y, 8, 3.43–3.43, Y 3.07 to 5.48; 3° to −Y, 32, 3.88–4.51, Y 2.04 to 2.45 | 4 × Ø0.312; 4 × Ø0.406 | R0.1 × 49, R0.5 × 16 |
 
 Housing: lead-in chamfer at the front of the Ø4.375 bore: none. On-axis features in the rear face (Y 2.04): Ø1.000.
 
-The same check on the 2026-12-03 file finds no draft on any wall of the three parts, and four R0.12 rounds on the
-housing.
+On 2026-12-08 the housing had two more walls with no draft (2 × flat, 2.27 from the axis: the bottom gallery end
+walls), 59 R0.1 rounds and a Ø0.187 pin hole; the adapter's inside drew one way only (6° to +Y from Y 2.04 to 5.86,
+3.16 from the axis), its Ø4.500 pilot had no draft, and it had 57 R0.1 rounds. Now the adapter's inside draws to +Y
+behind Y 3.14 (3.10 from the axis) and to −Y in front of it (3.19), and its 6° to +Y walls include the pilot bore
+(2.22 from the axis, at its middle). Its outside (3.60) and ears are unchanged. The same check on the 2026-12-03 file
+finds no draft on any wall of the three parts, and four R0.12 rounds on the housing.
 
 ### Front cover O-ring gland
 
@@ -592,189 +602,265 @@ O-ring -243 4.109 x 0.139: 0.139 cross-section, 4.109 ID, as drawn.
 | Parts | Pairs | in³ each | What it is |
 |---|---|---|---|
 | 01 Housing / Socket head cap screw 3/8-16 x 1 | 2 | 8.3e-07 | **Clash**: the screw head sits 0.0016 in into the part, 3.825 in from the axis |
-| 04 Cam Ring / 07 Vane | 1 | 0.00503 | **Clash**: from 1.553 to 1.618 in from the axis, Y -0.289 to 0.289 in |
 | 04 Cam Ring / 07 Vane | 1 | 0.00851 | **Clash**: from 1.580 to 1.696 in from the axis, Y -0.289 to 0.289 in |
-| 06 Rotor / 07 Vane | 3 | 0.00282 | **Clash**: from 1.005 to 1.062 in from the axis, Y -0.289 to 0.289 in |
+| 04 Cam Ring / 07 Vane | 1 | 0.00503 | **Clash**: from 1.553 to 1.618 in from the axis, Y -0.289 to 0.289 in |
 | 06 Rotor / 07 Vane | 1 | 0.00285 | **Clash**: from 1.004 to 1.062 in from the axis, Y -0.289 to 0.289 in |
-| 01 Housing / Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 0.00003 | Dowel press fit (expected) |
+| 06 Rotor / 07 Vane | 3 | 0.00282 | **Clash**: from 1.005 to 1.062 in from the axis, Y -0.289 to 0.289 in |
+| 08 Shaft / Type A flat washer 3/8 Narrow | 1 | 0.00002 | **Clash**: from 0.203 to 0.217 in from the axis, Y 3.450 to 3.454 in |
+| 10 Inner Magnet Hub / 15b Hub Key | 1 | 0.00791 | **Clash**: from 0.250 to 0.319 in from the axis, Y 2.325 to 3.325 in |
+| 13 Motor Adapter / 14 Motor | 1 | 0.09377 | **Clash**: from 2.197 to 2.250 in from the axis, Y 6.300 to 6.450 in |
 | 01 Housing / O-ring -243 4.109 x 0.139 | 1 | 0.00314 | O-ring drawn at its free size (see the O-ring gland) |
 | 01 Housing / Socket head cap screw 1/4-20 x 0.5 | 6 | 0.00668 | Screw drawn at full size in a tapped hole (expected) |
-| 01 Housing / Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.01175 | Screw drawn at full size in a tapped hole (expected) |
+| 01 Housing / Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.01423 | Screw drawn at full size in a tapped hole (expected) |
 | 02 Front Cover / O-ring -243 4.109 x 0.139 | 1 | 0.10997 | O-ring drawn at its free size (see the O-ring gland) |
-| 05 Rear End Plate / Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 0.00002 | Dowel press fit (expected) |
+| 08 Shaft / Hex jam nut 3/8-24 | 1 | 0.00511 | Nut drawn with a plain bore at its thread's minor diameter; the thread isn't drawn (expected) |
 | 13 Motor Adapter / Socket head cap screw 3/8-16 x 1 | 4 | 0.01687 | Screw drawn at full size in a tapped hole (expected) |
+| 14 Motor / Socket head cap screw 3/8-16 x 1 | 4 | 0.05459 | Motor drawn as a solid block with no tapped holes (expected) |
+
+The pin press fits of 2026-12-08 are gone: the anti-rotation pin is now loose in both its holes (point 5).
 
 ### Running motion
 
 [cad/models/pump_running.py](../cad/models/pump_running.py) makes the snapshot turn, in text-to-cad. The shaft, rotor,
-keys and inner magnet hub turn as one. The outer hub follows them through the coupling, with slip ignored. Each vane
-slides in its slot so its tip stays on the ring: wherever the STEP draws a vane, the model moves it along its slot
-until its tip touches the ring, which also undoes the misplaced vanes of the 2026-12-08 file. The rotor turns
-counterclockwise seen from the front, so the −X port is the inlet, as [Q34](open-questions.md) assumes. WEG's motor
-([D35](decisions.md), [references.md](references.md#vendor-cad)) replaces the team's placeholder block, seated on the
-adapter as in the [motor fit](#fit-on-the-teams-adapter). It is one solid, so its shaft and key stay still while the
-outer hub turns. [figures/pump_running.gif](figures/pump_running.gif) shows one turn of the 2026-12-08 snapshot at
-1/180 of real speed, with the front cover, its O-ring and the front end plate left off.
+keys, inner magnet hub and its nut and washer turn as one. The outer hub follows them through the coupling, with slip
+ignored. Each vane slides in its slot so its tip stays on the ring: wherever the STEP draws a vane, the model moves it
+along its slot until its tip touches the ring, which also undoes the misplaced vanes of the 2026-12-08 and 2026-12-09
+files. The rotor turns counterclockwise seen from the front, so the −X port is the inlet, as
+[Q34](open-questions.md) assumes. WEG's motor ([D35](decisions.md), [references.md](references.md#vendor-cad))
+replaces the team's placeholder block, seated on the adapter as in the [motor fit](#fit-on-the-teams-adapter). It is
+one solid, so its shaft and key stay still while the outer hub turns. The inner magnet hub gets the keyway it lacks
+(point 2): a keyway is cut right through it, as wide as the 1/8 in key and as deep as its top, so the key fills it with
+no gap, and its bore is kept at 0.500 in, line to line with the shaft. ANSI B17.1 hub keyways allow some clearance
+over the key (check). The hub as received stays in the STEP.
+[figures/pump_running.gif](figures/pump_running.gif) shows one turn of the 2026-12-09 snapshot at 1/180 of real speed,
+with the front cover, its O-ring and the front end plate left off.
 
-text-to-cad's interference check, run on the 2026-12-08 snapshot with WEG's motor, as built and at six points in the
-turn, finds no moving part sharing volume with another. No vane cuts into the ring or the rotor, and the shaft, rotor
-and hubs clear the bushings, end plates and can. 23 fixed overlaps remain, the same at every point: the 22 in the
-table above that don't involve the vanes, and the motor's shaft key in the outer hub's plain bore (the missing
-keyway). The check treats every part as rigid and exact: it says nothing about bushing running clearance, deflection
-or thermal growth.
+text-to-cad's interference check, run on the 2026-12-09 snapshot with WEG's motor and the refitted inner hub, as built
+and at six points in the turn (`cad model interference <id> --pose running@0.5` and so on to `running@3.0`), finds no
+moving part sharing volume with another. No vane cuts into the ring or the rotor, the shaft, rotor, hubs, nut and
+washer clear the bushings, end plates and can, and the hub shares no volume with the shaft or its key. 28 fixed
+overlaps remain, the same at every point: the 27 in the table above that don't involve the vanes or the inner hub,
+with WEG's motor in place of the block (its spigot in the drafted pilot, point 1, and the four motor screws in its
+tapped holes), and the motor's shaft key in the outer hub's plain bore (the missing keyway). On 2026-12-08 there
+were 23: the two pin press fits have gone, and the pilot, the four motor screws, the nut and the washer are new. A
+keyway deliberately cut 90° away from the key stops the model's build, so its own check works. The check treats
+every part as rigid and exact: it says nothing about bushing running clearance, deflection or thermal growth.
 
 ### What it means
 
-New on 2026-12-08:
+New on 2026-12-09:
 
-1. **The castings are drawn for the mould, and each parts at the face it bolts to.** Every as-cast wall of the housing
-   draws towards the rear: the body at 6°, the port bosses' sides at 3°, and the rear flange and its ears at 2°. So
-   the housing's pattern parts at its rear face (Y 2.04), the face the adapter bolts to. The adapter's outside draws
-   the other way, its body at 6° and its ears at 3°, so it parts at its front face, the same joint. Both parting
-   lines sit on faces that are machined flat anyway, so the flash comes off with the facing cut. The front cover's
-   only as-cast wall, its flange rim, has 2° and parts at the flange's rear face; its spigot is machined all over.
-   Every wall without draft is a machined bore, hole or port face, apart from two gallery end walls (below). The
-   draft meets the tracker's rule of 2° outside and 3° in pockets everywhere. The housing body's 6° is three times
-   that minimum and adds iron at the rear; the housing has grown 27%, from 68.2 to 86.9 in³, with the ears and
-   drafted body (check with the team why 6°).
-2. **The cores, rounds and bore edge fall short of the tracker's rules in places.**
-   - The housing's side galleries draw towards the front at 6°: they come from its core, as the route says. Two of
-     the four gallery end walls, at the bottom, have no draft, where the two at the top have 6° (check whether the
-     core box needs it).
-   - The adapter's inside and its four side windows draw towards the rear, against its outside, so they come from a
-     core too, as the tracker's "cored side windows" says.
-   - Every casting round is R0.1: 59 on the housing, 57 on the adapter and 1 on the cover. The tracker asks for
-     R0.12 at least. The adapter's windows have R0.5 corners; the housing's R0.005 rounds are edge breaks on the
-     machined port faces.
-   - The housing's Ø4.375 bore has no lead-in chamfer at its front edge, so the cover O-ring meets a sharp edge as
-     the cover goes in. The tracker asks for 15–20°.
-   - A STEP of the finished part can't show machining stock, gates, risers or core prints. Those go on the casting
-     drawing.
-3. **The cover O-ring is in, but half out of its groove.** The groove matches the tracker: root Ø4.155, 0.188 wide.
-   Against the Ø4.375 bore that gives a 0.110 gland depth, 20.9% squeeze, 1.1% stretch and 73% groove fill, which
-   look normal for a static radial seal (check against the Parker O-Ring Handbook, ORD 5700, which the tracker
-   cites). But the O-ring is mated with its centre on the groove's front edge (Y −1.640), 0.094 forward of the
-   groove's centre. Half of it sits inside the cover's spigot (0.110 in³ shared), so the STEP can't pass an
-   interference check. It needs mating to the groove's centre. The gap it seals across, spigot to bore, is 0.0010
-   on the radius at nominal size. That is the extrusion gap, and the tracker already plans stacks for the squeeze and
-   this gap ([tolerance analysis](manufacturing.md#tolerance-analysis)).
-4. **The vanes are drawn out of place.** The vanes and slots are unchanged, and each vane lines up with its slot.
-   But four reach 1.005 from the axis, past the bottom of their slot-root holes (1.130 − 0.188 / 2 = 1.036), so
-   they cut into the rotor. Two reach into the ring, up to 1.696 from the axis where the bore is at 1.580. In
-   Onshape, each vane's slide needs a limit, or its tip mated to the ring. In the running model, which places every
-   vane on the ring, nothing clashes.
-5. **The pump hangs lower.** The housing's and adapter's bottom ears reach 4.514 below the shaft axis, 1.013 below
-   WEG's motor feet ([motor fit](#fit-on-the-teams-adapter)). It was 0.374 with the round flange. A spacer under
-   the motor feet now has to be over 1 in, or the pump needs a foot of its own ([Q15](open-questions.md)).
-6. **The side screw heads sit on a round, and may be hard to reach.** The housing-to-adapter screws are on an 8.200
-   circle, 4.100 from the axis. The two beside the ports sit 0.0016 into the housing, on the round between the port
-   boss and the flange, so they don't seat flat; a spot face there fixes it. They are also outboard of the port faces
-   (3.550 from the axis) and in line with the ports from the front, so a fitting in the port may stop a hex key
-   reaching them (check with the fitting sizes).
-7. **The adapter now takes the housing screws through its ears.** Each 3/8-16 screw has 0.500 of thread in a tapped
-   hole drilled right through the 0.500 ear, so the tip stands out behind it. That is 1.33 times the screw
-   diameter, less than the 0.600 in the 2026-12-03 flange and short of the 1.5 times often used for cast iron
-   (check against the team's fastener calculation). The four motor screws aren't drawn.
-8. **The ring dowels are now loose in every part.** The two 3/16 × 1.5 pins that line up the ring and end plates have
-   0.0004 clearance in the ring and both plates, where they had 0.0002 interference in all three. The cartridge then
-   comes apart by hand for remanufacture, but a pin can fall out when it does, and the ring can shift on the plates
-   by up to the clearance, small next to the 0.003 rotor-to-ring gap at the top. Stack S3 has these dowels in its
-   loop, so it needs rerunning with the clearance ([tolerance analysis](manufacturing.md#tolerance-analysis)). A
-   press fit in one part, usually the plate, keeps the pins with it (check with the team which they intend). The
-   anti-rotation pin is still drawn as a press fit in both the housing and the rear end plate, where the tracker has
-   a clearance hole in the plate ([serviceability.md](serviceability.md)).
-9. **The housing ports have lost their spot faces.** The bores are the same, 1.547 and 1.234 (the tap drills for
-   SAE −20 and −16 straight-thread O-ring ports, check), and now 1.264 and 1.217 long. Each boss face is 2.400 or
-   2.050 wide, wider than the old spot faces of 2.300 and 1.950, so the whole boss face can be the port's machined
-   seal face if it's faced to the port's finish (check against SAE J1926-1, [Q14](open-questions.md)). The boss
-   faces now stop at Y 1.27, 0.37 short of the flange, where they ran back to it before.
-10. **The shaft has its shoulder.** It steps from Ø0.625 to Ø0.500 at Y 2.20, where the inner magnet hub starts,
-    so the hub has something to sit against ([Q35](open-questions.md)). The nut and washer that would clamp it there
-    aren't drawn yet. The team's Goodman check on the shaft is to be redone when a diameter or fillet changes
+1. **The motor no longer fits the adapter.** The adapter's pilot bore, which centres the motor by its spigot, now has
+   6° of draft like the cast walls: Ø4.4812 at the bottom of the 0.410 deep bore, narrowing to Ø4.3949 at the motor
+   face. The motor's Ø4.500 spigot goes 0.150 into it, so the two overlap by up to 0.105 on the diameter (0.094 in³
+   with the team's block, 0.0949 in³ with WEG's motor in the [motor fit](#fit-on-the-teams-adapter)). As drawn, the
+   motor can't be pushed on. The pilot is a machined fit, 4.505/4.503 in the process plan
+   ([manufacturing.md](manufacturing.md#other-made-parts)), so it needs a straight bore with no draft; only the
+   as-cast walls take draft. On 2026-12-08 it was a plain Ø4.500 bore.
+2. **The inner hub now sits on the shaft, but still has no keyway.** Its bore is 0.500, line to line on the shaft's
+   0.500 step, where it was 0.700 and 0.100 loose all round (found 2026-12-08). That is half the fix. The keyway isn't
+   cut, and the 1/8 in hub key stands 0.0625 above the shaft, so with the bore closed the key now runs 0.0625 into the
+   hub (0.0079 in³ shared) instead of stopping 0.0375 short of it. Either way nothing carries the coupling's torque to
+   the shaft. The hub needs a 1/8 in keyway right through, as the [running model](#running-motion) draws it. The hub
+   is bought with the coupling ([bom.md](bom.md)), so the bore and keyway go on the order. The fit isn't set yet,
+   and the keyway depth is to be checked against ANSI B17.1.
+3. **The hub nut and washer are drawn.** A 3/8-24 hex jam nut on a 3/8 Type A narrow washer holds the hub's rear end,
+   from Y 3.450 to 3.742: the stack the [BOM](bom.md#hub-nut-and-washer) chose. 0.088 of thread is left past the nut,
+   and the nut is 0.268 from the inside of the can's end. The nut shares volume with the shaft only because the thread
+   isn't drawn. Two details to check with the team:
+   - The hub's rear end is flush with the end of its Ø0.500 step (0.000 proud). If the hub comes out even a little
+     shorter than the step, the nut clamps the end of the step, not the hub, and the hub can slide along the shaft by
+     the difference. A step a few thousandths shorter than the hub makes sure the nut clamps the hub against the
+     shoulder at Y 2.20 ([Q35](open-questions.md)).
+   - The washer's 0.406 bore is smaller than the fillet at the root of the thread, which starts 0.217 from the axis,
+     so the washer rests on the fillet (from Y 3.450 to 3.454) and not quite flat on the hub. A washer chamfered on
+     its bore, a smaller fillet or a thread relief fixes it.
+
+   How the nut is locked, and its torque, are still open ([Q21](open-questions.md), [Q35](open-questions.md)).
+4. **The motor screws are drawn.** Four 3/8-16 × 1 screws go through the adapter's 0.406 holes on the 5.875 circle.
+   On WEG's motor they reach 0.500 into its 0.866 deep holes, 1.33 times the screw diameter: the length the BOM picked
+   ([bom.md](bom.md#motor-screw-length)).
+5. **The anti-rotation pin is now loose in both its holes.** The holes in the housing and the rear end plate went from
+   0.1873 to 0.1950, so the 0.1877 pin has 0.0073 clearance in each, where it was a 0.0004 press fit in both. The
+   tracker has a clearance hole in the plate, so that end is now as planned, but the housing end should still hold
+   the pin. As drawn, the pin can drop out when the cartridge comes out, and the cartridge can turn on it by both
+   clearances. A press fit in the housing and a close clearance in the plate gives what the tracker asks (check with
+   the team, [serviceability.md](serviceability.md)). The plate's Ø0.1950 is the clearance hole of the team's tolerance
+   workbook, so the stack S6 failure found on the 2026-12-08 CAD, where the plate's hole was a press fit, no longer
+   applies as drawn. The workbook has no clearance in the housing, though, so S6 and its clocking play are still to be
+   rerun with the pin loose there ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
+6. **The cover screws sit in counterbores.** Each of the six cover screw holes has a Ø0.531 counterbore, 0.100 deep,
+   and the low-head screws sit 0.100 deeper. They now have 0.590 of thread in the housing's 0.650 tapped holes, where
+   they had 0.490, which raises their strip margin from 1.95 to 2.35 ([bom.md](bom.md#screw-torques)).
+7. **The adapter's core is reshaped.** The adapter is 45.655 in³, up from 43.037. Its inside, which comes from a core,
+   is now widest at Y 3.14, 1.10 behind the housing joint, and draws both ways from there at 6°: to the front ahead of
+   it and to the rear behind it. On 2026-12-08 it narrowed all the way from the housing joint to the rear. So the
+   bore at the joint is narrower than before, the face that bolts to the housing has more iron round it, and the core
+   box has to split at Y 3.14 (check with the team). The outside and the ears still draw to the front and part at
+   the housing joint, and the four side windows still draw to the rear. The adapter has 49 R0.1 rounds, where it had
+   57; the R0.5 window corners stay.
+8. **Every as-cast wall of the housing now has draft.** The two gallery end walls at the bottom, which had none, now
+   draw to the front at 6° like the two at the top. Nine more R0.1 rounds are on the front edges of the bolt ears, 68
+   in all, still under the tracker's R0.12. The housing is 87.026 in³, up from 86.897.
+
+Carried over from 2026-12-08 and before, updated where the new file changes them:
+
+9. **The castings are drawn for the mould, and each parts at the face it bolts to.** Every as-cast wall of the housing
+   draws towards the rear: the body at 6°, the port bosses' sides at 3°, and the rear flange and its ears at 2°. So the
+   housing's pattern parts at its rear face (Y 2.04), the face the adapter bolts to. The adapter's outside draws the
+   other way, its body at 6° and its ears at 3°, so it parts at its front face, the same joint. Both parting lines sit
+   on faces that are machined flat anyway, so the flash comes off with the facing cut. The front cover's only as-cast
+   wall, its flange rim, has 2° and parts at the flange's rear face; its spigot is machined all over. Every wall without
+   draft is a machined bore, hole or port face, but one machined bore has draft it shouldn't: the adapter's pilot
+   (point 1). The draft meets the tracker's rule of 2° outside and 3° in pockets everywhere. The housing body's 6° is
+   three times that minimum and adds iron at the rear; the housing has grown from 68.2 in³ on 2026-12-03 to 87.0 in³,
+   with the ears and drafted body (check with the team why 6°).
+10. **The cores, rounds and bore edge fall short of the tracker's rules in places.**
+    - The housing's side galleries draw towards the front at 6°: they come from its core, as the route says. All four
+      gallery end walls now have 6°; on 2026-12-08 the two at the bottom had none (point 8).
+    - The adapter's inside and its four side windows don't draw with its outside, so they come from a core too, as the
+      tracker's "cored side windows" says. The inside now draws both ways from Y 3.14 (point 7).
+    - Every casting round is R0.1: 68 on the housing, 49 on the adapter and 1 on the cover. The tracker asks for R0.12
+      at least. The adapter's windows have R0.5 corners; the housing's R0.005 rounds are edge breaks on the machined
+      port faces.
+    - The housing's Ø4.375 bore has no lead-in chamfer at its front edge, so the cover O-ring meets a sharp edge as the
+      cover goes in. The tracker asks for 15–20°.
+    - A STEP of the finished part can't show machining stock, gates, risers or core prints. Those go on the casting
+      drawing.
+11. **The cover O-ring is in, but half out of its groove.** The groove matches the tracker: root Ø4.155, 0.188 wide.
+    Against the Ø4.375 bore that gives a 0.110 gland depth, 20.9% squeeze, 1.1% stretch and 73% groove fill, which look
+    normal for a static radial seal (check against the Parker O-Ring Handbook, ORD 5700, which the tracker cites). But
+    the O-ring is mated with its centre on the groove's front edge (Y −1.640), 0.094 forward of the groove's centre.
+    Half of it sits inside the cover's spigot (0.110 in³ shared), so the STEP can't pass an interference check. It needs
+    mating to the groove's centre. The gap it seals across, spigot to bore, is 0.0010 on the radius at nominal size.
+    That is the extrusion gap, and the tracker already plans stacks for the squeeze and this gap ([tolerance
+    analysis](manufacturing.md#tolerance-analysis)).
+12. **The vanes are drawn out of place.** The vanes and slots are unchanged, and each vane lines up with its slot. But
+    four reach 1.005 from the axis, past the bottom of their slot-root holes (1.130 − 0.188 / 2 = 1.036), so they cut
+    into the rotor. Two reach into the ring, up to 1.696 from the axis where the bore is at 1.580. In Onshape, each
+    vane's slide needs a limit, or its tip mated to the ring. In the running model, which places every vane on the ring,
+    nothing clashes.
+13. **The pump hangs lower.** The housing's and adapter's bottom ears reach 4.514 below the shaft axis, 1.013 below
+    WEG's motor feet ([motor fit](#fit-on-the-teams-adapter)). It was 0.374 with the round flange. A spacer under the
+    motor feet now has to be over 1 in, or the pump needs a foot of its own ([Q15](open-questions.md)).
+14. **The side screw heads sit on a round, and may be hard to reach.** The housing-to-adapter screws are on an 8.200
+    circle, 4.100 from the axis. The two beside the ports sit 0.0016 into the housing, on the round between the port
+    boss and the flange, so they don't seat flat; a spot face there fixes it. They are also outboard of the port faces
+    (3.550 from the axis) and in line with the ports from the front, so a fitting in the port may stop a hex key
+    reaching them (check with the fitting sizes).
+15. **The adapter now takes the housing screws through its ears.** Each 3/8-16 screw has 0.500 of thread in a tapped
+    hole drilled right through the 0.500 ear, so the tip stands out behind it. That is 1.33 times the screw diameter,
+    less than the 0.600 in the 2026-12-03 flange and short of the 1.5 times often used for cast iron (check against the
+    team's fastener calculation). The strip check in the [BOM](bom.md#screw-torques) passes it, at 1.17.
+16. **The ring dowels are now loose in every part.** The two 3/16 × 1.5 pins that line up the ring and end plates have
+    0.0004 clearance in the ring and both plates, where they had 0.0002 interference in all three. The cartridge then
+    comes apart by hand for remanufacture, but a pin can fall out when it does, and the ring can shift on the plates by
+    up to the clearance, small next to the 0.003 rotor-to-ring gap at the top. The team's stack S3 already has this
+    clearance in the ring and the front plate, but not the rear plate; with all three it still passes, with 0.00100
+    left in the worst case ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad), 2026-12-10). A
+    press fit in one part, usually the plate, keeps the pins with it (check with the team which they intend). The
+    anti-rotation pin is now loose too (point 5).
+17. **The housing ports have lost their spot faces.** The bores are the same, 1.547 and 1.234 (the tap drills for SAE
+    −20 and −16 straight-thread O-ring ports, check), and now 1.264 and 1.217 long. Each boss face is 2.400 or 2.050
+    wide, wider than the old spot faces of 2.300 and 1.950, so the whole boss face can be the port's machined seal face
+    if it's faced to the port's finish (check against SAE J1926-1, [Q14](open-questions.md)). The boss faces now stop at
+    Y 1.27, 0.37 short of the flange, where they ran back to it before.
+18. **The shaft has its shoulder.** It steps from Ø0.625 to Ø0.500 at Y 2.20, where the inner magnet hub starts, so the
+    hub has something to sit against ([Q35](open-questions.md)). The nut and washer that clamp it there are now drawn
+    (point 3). The team's Goodman check on the shaft is to be redone when a diameter or fillet changes
     ([fatigue](#fatigue)), and this is one.
-11. **The end plates have no draft now.** Their chosen route is continuous-cast bar
-    ([process routes](manufacturing.md#process-routes)), so that is right. The ports, lands and grooves at the
-    sealing face are unchanged.
-
-Unchanged since 2026-12-03:
-
-12. **The size is locked, and it is bigger than the smallest practical pump.** The CAD is a single-lobe pump: a
-    round ring offset by e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per turn, 11.75 GPM at
-    3600 RPM or 11.26 GPM at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap,
-    and [D10](decisions.md) asked for the smallest practical pump, but the team has locked the physical design at
-    this size ([D45](decisions.md), [Q33](open-questions.md#answered)).
-13. **The side gaps are close to the model's reference.** They are 0.0006 in per side at the rotor and 0.0007 in at
-    the vane ends, against 0.0005 in in the model. With the switching feed the model passes up to about 0.001 in at
-    its reference size, but it hasn't been run at the CAD's size yet. Holding 0.0006 in still means ground or lapped
-    faces ([Q31](open-questions.md)).
-14. **The lands are plain, with no relief notches.** Each end plate has two 130° kidney ports with a 50° land between
+19. **The end plates have no draft now.** Their chosen route is continuous-cast bar ([process
+    routes](manufacturing.md#process-routes)), so that is right. The ports, lands and grooves at the sealing face are
+    unchanged.
+20. **The size is locked, and it is bigger than the smallest practical pump.** The CAD is a single-lobe pump: a round
+    ring offset by e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per turn, 11.75 GPM at 3600 RPM
+    or 11.26 GPM at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap, and
+    [D10](decisions.md) asked for the smallest practical pump, but the team has locked the physical design at this size
+    ([D45](decisions.md), [Q33](open-questions.md#answered)).
+21. **The side gaps are close to the model's reference.** They are 0.0006 in per side at the rotor and 0.0007 in at the
+    vane ends, against 0.0005 in in the model. With the switching feed the model passes up to about 0.001 in at its
+    reference size, but it hasn't been run at the CAD's size yet. Holding 0.0006 in still means ground or lapped faces
+    ([Q31](open-questions.md)).
+22. **The lands are plain, with no relief notches.** Each end plate has two 130° kidney ports with a 50° land between
     them. A pocket between two vanes opens over at most 47.2° (one 51.4° vane pitch less a vane's thickness), so no
-    pocket ever opens to both ports at once, and it is closed off for 2.8° as it crosses a land. A pocket opens to
-    the next port all at once, not gradually through a notch, so its pressure can jump ([Q36](open-questions.md)).
-    Plain edges with a short closed stretch are what the vane-pocket model assumes (1°), so it can be run at this
-    land.
-15. **The under-vane groove switches with the ports.** Each end plate's groove is split into a 230° arc on the +X
-    side, which runs under both sealing lands, and a 110° arc on the −X side. Each arc is joined to the port on its
-    side by a shallow notch. If +X is the outlet, every vane crossing a sealing land has outlet pressure under it,
-    which is the change the model suggested ([Q30](open-questions.md)). The file doesn't say which port is the inlet
-    or which way the rotor turns ([Q34](open-questions.md)).
-16. **The vanes differ from the model's.** The CAD has 7 vanes, 0.1248 in thick and 0.400 in tall, with a 0.25 in tip
+    pocket ever opens to both ports at once, and it is closed off for 2.8° as it crosses a land. A pocket opens to the
+    next port all at once, not gradually through a notch, so its pressure can jump ([Q36](open-questions.md)). Plain
+    edges with a short closed stretch are what the vane-pocket model assumes (1°), so it can be run at this land.
+23. **The under-vane groove switches with the ports.** Each end plate's groove is split into a 230° arc on the +X side,
+    which runs under both sealing lands, and a 110° arc on the −X side. Each arc is joined to the port on its side by a
+    shallow notch. If +X is the outlet, every vane crossing a sealing land has outlet pressure under it, which is the
+    change the model suggested ([Q30](open-questions.md)). The file doesn't say which port is the inlet or which way the
+    rotor turns ([Q34](open-questions.md)).
+24. **The vanes differ from the model's.** The CAD has 7 vanes, 0.1248 in thick and 0.400 in tall, with a 0.25 in tip
     radius. The model's reference has 8, and `displacement.py` uses 0.10 in as a placeholder thickness. The slots are
     0.1252 in, so the vane-to-slot clearance is 0.0004 in, a little under the model's 0.0005 in. At full protrusion,
     0.257 in of each vane (64%) is still in its slot.
-17. **The bearings are sleeves, and the coupling hangs outboard.** Two flanged sleeve bushings in the end plates carry
-    a 0.625 in shaft with 0.0015 in diametral clearance. Their centres are 1.580 in apart, and the inner magnet hub's
-    centre is 2.035 in beyond the rear bushing. This is the sleeve option of [D16](decisions.md), and these lengths
-    go into step 5 of the [order of work](#order-of-work).
-18. **The containment can's flat end is far too thin.** The end is 0.040 in thick, the same as the wall. The tube is
-    fine at 300 psig (9,300 psi hoop stress). The flat end isn't: the hand formulas give 209,306 psi at the edge if
-    it's held fixed and 345,355 psi at the centre if it's simply supported, about 7 and 11.5 times the yield of
-    annealed 316 stainless. A flat end needs 0.106–0.136 in just to reach yield, before any safety factor. A
-    hemispherical end of the same 0.040 in would see 4,650 psi. There is 0.560 in of room between the inner hub and
-    the can end, so a thicker flat end can grow inwards. A domed end bulges outwards, where there is only 0.100 in
-    before the outer hub. The team now buys the can with the coupling, rated for at least 300 psig
-    ([Q28](open-questions.md)), so the drawn can stands in until the maker's drawing comes.
-19. **The coupling can't be checked yet.** The hubs are plain solids with no magnets drawn. The radial gap from the
+25. **The bearings are sleeves, and the coupling hangs outboard.** Two flanged sleeve bushings in the end plates carry a
+    0.625 in shaft with 0.0015 in diametral clearance. Their centres are 1.580 in apart, and the inner magnet hub's
+    centre is 2.035 in beyond the rear bushing. This is the sleeve option of [D16](decisions.md), and these lengths go
+    into step 5 of the [order of work](#order-of-work).
+26. **The containment can's flat end is far too thin.** The end is 0.040 in thick, the same as the wall. The tube is
+    fine at 300 psig (9,300 psi hoop stress). The flat end isn't: the hand formulas give 209,306 psi at the edge if it's
+    held fixed and 345,355 psi at the centre if it's simply supported, about 7 and 11.5 times the yield of annealed 316
+    stainless. A flat end needs 0.106–0.136 in just to reach yield, before any safety factor. A hemispherical end of the
+    same 0.040 in would see 4,650 psi. There is 0.560 in of room between the inner hub and the can end, so a thicker
+    flat end can grow inwards. A domed end bulges outwards, where there is only 0.100 in before the outer hub. The team
+    now buys the can with the coupling, rated for at least 300 psig ([Q28](open-questions.md)), so the drawn can stands
+    in until the maker's drawing comes.
+27. **The coupling can't be checked yet.** The hubs are plain solids with no magnets drawn. The radial gap from the
     inner hub to the outer hub's bore is 0.250 in (0.070 in inside the can and 0.140 in outside it), and the hubs
     overlap axially for 1.150 in. Torque comes in step 6.
-20. **The motor is a NEMA 56C face motor.** The adapter has a 4.500 in pilot and a 5.875 in bolt circle, and the motor
-    shaft is 0.625 in, matching NEMA 56C (check). That is the standard motor of [D33](decisions.md).
-21. **The can space drains to both sides.** Two 0.125 in holes run from the space behind the rear end plate to the side
-    passages, one on each side. With one side at outlet pressure, liquid flows from the outlet through the can space
-    to the inlet. That cools the can and bushings but costs volumetric efficiency; the model treats the space as a
-    dead end ([Q32](open-questions.md)). The [CFD](#cfd-port-passages) puts this loop at 2.05 GPM, 17.5% of the
-    swept flow, at 150 °F.
-22. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its
-    effect isn't modelled.
+28. **The motor is a NEMA 56C face motor.** The adapter has a 5.875 in bolt circle and the motor shaft is 0.625 in,
+    matching NEMA 56C (check). That is the standard motor of [D33](decisions.md). The adapter's pilot was 4.500 in on
+    2026-12-08, the NEMA size, but is now drafted under it (point 1).
+29. **The can space drains to both sides.** Two 0.125 in holes run from the space behind the rear end plate to the side
+    passages, one on each side. With one side at outlet pressure, liquid flows from the outlet through the can space to
+    the inlet. That cools the can and bushings but costs volumetric efficiency; the model treats the space as a dead end
+    ([Q32](open-questions.md)). The [CFD](#cfd-port-passages), run on the 2026-12-08 file, puts this loop at 2.05 GPM,
+    17.5% of the swept flow, at 150 °F. The holes are the same in the 2026-12-09 file.
+30. **The rotor clears the ring by 0.003 in at the top.** The model and `displacement.py` assume they touch. Its effect
+    isn't modelled.
 
 ### Known issues in the locked design
 
-The team locked the physical design at this snapshot on 2026-12-08 ([D45](decisions.md)), so the model isn't being
-changed for these. They are listed so the analysis, the report and any later revision account for them.
+The team locked the physical design on 2026-12-08 ([D45](decisions.md)) and revised it on 2026-12-09, fixing some of
+the issues found on 2026-12-08 and adding new ones. These are what the 2026-12-09 file still has. They are listed so
+the analysis, the report and any later revision account for them.
 
 In the parts:
 
-- **Casting rounds** are R0.1 everywhere, under the tracker's R0.12 minimum (point 2).
-- **No lead-in chamfer** at the front of the housing's Ø4.375 bore, where the cover O-ring goes in (point 2).
+- **Motor pilot:** the adapter's pilot bore is drafted 6°, under the motor's Ø4.500 spigot, so the motor can't go on
+  as drawn. It should be a straight machined bore (point 1). New on 2026-12-09.
+- **Inner hub:** its bore now fits the shaft, but it has no keyway, so the hub key runs into it and nothing drives
+  it. It needs a 1/8 in keyway (point 2).
+- **Hub nut:** the hub is flush with the end of its shaft step, so the nut may clamp the step instead of the hub, and
+  the washer's bore rests on the thread's root fillet (point 3). New on 2026-12-09.
+- **Pins:** the anti-rotation pin is loose in both its holes, where the housing should hold it, and stack S6 is still
+  to be rerun with it loose in the housing (point 5). The ring dowels are loose in every part (point 16).
+- **Casting rounds** are R0.1 everywhere, under the tracker's R0.12 minimum (point 10).
+- **No lead-in chamfer** at the front of the housing's Ø4.375 bore, where the cover O-ring goes in (point 10).
 - **No can O-ring**, and no face groove for one in the housing or the can.
-- **The two side screw heads** sit on the boss round, and a port fitting may block a hex key (point 6).
-- **Mounting:** the bottom ears hang 1.013 below the motor feet (point 5).
-- **Pins:** the ring dowels are loose in every part, and the anti-rotation pin is a press fit in the rear end plate
-  where the tracker has a clearance hole (point 8).
+- **The two side screw heads** sit on the boss round, and a port fitting may block a hex key (point 14).
+- **Mounting:** the bottom ears hang 1.013 below the motor feet (point 13).
+- **Can centring:** the drawn can has no register, so it can float 0.0155 on its screws. Stack S8 still passes with
+  it, but it takes 22% of the 0.070 gap between the inner magnet hub and the can, which no stack checks
+  ([tolerance analysis](manufacturing.md#checked-against-the-locked-cad)).
 - **Outer hub:** its bore has no keyway for the motor's 3/16 in key ([motor fit](#fit-on-the-teams-adapter)).
-- **The can's flat end** is far too thin for 300 psig; the drawn can stands in for the bought one (point 18).
+- **The can's flat end** is far too thin for 300 psig; the drawn can stands in for the bought one (point 26).
 - **The can-space holes** join the outlet to the inlet: 2.05 GPM, 17.5% of the swept flow, goes round at 150 °F,
   so the pump delivers at most 82.5% of its swept volume, under the 85% of [D34](decisions.md), before any leakage
-  past the vanes (point 21, [CFD](#cfd-port-passages)).
+  past the vanes (point 29, [CFD](#cfd-port-passages)).
 
 Only in how the model is drawn, with no part changed:
 
-- **The cover O-ring** is mated half out of its groove (point 3).
-- **The vanes** are drawn in and out of their slots (point 4).
-- **Not drawn:** the hub nut and washer, the magnets, the motor screws, and WEG's motor in place of the placeholder
-  block ([cad/vendor/](../cad/vendor/), [D35](decisions.md)). The BOM lists the nut, washer and motor screws all the
-  same; the shaft's thread takes a jam nut but not a full-height one ([bom.md](bom.md#rows-not-in-the-cad)).
+- **The cover O-ring** is mated half out of its groove (point 11).
+- **The vanes** are drawn in and out of their slots (point 12).
+- **Not drawn:** the magnets, the can O-ring, the shaft and nut threads, and WEG's motor in place of the placeholder
+  block ([cad/vendor/](../cad/vendor/), [D35](decisions.md)).
 - **No material** is assigned to any part in the file; they are chosen in [D37](decisions.md)–[D44](decisions.md).
+
+Fixed on 2026-12-09: the hub bore (0.700 on a 0.500 step), the missing hub nut, washer and motor screws, and the two
+bottom gallery walls of the housing with no draft.
 
 ### How it was checked
 
@@ -783,14 +869,20 @@ Only in how the model is drawn, with no part changed:
   300 × 1.240 / 0.040 = 9,300 psi; flat end with a fixed edge 3 × 300 × 1.220² / (4 × 0.040²) = 209,306 psi. O-ring
   gland: depth (4.375 − 4.155) / 2 = 0.110 in; squeeze 1 − 0.110 / 0.139 = 20.9%; stretch 4.155 / 4.109 − 1 = 1.1%;
   fill π × 0.0695² / (0.188 × 0.110) = 73%; groove centre (−1.640 − 1.452) / 2 = −1.546, so the O-ring at −1.640 is
-  0.094 forward of it. All match the script. `displacement.py` takes the ring as D_r + 2e = 3.240 in rather than the
-  CAD's 3.246 in, so its swept volume is very slightly low.
+  0.094 forward of it. Adapter pilot: 4.4812 − 2 × 0.410 × tan 6° = 4.3950 at the motor face, and 4.3949 − 4.500 =
+  −0.1051 on the spigot. Hub nut: 3.830 − 3.742 = 0.088 of thread past it, and 4.010 − 3.742 = 0.268 to the inside
+  of the can's end (at Y 4.010, [bom.md](bom.md#hub-nut-and-washer)). All match the script. `displacement.py` takes
+  the ring as D_r + 2e = 3.240 in rather than the CAD's 3.246 in, so its swept volume is very slightly low.
+- **On the older file:** the pilot and hub rows added for 2026-12-09 give, on the 2026-12-08 file, a Ø4.500 pilot
+  with no draft and no clearance on the spigot, and "not drawn" for the nut, as that file has. Every other row of
+  that run matches the 2026-12-08 tables.
 - **Planted faults:** the cast-part checks were run on a test solid with a known 4° wall and a 15° × 0.060 in
   lead-in chamfer, and found both. On the 2026-12-03 file they find no draft, as expected of turned shapes.
 - **With a second STEP reader:** text-to-cad's interference check of the running model found the same fixed
-  overlapping pairs as the table above, apart from the vanes, which the model places on the ring, and the motor
-  ([running motion](#running-motion)). Both use the OpenCascade kernel, so this checks the script's logic, not the
-  kernel.
+  overlapping pairs as the table above, apart from the vanes, which the model places on the ring, the inner hub,
+  which it refits, and the motor ([running motion](#running-motion)). WEG's motor shares 0.0949 in³ with the
+  adapter's pilot, close to the 0.094 in³ of the team's block. Both use the OpenCascade kernel, so this checks the
+  script's logic, not the kernel.
 - **Built into the script:** it stops with an error if the rotor isn't 3.1 in, if the end plates don't close the ring
   faces, if the ports don't follow the ring bore, if the two end plates are ported or drafted differently, or if a
   dowel sits differently in the same part.
@@ -814,16 +906,22 @@ Step 9 of the [order of work](#order-of-work), and the port pressure drop of ste
 (`uv run calcs/cfd_ports.py`, about 30 minutes on 12 cores). It also draws two pictures and an animation, which are
 meant for the presentation.
 
-It meshes the latest model, not the STEP as received: the inner magnet hub is fitted to the shaft as the running model
-draws it ([cad/models/inner_hub.py](../cad/models/inner_hub.py)). The STEP draws the hub 0.100 in loose all round on
-the shaft, a ring of liquid under it. The first run, with that ring open, put 2.07 GPM (17.6%) round the can loop; the
+It meshes the 2026-12-08 STEP with the inner magnet hub fitted to the shaft, as the running model draws it
+([cad/models/inner_hub.py](../cad/models/inner_hub.py)). That STEP draws the hub 0.100 in loose all round on the
+shaft, a ring of liquid under it. The first run, with that ring open, put 2.07 GPM (17.6%) round the can loop; the
 rerun of 2026-12-08 with the hub fitted gives the numbers below. The ring hardly mattered.
+
+The CFD scripts keep reading the 2026-12-08 file, so their numbers can be reproduced. The 2026-12-09 revision
+([CAD check](#changes-since-the-2026-12-08-snapshot)) changes little that the liquid touches: it closes the hub bore
+as this model already does, adds the hub nut and washer at the far end of the can space, and drafts two end walls at
+the bottom of the housing's galleries. The pumping element, slots, drain holes and ports are the same. The results
+should stand for the 2026-12-09 file (not rerun, check).
 
 ### Model
 
 | Item | How it is modelled |
 |---|---|
-| Fluid region | Everything wetted inside the housing: both port bores, the C-shaped chamber cast round the cam ring on each side, the kidney slots through both end plates, and the can space with its two 0.125 in drilled holes ([CAD check](#cad-check) point 21) |
+| Fluid region | Everything wetted inside the housing: both port bores, the C-shaped chamber cast round the cam ring on each side, the kidney slots through both end plates, and the can space with its two 0.125 in drilled holes ([CAD check](#cad-check) point 29) |
 | Vane pockets | Not meshed. The ring bore is a solid plug. Its faces under the inlet slots draw the swept flow, 11.75 GPM at 3600 RPM, evenly out of the slots, and its faces under the outlet slots push the same flow in. No leakage past the vanes. |
 | System | 55 psig at the inlet pipe and 150 psig at the outlet pipe. The fittings aren't drawn, so each bore carries on as a straight pipe 5 in long. −X is the inlet, as [Q34](open-questions.md) assumes. |
 | Moving parts | The shaft, keys and inner magnet hub turn at 3600 RPM, counterclockwise seen from the front. The hub is fitted to the shaft, Ø0.500 in line to line and keyed, and meshed as one solid with the shaft and keys. |
@@ -1000,7 +1098,7 @@ the cost difference of the non-circular ring at 7,000/yr (see [manufacturing.md]
 ## Bearing trade study
 
 Decision [D16](decisions.md) is open. Liquid R-134a (0.11–0.29 cSt) gives almost no lubricating film, so the bearing
-choice largely sets wear life. The team's CAD of 2026-12-08 uses two flanged sleeve bushings
+choice largely sets wear life. The team's CAD of 2026-12-09 uses two flanged sleeve bushings
 ([CAD check](#cad-check)).
 
 | Factor | Product-lubricated sleeve (carbon-graphite or SiC) | Rolling-element (hybrid ceramic) |
@@ -1053,7 +1151,7 @@ housing closes the pressure boundary, so the pump has no shaft seal.
 | Magnets | Neodymium magnets lose strength when hot, so the grade is checked against the hottest liquid. The inner rotor's magnets are encapsulated so refrigerant and oil never touch them. |
 | Service | The motor changes on site without opening the refrigerant circuit ([serviceability.md](serviceability.md)). |
 
-The team's CAD of 2026-12-08 has a NEMA 56C face motor, a 0.040 in can with a flat end that is too thin for 300 psig
+The team's CAD of 2026-12-09 has a NEMA 56C face motor, a 0.040 in can with a flat end that is too thin for 300 psig
 (a stand-in for the bought can), and no magnets drawn yet ([CAD check](#cad-check)).
 
 The team's spec for the coupling vendor (tracker, 2026-12-03; team's figures, not reproduced): slip torque at least
@@ -1105,28 +1203,33 @@ What it means:
 #### Fit on the team's adapter
 
 WEG's STEP of the 00236ET3E56C-S ([references.md](references.md#vendor-cad)) is placed on the adapter of the team's
-CAD of 2026-12-08 in place of the placeholder block, by its pilot and mounting face, feet down. Measured by
+CAD of 2026-12-09 in place of the placeholder block, by its pilot and mounting face, feet down. Measured by
 [cad/models/motor_fit.py](../cad/models/motor_fit.py) (`cad run cad/models/motor_fit.py --check`), with an exact
 interference check of the whole assembly:
 
 | Item | Measure | Value |
 |---|---|---|
-| Motor against the adapter (pilot and face) | Shared volume | none |
+| Motor against the adapter (pilot and face) | Shared volume | 0.0949 in³ |
 | Motor's tapped holes (0.3125 in tap drill) | Count, circle, angles | 4 on 5.874 in, at 45°, 135°, 225°, 315° |
 | Adapter's clearance holes (0.406 in) | Count, circle, angles | 4 on 5.875 in, at 45°, 135°, 225°, 315° |
-| Adapter screws into the motor | Drawn; motor's drilled depth | none drawn; 0.866 in |
+| Adapter screws 3/8-16 × 1 into the motor | Thread engagement; drilled depth | 0.500 in (1.33 × diameter); 0.866 in |
 | Motor shaft beyond the mounting face | Length | 2.063 in |
 | Motor shaft in the outer hub's 0.625 in bore | Engaged length; tip to the bore's inner end | 1.813 in; 0.237 in |
 | Motor's shaft key against the outer hub | Shared volume; width × length | 0.0223 in³; 0.187 × 1.417 in |
 | Outer hub's end face to the motor (off the shaft) | Axial gap | 0.061 in |
 | Motor feet below the shaft axis | Depth | 3.501 in |
-| Lowest pump part (01 Housing) | Depth below the axis; below the feet | 4.514 in; 1.013 in |
+| Lowest pump part (13 Motor Adapter) | Depth below the axis; below the feet | 4.514 in; 1.013 in |
+
+The housing's and adapter's bottom ears reach the same depth ([CAD check](#cad-check), point 13); on 2026-12-08 the
+mesh found the housing's a hair lower, now the adapter's. On 2026-12-08 the motor shared no volume with the adapter
+and no motor screws were drawn; every other row is the same.
 
 What it means:
 
-1. **The motor bolts on as drawn.** The pilot seats in the adapter's recess and the four holes line up, with the
-   motor feet down. Nothing clashes between the motor and the adapter. The redrawn adapter of 2026-12-08 changes
-   none of this.
+1. **The motor doesn't seat as drawn.** The four holes line up, with the motor feet down, but WEG's Ø4.500 spigot
+   runs into the adapter's drafted pilot bore (0.0949 in³ shared), so the motor can't be pushed home against the
+   adapter's face. With a straight Ø4.500 pilot, as on 2026-12-08, nothing clashed ([CAD check](#cad-check), point
+   1).
 2. **The outer hub needs a keyway.** The motor's shaft carries a 3/16 in key, 1.42 in long. The hub's bore is plain,
    so the key runs through the hub wall. The hub needs a 3/16 in keyway and a set screw to hold it on the shaft.
 3. **The real shaft is 0.183 in longer than the placeholder's** (2.063 in against 1.880 in from the face, the NEMA
@@ -1134,10 +1237,11 @@ What it means:
 4. **The hub clears the motor by only 0.061 in.** Its end face sits that close to the motor's shaft seal boss. A
    small motor's shaft can float axially in its bearings by a few thousandths, so this works, but there is little
    room to move the hub toward the motor (check).
-5. **The motor screws are no longer drawn.** On 2026-12-03 four 3/8-16 × 1 screws reached 0.500 in into the motor's
+5. **The motor screws are drawn again.** As on 2026-12-03, four 3/8-16 × 1 screws reach 0.500 in into the motor's
    holes, drilled 0.866 in deep: 1.33 times the screw diameter, enough for steel and short of the 1.5 times often
    used for cast iron (check the motor's end bell material and thread depth). The team's fastener calculation flags
-   the same joint and needs the motor drawing to clear it (tracker, 2026-12-03).
+   the same joint and needs the motor drawing to clear it (tracker, 2026-12-03). The BOM's strip check passes it at
+   1.17 ([bom.md](bom.md#motor-screw-length)).
 6. **The pump can't stand on the motor's feet.** The bottom bolt ears of the housing and adapter reach 4.514 in below
    the shaft axis, 1.013 in below the bottom of the feet; the round flange of 2026-12-03 reached 0.374 in below. On
    a flat base the pump would hit first. It needs a spacer of more than 1 in under the motor feet, or a foot on the

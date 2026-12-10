@@ -9,7 +9,9 @@ share volume, whether each bolted joint has a screw in every hole, and how tight
 For the sand-cast parts (housing, front cover, motor adapter: docs/manufacturing.md, process routes) it lists the
 draft on every wall along the pull (Y), which way each wall draws, the walls with no draft, and the radius of every
 round, to set against the team's casting rules. It also measures the front cover's O-ring gland: squeeze, stretch,
-groove fill and where the O-ring sits in its groove.
+groove fill and where the O-ring sits in its groove; the motor adapter's pilot bore, its draft and its fit on the
+motor's spigot; and the inner hub's seat and nut: how far the hub stands proud of its shaft step, the thread left
+past the nut and the room to the can end.
 
 Parts are found by their Onshape names, with or without the leading part number, and features by their geometry. The
 shaft axis is Y and the rotor centre is at X = Z = 0. Angles are measured from +Z (the top, where the rotor comes
@@ -37,7 +39,7 @@ from displacement import ROTOR_DIA_IN, gpm, single_lobe_in3
 from pressure_cases import DESIGN_PSIG
 from vane_pocket_model import SLOT_GAP_IN
 
-STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-08__Mag_pump_assembly.step"
+STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-09__Mag_pump_assembly.step"
 CAST = ("01 Housing", "02 Front Cover", "13 Motor Adapter")    # sand cast (docs/manufacturing.md, process routes)
 WALL = math.sin(math.radians(15))    # a face whose normal is within 15° of square to the pull (Y) is a wall
 ROUND_MAX = 0.6                      # in: a part-cylinder smaller than this is a round, not a feature
@@ -357,9 +359,10 @@ def porting(parts, m):
     assert draft[0] == draft[1], "front and rear end plates are drafted differently"
     housing = one(parts, "01 Housing")
     hc = cylinders(housing)
-    # the rear flange's front face: the frontmost flat face square to Y that reaches the housing's widest point
+    # the rear flange's front face: the frontmost flat face square to Y that reaches out to the housing's widest point,
+    # less the rounds on the ears' edges
     hb = housing.bounding_box()
-    reach = max(hb.max.X, -hb.min.X, hb.max.Z, -hb.min.Z) / MM - 0.1
+    reach = max(hb.max.X, -hb.min.X, hb.max.Z, -hb.min.Z) / MM - 0.25
     flange_y = min(f.center().Y / MM for f, n in planes(housing) if abs(n[1]) > 0.999 and max(
         f.bounding_box().max.X, -f.bounding_box().min.X, f.bounding_box().max.Z, -f.bounding_box().min.Z) / MM > reach)
     hports = {}
@@ -426,8 +429,9 @@ def drive(parts):
     m["inner_od"] = 2 * max(c["r"] for c in cylinders(inner) if on_axis(c))
     m["inner_y"] = ybox(inner)
     m["inner_bore"] = 2 * min(c["r"] for c in cylinders(inner) if on_axis(c))
-    m["hub_seat"] = next(d for d, y0, y1 in steps                # the shaft step the hub sits on
-                         if y0 <= m["inner_y"][0] + TOL and y1 >= m["inner_y"][1] - TOL)
+    m["hub_seat"], seat_end = next((d, y1) for d, y0, y1 in steps      # the shaft step the hub sits on
+                                   if y0 <= m["inner_y"][0] + TOL and y1 >= m["inner_y"][1] - TOL)
+    m["hub_proud"] = m["inner_y"][1] - seat_end      # > 0: a nut on the step's end clamps the hub, not the step
     m["hub_keyway"] = any(abs(n[1]) < TOL for _, n in planes(inner))   # a flat wall along Y
     key = one(parts, "15b Hub Key")
     kc = key.center()
@@ -443,15 +447,45 @@ def drive(parts):
     m["hub_overhang"] = sum(m["inner_y"]) / 2 - centres[-1]
     m["room_inside"] = ends[-2] - m["inner_y"][1]      # inner hub's end face to the can end
     m["room_outside"] = obore["y1"] - ends[-1]         # can end to the bottom of the outer hub's bore
+    nut = [(n, s) for n, ss in parts.items() if re.search(r"\bnut\b", n.lower()) for s in ss]
+    washer = [(n, s) for n, ss in parts.items() if "washer" in n.lower() for s in ss]
+    m["hub_nut"] = None
+    if nut:
+        ny0, ny1 = ybox(nut[0][1])
+        m["hub_nut"] = {"nut": nut[0][0], "washer": washer[0][0] if washer else None,
+                        "y0": ybox(washer[0][1])[0] if washer else ny0, "y1": ny1,
+                        "thread_past": steps[-1][2] - ny1,      # the shaft's last step is its thread
+                        "to_can": ends[-2] - ny1}
 
     adapter, motor = one(parts, "13 Motor Adapter"), one(parts, "14 Motor")
+    m["pilot"] = pilot(adapter, motor)
     ac = cylinders(adapter)
-    m["pilot"] = 2 * min(c["r"] for c in ac if on_axis(c))
     amid = sum(ybox(adapter)) / 2
     bolts = [c for c in ac if c["along_y"] and not on_axis(c) and c["y0"] > amid]
     m["bolt_circle"] = 2 * sum(math.hypot(c["x"], c["z"]) for c in bolts) / len(bolts)
     m["motor_shaft"] = 2 * min(c["r"] for c in cylinders(motor) if on_axis(c))
     return m
+
+
+def pilot(adapter, motor):
+    """The adapter's pilot bore, the smallest on-axis bore that opens at its motor face: its diameter at the face and
+    at the bottom of the bore, its draft, and the motor spigot that enters it, with the diametral clearance between
+    them at the tightest point (less than zero: they overlap)."""
+    face = ybox(adapter)[1]
+    bore = lambda y: 2 * min(c["r"] for c in cylinders(adapter, cones_at=y) if on_axis(c) and abs(c["y1"] - face) < TOL)
+    y0 = min((c for c in cylinders(adapter, cones_at=face) if on_axis(c) and abs(c["y1"] - face) < TOL),
+             key=lambda c: c["r"])["y0"]
+    p = {"face": bore(face), "bottom": bore(y0), "depth": face - y0}
+    p["draft"] = math.degrees(math.atan(abs(p["bottom"] - p["face"]) / 2 / p["depth"]))
+    a0 = ybox(adapter)[0]
+    spigots = [c for c in cylinders(motor) if on_axis(c) and c["r"] > 1.0 and c["y0"] >= a0 and c["y1"] <= face + TOL]
+    p["spigot"] = None
+    if spigots:
+        s = max(spigots, key=lambda c: c["r"])
+        p["spigot"] = 2 * s["r"]
+        p["spigot_len"] = s["y1"] - s["y0"]
+        p["fit"] = min(bore(max(s["y0"], y0)), bore(face)) - p["spigot"]
+    return p
 
 
 def can_stress(m):
@@ -554,8 +588,10 @@ def overlaps(parts):
             text = " ".join(names).lower()
             shared = bd.Compound(pieces)
             cy0, cy1 = ybox(shared)
-            if "Motor" in map(base, names):
+            if "Motor" in map(base, names) and "screw" in text:
                 kind = "Motor drawn as a solid block with no tapped holes (expected)"
+            elif re.search(r"\bnut\b", text) and "Shaft" in map(base, names):
+                kind = "Nut drawn with a plain bore at its thread's minor diameter; the thread isn't drawn (expected)"
             elif "screw" in text:
                 screw = solids[i][1] if "screw" in solids[i][0].lower() else solids[j][1]
                 head = max((c for c in cylinders(screw) if c["along_y"]), key=lambda c: c["r"])
@@ -786,6 +822,15 @@ def main(path, parts_path=None):
           f"{'yes' if dr['hub_keyway'] else 'none'} | — |")
     print(f"| Hub key: top above the shaft, top below the hub bore | "
           f"{dr['hub_key_top'] - dr['hub_seat'] / 2:.4f}, {dr['inner_bore'] / 2 - dr['hub_key_top']:.4f} | — |")
+    print(f"| Inner hub's rear end proud of the end of its shaft step | {dr['hub_proud']:.3f} | More than 0 for a nut "
+          f"to clamp the hub |")
+    hn = dr["hub_nut"]
+    if hn:
+        print(f"| Hub nut and washer: Y; shaft thread left past the nut; room from the nut to the can end | "
+              f"{hn['nut']}, {hn['washer'] or 'no washer'}: Y {hn['y0']:.3f} to {hn['y1']:.3f}; "
+              f"{hn['thread_past']:.3f}; {hn['to_can']:.3f} | — |")
+    else:
+        print("| Hub nut and washer | Not drawn | — |")
     print(f"| Outer magnet hub bore | {dr['outer_bore']:.3f}, Y {dr['outer_y'][0]:.2f} to {dr['outer_y'][1]:.2f} | "
           f"Magnets not drawn |")
     print(f"| Radial gaps: inner hub to can, can to outer hub, total | {dr['gap_inner']:.3f}, {dr['gap_outer']:.3f}, "
@@ -793,8 +838,14 @@ def main(path, parts_path=None):
     print(f"| Axial overlap of the two hubs | {dr['magnet_overlap']:.3f} | — |")
     print(f"| Axial room at the can end: inside (to the inner hub), outside (to the outer hub) | "
           f"{dr['room_inside']:.3f}, {dr['room_outside']:.3f} | — |")
-    print(f"| Motor face: pilot, bolt circle, shaft | {dr['pilot']:.3f}, {dr['bolt_circle']:.3f}, "
+    pl = dr["pilot"]
+    print(f"| Motor face: pilot, bolt circle, shaft | {pl['face']:.3f}, {dr['bolt_circle']:.3f}, "
           f"{dr['motor_shaft']:.3f} | NEMA 56C: " + ", ".join(f"{k} {v:.3f}" for k, v in NEMA_56C.items()) + " |")
+    spigot = (f"; the motor's Ø{pl['spigot']:.3f} spigot goes {pl['spigot_len']:.3f} in, diametral clearance "
+              f"{pl['fit']:.4f} at the tightest point" if pl["spigot"] else "; the motor has no spigot drawn")
+    print(f"| Adapter pilot bore: at the motor face, at its bottom, depth, draft; motor spigot | "
+          f"Ø{pl['face']:.4f}, Ø{pl['bottom']:.4f}, {pl['depth']:.3f}, {pl['draft']:.1f}°{spigot} | "
+          f"Pilot 4.505/4.503, machined ([manufacturing.md](manufacturing.md)) |")
 
     print(f"\n### Containment can at the {st['p']:.0f} psig design pressure ([D32](decisions.md))\n")
     print(f"Wall {st['t']:.3f} in at mean radius {st['r_mean']:.3f} in; end {st['t_end']:.3f} in thick over radius "

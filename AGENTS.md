@@ -18,9 +18,9 @@ Not everything happens here:
   installing it.
 - **CFD** uses OpenFOAM v2606 ([D6](docs/decisions.md#d6-tooling)), also on one team member's machine only. If the
   `openfoam` command isn't there, say so instead of installing it.
-- **Materials** are screened in Granta EduPack and **cost** is estimated in aPriori, both in the university's Citrix.
-  People run them; the results come back as exported files (for example `data/granta/*.tsv`) and are written up in
-  the docs.
+- **Materials** are screened in Granta EduPack, in the university's Citrix. People run it; the results come back as
+  exported files (for example `data/granta/*.tsv`) and are written up in the docs. **Cost** was to come from aPriori,
+  but the cost analysis was cancelled on 2026-12-10; a rough hand estimate in `calcs/` replaces it.
 
 ## Design basis
 
@@ -35,7 +35,8 @@ file wins.
 - 7,000 units a year over 5 years (D18).
 - A standard motor outside the housing drives the pump through a magnetic coupling (D33).
 - The physical design is locked for now at the team's CAD of 2026-12-08, size included: 0.754 in³/rev, 11.75 GPM
-  (D45). Record what the CAD check finds as known issues, not as changes for the team.
+  (D45). The team's revision of 2026-12-09 keeps that size and is the snapshot the docs describe. Record what the CAD
+  check finds as known issues, not as changes for the team.
 
 ## Where things go
 

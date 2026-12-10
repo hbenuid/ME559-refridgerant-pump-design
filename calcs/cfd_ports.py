@@ -13,7 +13,7 @@ pipe. So the model answers:
 
 - the pressure lost between each port and the vane pockets (step 4, Q29), and the speed of the liquid in the slots;
 - how much liquid goes round the loop outlet chamber -> drilled hole -> can space -> drilled hole -> inlet chamber,
-  which the pump has to deliver twice (CAD check point 21, Q32);
+  which the pump has to deliver twice (CAD check point 29, Q32);
 - pictures of the flow for the presentation, in docs/figures/cfd/: streamlines through the cut-away pump, speed on
   the cut, and a looping GIF of dots carried along the streamlines.
 
@@ -53,13 +53,16 @@ from CoolProp.CoolProp import PropsSI
 from OCP.BRepAdaptor import BRepAdaptor_Surface
 from OCP.GeomAbs import GeomAbs_Cylinder
 
-from cad_check import MM, STEP, load, named, one, porting, pumping_element, ybox
+from cad_check import MM, load, named, one, porting, pumping_element, ybox
 from r134a_properties import P_INLET_PSIG, P_OUTLET_PSIG, PA_PER_PSI, f_to_k
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "cad" / "models"))
 from inner_hub import fit_inner_hub  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
+# The CFD ran on this file; cad_check reads the newest snapshot. The 2026-12-09 revision changes little that the
+# liquid touches (docs/functional-design.md, "CFD: port passages"), so the results stand without a rerun (check).
+STEP = ROOT / "cad" / "2026-12-08__Mag_pump_assembly.step"
 CASE = ROOT / "tmp" / "cfd_ports"
 FIGS = ROOT / "docs" / "figures" / "cfd"
 
@@ -92,9 +95,9 @@ HARDWARE = ("Hardened ground machine dowel pin", "O-ring", "Socket head cap scre
 def load_model(path=STEP):
     """The team's parts, with the inner magnet hub fitted to the shaft as the running model draws it.
 
-    The STEP draws the hub 0.100 in loose all round on the shaft (CAD check point 23), which would carry liquid
-    through its bore. cad/models/inner_hub.py closes the bore and keys the hub, so the CFD meshes the latest model
-    (cad/models/pump_running.py), not the STEP as received."""
+    The 2026-12-08 STEP draws the hub 0.100 in loose all round on the shaft, which would carry liquid
+    through its bore. cad/models/inner_hub.py closes the bore and keys the hub, so the CFD meshes the hub as the
+    running model (cad/models/pump_running.py) draws it, not as the STEP has it."""
     parts = load(path)
     hub = one(parts, "10 Inner Magnet Hub")
     fitted = fit_inner_hub(hub, one(parts, "08 Shaft"), one(parts, "15b Hub Key"))

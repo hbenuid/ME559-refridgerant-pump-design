@@ -43,8 +43,9 @@ All due on the day of the final presentation (date not given yet). Full requirem
   parts get GD&T and, if cast or molded, parting line, draft, gates and ejectors.
 - Assembly drawings with exploded views, a BOM (with consumables) and fastener torque specs.
 - Drawings on paper at B size (11 × 17 in), and as PDF.
-- Material comparisons and cost comparisons (PDF).
-- A 10-minute presentation, Q&A included, that gives the predicted production cost per pump.
+- Material comparisons (PDF). Cost comparisons were dropped on 2026-12-10, when the cost analysis was cancelled.
+- A 10-minute presentation, Q&A included, that gives the predicted production cost per pump (a rough estimate is
+  fine).
 
 ## Repo map
 
@@ -64,7 +65,7 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [calcs/](calcs/) | Python calculations, run with uv (below). Every number in the docs should trace back to a script here |
 | [docs/figures/](docs/figures/) | Graphs written by the calculation scripts (vane-pocket model), the running-pump GIF; FEA images in `fea/`; CFD flow pictures in `cfd/`; Granta chart and datasheet screenshots in `granta/` |
 | [data/granta/](data/granta/) | Granta EduPack Pass/Fail tables, one per selection project ([materials.md](docs/materials.md#selection-in-granta)) |
-| [notes/](notes/) | Teammates' notes as received (Word, PDF) and dated snapshots of the team task tracker (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
+| [notes/](notes/) | Teammates' notes as received (Word, PDF), dated snapshots of the team task tracker and the team's tolerance workbook (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
 | `course/` | Course lecture files, on one machine only: git-ignored, because the repo is public. Their content is in the docs ([references.md](docs/references.md#course-material)) |
 | [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py`, and `drawings/` review PDFs, all from text-to-cad. `vendor/` holds makers' STEPs of purchased parts, as received |
 
@@ -85,13 +86,21 @@ uv run calcs/pressure_cases.py
 uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
 uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
-uv run calcs/cad_check.py            # measures the 2026-12-08 assembly in cad/ (about a minute); give a path for
+uv run calcs/cad_check.py            # measures the 2026-12-09 assembly in cad/ (about a minute); give a path for
                                      # another, and --parts <file> to compare a parts-only export with it
-uv run calcs/bom.py                  # the BOM from the 2026-12-08 assembly, with screw torques (about 10 s)
-uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM; redraws docs/figures/cfd/ (see its
-                                     # docstring for the run time; --report redraws from the last run)
+uv run calcs/bom.py                  # the BOM from the 2026-12-09 assembly, with screw torques (about 10 s)
+uv run calcs/material_comparison.py  # writes docs/material-comparison.pdf, the material comparison deliverable
+uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reproduced and checked against the CAD;
+                                     # give a path to check a newer workbook
+uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report
+uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the 2026-12-09 assembly (about 10 s)
+uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM, on the 2026-12-08 assembly; redraws
+                                     # docs/figures/cfd/ (see its docstring for the run time; --report redraws from
+                                     # the last run)
 uv run calcs/cfd_pumping.py          # animation of the pump at work, from that CFD (about 3 minutes)
 uv run calcs/cfd_vanes.py            # CFD with the vanes moving, pumping element only (about 25 minutes)
+uv run calcs/cfd_pump.py --preview   # CFD of the whole pump with the vanes moving: half a turn from rest (about 30
+                                     # minutes); without --preview, four turns (about 2 hours, not run yet)
 ```
 
 Each script prints Markdown tables that are pasted into the docs.

@@ -1,20 +1,22 @@
 """The inner magnet hub refitted to the shaft, shared by the running model and the CFD.
 
 The team's STEP of 2026-12-08 draws the inner magnet hub with a plain 0.700 in bore on the shaft's 0.500 in step,
-0.100 in loose all round, and no keyway for the 1/8 in hub key, which stands 0.0625 in above the shaft (CAD check
-point 23). fit_inner_hub closes the bore to 0.500 in (nominal, line to line; the fit is not set) and cuts a keyway
-right through the hub, as wide as the key and as deep as its top, so the key fills it with no gap. ANSI B17.1 hub
-keyways allow some clearance over the key (check). Onshape stays the master: the STEP keeps the hub as received.
+0.100 in loose all round; the 2026-12-09 one closes the bore to 0.500 in. Neither has a keyway for the 1/8 in hub
+key, which stands 0.0625 in above the shaft (CAD check point 2). fit_inner_hub makes the bore 0.500 in (nominal,
+line to line; the fit is not set) and cuts a keyway right through the hub, as wide as the key and as deep as its
+top, so the key fills it with no gap. ANSI B17.1 hub keyways allow some clearance over the key (check). Onshape
+stays the master: the STEP keeps the hub as received.
 
 Used by cad/models/pump_running.py, which draws it, and by the CFD (calcs/cfd_ports.py and the scripts built on it),
-which would otherwise carry liquid through the loose bore. Units are millimetres, as build123d reads the STEP.
+which on the 2026-12-08 file would otherwise carry liquid through the loose bore. Units are millimetres, as build123d
+reads the STEP.
 """
 import math
 
 import build123d as bd
 
 IN = 25.4
-HUB_BORE = 0.500 * IN        # inner hub bore, to fit the shaft's 0.500 in step (the STEP draws 0.700 in)
+HUB_BORE = 0.500 * IN        # inner hub bore, to fit the shaft's 0.500 in step (the 2026-12-08 STEP drew 0.700 in)
 KEYWAY_CLEARANCE = 0.0       # hub keyway bottom beyond the hub key's top: none, the key fills the keyway
 
 

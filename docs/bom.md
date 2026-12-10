@@ -4,9 +4,10 @@ The BOM for the assembly drawing R3-00, in the drawing's format: item number, pa
 It goes in the upper-left corner of the sheet, with the item numbers as balloons on the exploded view
 ([final deliverables](requirements.md#final-deliverables)).
 
-[calcs/bom.py](../calcs/bom.py) builds it from the team's locked CAD of 2026-12-08 ([D45](decisions.md)). The script
-counts each part in the STEP and stops if a part in the file has no row, so the BOM can't miss a part. First written
-2026-12-08.
+[calcs/bom.py](../calcs/bom.py) builds it from the team's CAD of 2026-12-09, its revision of the design locked on
+2026-12-08 ([D45](decisions.md)). The script counts each part in the STEP and stops if a part in the file has no row,
+so the BOM can't miss a part. First written 2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which draws the
+hub nut, washer and motor screws that were added by hand before.
 
 - **Part numbers** are the team's R3-xx, after the Onshape part names. Bought parts, fasteners and consumables carry
   on from R3-16 ([D46](decisions.md)).
@@ -15,12 +16,12 @@ counts each part in the STEP and stops if a part in the file has no row, so the 
   ([D20](decisions.md)).
 - **Screws** are alloy steel ASTM A574, black oxide ([D47](decisions.md)).
 - **Onshape is the master.** The drawing's BOM table fills itself from each part's *Part number* and *Description*
-  properties. The team enters the values below in Onshape. The four rows not in the model (items 23 to 26) are added
-  to the table by hand. The extra 4 screws of item 22 are added too, unless the team draws them.
+  properties. The team enters the values below in Onshape. The two rows not in the model (items 23 and 26) are added
+  to the table by hand.
 
 ## BOM
 
-From `uv run calcs/bom.py`. The CAD has 22 distinct parts, 43 in all, and every one has a row.
+From `uv run calcs/bom.py`. The CAD has 24 distinct parts, 49 in all, and every one has a row.
 
 | ITEM NO. | PART NUMBER | DESCRIPTION | QTY. |
 |---|---|---|---|
@@ -55,16 +56,14 @@ A/R: as required.
 
 ### Rows not in the CAD
 
-The locked CAD leaves these out. They are listed because the pump can't be assembled without them. They get a
-balloon only if the team draws them. Until then they stay on the
-[known issues](functional-design.md#known-issues-in-the-locked-design).
+The CAD leaves these out. They are listed because the pump can't be assembled without them. The can O-ring gets a
+balloon only if the team draws it; until then it stays on the
+[known issues](functional-design.md#known-issues-in-the-locked-design). The hub nut, washer and motor screws were on
+this list until the CAD of 2026-12-09 drew them.
 
 | Item | Part number | What |
 |---|---|---|
-| 22 | R3-21 | 4 drawn (housing to adapter); 4 not drawn (adapter to motor) |
 | 23 | R3-22 | Not drawn, and no groove for it in the housing or the can |
-| 24 | R3-23 | Not drawn |
-| 25 | R3-24 | Not drawn |
 | 26 | R3-25 | Consumable |
 
 ## Screw torques
@@ -90,8 +89,8 @@ From `uv run calcs/bom.py`:
 |---|---|---|---|---|---|---|---|---|---|
 | Socket head cap screw 1/4-20 x 0.5 | 11 Containment CAN | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.400 | 0.0318 | 3,341 | 165 in·lbf (14 ft·lbf) | 11,904 / 5,728 = 2.08 | 6.5 (516 lbf each) |
 | Socket head cap screw 3/8-16 x 1 | 01 Housing | 13 Motor Adapter (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
-| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.490 | 0.0524 | 5,505 | 345 in·lbf (29 ft·lbf) | 18,427 / 9,437 = 1.95 | 7.3 (752 lbf each) |
-| Motor screws (not in CAD) | 13 Motor Adapter | 14 Motor (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
+| Socket head cap screw with low head 5/16-18 x 1.25 | 02 Front Cover | 01 Housing (Ductile iron A536 60-40-18) | 54,000 | 0.590 | 0.0524 | 5,505 | 345 in·lbf (29 ft·lbf) | 22,188 / 9,437 = 2.35 | 7.3 (752 lbf each) |
+| Socket head cap screw 3/8-16 x 1 | 13 Motor Adapter | 14 Motor (Gray iron A48 Class 30) | 38,710 | 0.500 | 0.0775 | 8,136 | 610 in·lbf (51 ft·lbf) | 16,352 / 13,948 = 1.17 | No pressure load |
 
 The front cover is sealed at the housing bore, Ø4.375 in (15.03 in²). The can's seal isn't drawn, so the area inside
 its bolt circle, Ø3.626 in (10.32 in²), is used as an upper bound.
@@ -112,9 +111,10 @@ What it means:
 
 ### Motor screw length
 
-The motor screws aren't drawn, so the script picks their length. It takes the shortest standard screw whose thread in
-the motor passes the strip check and stays clear of the last 5 threads of the motor's 0.866 in drilled hole. Those
-last threads are incomplete because of the tap's chamfer. The hole's depth was measured on WEG's STEP
+The team drew the motor screws on 2026-12-09, as 3/8-16 × 1. The script checks that length: it takes the shortest
+standard screw whose thread in the motor passes the strip check and stays clear of the last 5 threads of the motor's
+0.866 in drilled hole, and stops if that isn't the length drawn. Those last threads are incomplete because of the
+tap's chamfer. The hole's depth was measured on WEG's STEP
 ([motor fit](functional-design.md#fit-on-the-teams-adapter)).
 
 | Screw length, in | Thread in the motor, in | Strip load / screw breaking load | Within the full thread |
@@ -123,22 +123,26 @@ last threads are incomplete because of the tap's chamfer. The hole's depth was m
 | 7/8 | 0.375 | 0.88 | yes |
 | 1 | 0.500 | 1.17 | yes |
 
-The adapter's motor flange is 0.500 in thick, which leaves 0.553 in of full thread. 3/8-16 × 1 is the same screw as
-the housing-to-adapter joint, so both share item 22.
+The adapter's motor flange is 0.500 in thick, which leaves 0.553 in of full thread. 1 in is the shortest length that
+passes, and the length drawn. 3/8-16 × 1 is the same screw as the housing-to-adapter joint, so both share item 22.
 
 ## Hub nut and washer
 
-Nothing holds the inner magnet hub on the shaft in the CAD. The tracker has a hub nut and washer as an open item
-([Q35](open-questions.md)). The shaft ends in 0.350 in of 3/8-24 thread, from Y 3.480 to 3.830 in, just behind the
-hub's end face at Y 3.450 in.
+The CAD of 2026-12-09 draws a 3/8-24 hex jam nut on a 3/8 Type A narrow washer behind the inner magnet hub, the stack
+chosen here on 2026-12-08 ([Q35](open-questions.md)). The shaft ends in 0.350 in of 3/8-24 thread, from Y 3.480 to
+3.830 in, just behind the hub's end face at Y 3.450 in.
 
 | Stack on the hub face | Height, in | Fits the thread | Thread left beyond the nut, in |
 |---|---|---|---|
-| SAE washer + jam nut | 0.307 | yes | +0.073 |
-| SAE washer + full hex nut | 0.417 | no | -0.037 |
+| As drawn: washer 0.065 + jam nut 0.227 | 0.292 | yes | +0.088 |
+| SAE washer + jam nut, largest | 0.307 | yes | +0.073 |
+| SAE washer + full hex nut, largest | 0.417 | no | -0.037 |
 
-Heights are the largest allowed (ASME B18.2.2 and B18.22.1, check). A full nut would hang off the end of the thread,
-so the BOM takes a jam nut. The shaft end is 0.180 in from the inside of the can's end, so the nut clears the can.
+The last two rows use the largest heights allowed (ASME B18.2.2 and B18.22.1, check). A full nut would hang off the
+end of the thread, so the BOM takes a jam nut, as drawn. The shaft end is 0.180 in from the inside of the can's end,
+so the nut clears the can. The [CAD check](functional-design.md#cad-check) (point 3) notes two details of the
+drawn stack: the hub is flush with the end of its shaft step, so the nut may clamp the step instead of the hub, and the
+washer's bore rests on the thread's root fillet.
 
 The nut sits in liquid R-134a inside the can. How it is locked, and so its torque, are still open
 ([Q21](open-questions.md), [Q35](open-questions.md)). Mechanical locking is preferred to thread locker inside the
@@ -153,11 +157,60 @@ housing. Until that's settled, item 24 has no torque.
 No thread locker and no grease. The screws outside the housing are held by their preload. Inside, the hub nut is to
 be locked mechanically ([Q21](open-questions.md)). Grease could wash out into the refrigerant.
 
+## Vendors
+
+Candidate suppliers for the bought parts, found on 2026-12-08 and checked against the sources the same day
+([references.md](references.md#supplier-sources)). None is chosen yet. A prototype can be bought from a catalog
+distributor; at 7,000 pumps a year ([D18](decisions.md)) each part should be quoted by its maker or a production
+distributor.
+
+| Items | Part | First candidate | Backup | Notes |
+|---|---|---|---|---|
+| 10, 11, 12 | Magnetic coupling and can | KTR, MINEX-S size SA 60/8 with a stainless can | jbj Techniques (UK) | KTR's two documents disagree on the can's pressure rating. See [below](#magnetic-coupling). |
+| 14 | Motor, WEG 00236ET3E56C-S | AutomationDirect: $469.00, 5 in stock (2026-12-08) | MRO Supply: $511.69 | Ask WEG for an OEM price at volume. |
+| 7, 9 | Vanes and bushings, antimony-impregnated carbon-graphite | Metallized Carbon Corp. (Metcar): makes carbon-graphite vanes, rotors and end plates for rotary pumps to customers' prints, grade picked for the duty | Helwig Carbon (Milwaukee): makes carbon-graphite vanes, rotors, bearings and bushings for pumps. Morgan Advanced Materials, Schunk and Mersen not checked. | Made to our drawing, not catalog parts. One supplier makes both ([D39](decisions.md), [D43](decisions.md)). Neither maker names an antimony grade in what was read: ask for one, with its data sheet, PV rating and wear in liquid R-134a. |
+| 19, 23 | O-rings | Parker O-Ring & Engineered Seals, through a distributor | Marco Rubber, Apple Rubber | Compound open ([Q37](open-questions.md)). Marco Rubber's chart rates HNBR excellent and EPDM good with both R-134a and POE oil (check against Parker's handbook). Item 23's size comes from the can maker. |
+| 17, 18, 20–22, 24, 25 | Dowel pins, screws, hub nut, washer | McMaster-Carr, for the prototype | Fastenal, for production | Holo-Krome makes A574 screws, low-head screws and dowel pins. Its low-head screws are A574 steel but take their strength from ASTM F835, not A574 (Holo-Krome standard of 2011, check). That is the low-head rating to check for item 21. Part numbers not yet found. |
+| 15, 16 | Key stock | McMaster-Carr | Fastenal | Cut to length. Material open. |
+| 26 | POE oil, ISO VG 32 | Emkarate RL32-3MAF, sold by HVAC suppliers as Nu-Calgon 4314-66 (1 gallon) or Copeland 2311777 (1 gallon) | Nu-Calgon 4314-64 (1 quart) | Nu-Calgon's bulletin lists Emkarate RL oils for HFC refrigerants, which includes R-134a, and RL32-3MAF as Copeland's approved oil. |
+
+### Magnetic coupling
+
+KTR's MINEX-S with a containment shroud (can) is a catalog coupling for pumps. Two KTR documents were read on
+2026-12-08: the catalog's magnetic-coupling section (undated) and the operating instructions KTR-N 46510 EN (edition
+10, 2020).
+
+- **Torque.** Size SA 60/8 carries 7 N·m (62.0 in·lbf) at about 68 °F. The motor gives about 36 in·lbf at full load,
+  and the pump's highest running peak is 23.9 in·lbf ([motor](functional-design.md#motor)). The next size down, SA
+  46/6, carries 3 N·m (26.6 in·lbf), too close to that peak. The start-up torque is still to be checked against 62
+  in·lbf, and the magnets carry a little less when warm (check).
+- **Materials.** Inner rotor 1.4571 stainless with Sm2Co17 magnets; can 1.4571; outer rotor S355J2G3 steel with
+  Sm2Co17 magnets, or NdFeB as an option (to 302 °F). 1.4571 is a titanium-stabilized 316, not the 316L of the
+  team's tracker ([Q28](open-questions.md)).
+- **Bores.** The inner rotor is finish-bored from 12 to 22 mm (0.472–0.866 in), so it takes the 0.500 in shaft. The
+  outer rotor goes from 9 to 32 mm (0.354–1.26 in), so it takes the motor's 0.625 in shaft. KTR bores to H7 with a
+  metric keyway (DIN 6885) and a set screw. Inch bores and keyways are to ask.
+- **Speed.** KTR's limit with its standard metal cans is 3600 RPM. The motor turns 3520 RPM at full load, so the
+  coupling is inside the limit, but at its edge.
+- **Pressure: the documents disagree.** The catalog's table gives each size its own rating. For the SA 60/8's
+  stainless can it is 40 bar (580 psi) nominal and 60 bar (870 psi) maximum. The operating instructions give one
+  figure for every stainless can, 16 bar (232 psi), and 25 bar (363 psi) for Hastelloy. Our design pressure is 300 psig
+  ([D32](decisions.md)). If the catalog holds, the SA 60/8 passes with margin; if the instructions hold, it fails.
+  Ask KTR to confirm the rating in writing. Hastelloy isn't an option at this size: it starts at size 75/10 (10 N·m,
+  88.5 in·lbf), a bigger coupling.
+- **Fit.** KTR's can, rotors and bolt pattern are its own, not the can drawn in the team's CAD. Any differences go on
+  the [known issues](functional-design.md#known-issues-in-the-locked-design), since the design is locked
+  ([D45](decisions.md)).
+- **UL 207.** Neither KTR document mentions UL 207. Ask the maker (check).
+
+jbj Techniques (UK) is the backup. Its catalog gives couplings from 3 to 600 N·m (26.6–5,310 in·lbf), stainless cans
+below 30 bar (435 psi), polymer cans below 10 bar, and 3600 RPM at most. Its size table hasn't been read yet.
+
 ## Still open in the BOM
 
 | Item | What's missing | Where it's tracked |
 |---|---|---|
-| 10, 11, 12 | Coupling maker and part numbers | [D33](decisions.md), [Q28](open-questions.md) |
+| 10, 11, 12 | Coupling maker and part numbers. KTR SA 60/8 is the first candidate ([vendors](#vendors)). | [D33](decisions.md), [Q28](open-questions.md) |
 | 15, 16 | Key material: 1018 or 316 key stock, both read in Granta but not chosen | [materials.md](materials.md#standard-parts-in-granta-reference-only) |
 | 19, 23 | O-ring compound (EPDM or HNBR); can O-ring size | [Q37](open-questions.md), [Q28](open-questions.md) |
 | 24, 25 | Hub nut locking, material and torque | [Q21](open-questions.md), [Q35](open-questions.md) |

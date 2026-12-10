@@ -5,7 +5,7 @@ passages and can space of calcs/cfd_ports.py, the kidney slots through both end 
 calcs/cfd_vanes.py turning with the rotor, along the rotor's whole length. What it computes, over the last of four
 turns:
 
-- the flow delivered at the outlet pipe and its pulsation, and the flow round the can-space loop (CAD check point 21);
+- the flow delivered at the outlet pipe and its pulsation, and the flow round the can-space loop (CAD check point 29);
 - the pressure in each pocket as it goes round (Q36), now fed through the real passages;
 - cut planes of pressure and speed every 4°, for the animation of the whole pump at work.
 

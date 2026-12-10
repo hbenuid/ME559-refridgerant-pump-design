@@ -57,8 +57,6 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - Rotary vane compressor patents: cast iron cylinder with steel or cast iron rotor and cast iron side plates (US
   4,526,524; US 5,356,277); aluminium body cast around a sintered iron liner (US 5,133,652); nodular iron vanes (US
   9,644,245).
-- Course handout, *Final Report and Presentation* (headed ME500). Not kept in the repo; its content is recorded in
-  [final deliverables](requirements.md#final-deliverables).
 - Young, W. C., Budynas, R. G. (2002). *Roark's Formulas for Stress and Strain*, 7th ed. McGraw-Hill. Table 11.2,
   cases 10a and 10b: a solid circular plate under uniform pressure, edge simply supported or fixed. Used for the
   containment can's end in the [CAD check](functional-design.md#cad-check). The formulas are not yet checked against
@@ -103,6 +101,13 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - ASME B18.2.2 (3/8 in hex and jam nut heights, 0.337 and 0.227 in at most), ASME B18.22.1 (3/8 in SAE flat washer,
   0.080 in thick at most), ASME B18.8.2 (hardened ground dowel pins) and ANSI B17.1 (key sizes against shaft
   diameter). Used in [bom.md](bom.md). From memory (check).
+- ASME B18.8.2 and NEMA MG 1 as the team's tolerance workbook uses them: a 3/16 in hardened ground dowel pin, standard
+  series, is Ø0.1876–0.1878 in and ±0.010 in long, with a Ø0.1870–0.1875 in hole for a press fit; the 56C pilot is
+  Ø4.500 +0/−0.003 in, with 0.004 in TIR from the motor shaft to it. Used in the
+  [tolerance analysis](manufacturing.md#tolerance-analysis). The team's values, not checked against the standards
+  (check).
+- openpyxl, a Python library for Excel files (<https://openpyxl.readthedocs.io>). Reads the team's tolerance workbook
+  in [calcs/tolerance_stacks.py](../calcs/tolerance_stacks.py).
 
 ## Motor catalogs
 
@@ -127,11 +132,93 @@ load, so every value here is to check against the makers' data sheets. Used for 
   Baldor catalog (<https://www.baldor.com/catalog/EM3555>), MRO Supply
   (<https://www.mrosupply.com/electric-motors/25760_em3555_baldor/>).
 
+## Supplier sources
+
+Read on 2026-12-08 for the [vendors](bom.md#vendors) of the bought parts, and checked against the pages the same day.
+Where a page refused automated reading, the claim rests on a search summary and says so.
+
+- KTR, catalog section *Magnetic couplings*, catalog pages 210–223, undated
+  (<https://www.ktr.com/fileadmin/ktr/media/Tools_Downloads/kataloge/06_magnetic_couplings.pdf>). Read directly. MINEX-S
+  with a stainless can, sizes SA 22/4 to SB 60/8: torque, materials, can PN/Pmax by size (SA 60/8: 40/60 bar),
+  bores and an ordering example. Hastelloy cans from size 75/10 (25/37.5 bar). Overview: stainless cans "up to 90
+  bar depending on size".
+- KTR, *MINEX-S with containment shroud made of stainless steel or Hastelloy*, operating and assembly instructions
+  KTR-N 46510 EN, edition 10, 2020 (<https://www.ktr.com/dam/jcr:9b45bffc-5cb9-4adf-9978-b3a34a38d45d/46510EN000000.PDF>).
+  Read directly. Table 1: dimensions of SA 22/4 to SB 60/8, stainless cans only. Selection data: can pressure 16 bar,
+  25 bar for Hastelloy; NdFeB to 150 °C, Sm2Co17 to 300 °C; 3600 RPM with KTR's standard metal cans. Its 16 bar
+  disagrees with the catalog's size table, to confirm with KTR. Product pages:
+  <https://www.ktr.com/us/en/products/minex-s-magnetic-couplings-with-containment-shroud/> (stainless 0.15–14 N·m,
+  Hastelloy 10–1,000 N·m).
+- jbj Techniques, *Permanent magnetic couplings* catalog
+  (<https://pdf.directindustry.com/pdf/jbj-techniques-limited/permanent-magnetic-couplings-power-transmission-no-mechanical-connection/15183-632383.html>):
+  3–600 N·m, stainless cans below 30 bar, polymer cans below 10 bar, 3600 RPM. From a search summary; the catalog
+  pages refused automated reading.
+- AutomationDirect, WEG 00236ET3E56C-S at $469.00, 5 in stock, made in Mexico, 56HC frame
+  (<https://www.automationdirect.com/pn/00236ET3E56C-S>). Read directly.
+- MRO Supply, WEG 00236ET3E56C-S at $511.69 each, no stock shown
+  (<https://www.mrosupply.com/motors/2853307_00236et3e56c-s_weg/>). Read directly.
+- Metallized Carbon Corp. (Metcar), press release on custom carbon-graphite vanes, rotors and end plates for rotary
+  pumps, made to customers' prints in several grades (<https://machinerylubrication.com/Articles/Print/28563?id=28563>).
+  From a search summary. Metcar's own pages (<https://www.metcar.com/en-us/industry/industrial>) list pump bearings
+  and metal-impregnated grades but no vanes and no antimony grade.
+- Helwig Carbon Products, Milwaukee, company profile: carbon-graphite vanes, rotors, bearings, bushings, seals and end
+  plates for pumps (<https://www.helwigcarbon.com/wp-content/uploads/2020/08/Company-Profile.pdf>). From a search
+  summary.
+- Marco Rubber, *What O-rings do you need for air conditioning?*, 2025-07-08 (<https://www.marcorubber.com/blog/?p=678>).
+  Read directly. HNBR: "excellent resistance to R134a ... as well as ... PAG and POE"; its chart rates EPDM good with
+  R-134a and POE, neoprene good and fair, FKM fair (verify) with R-134a. A seller's guide, not Parker's data.
+- Holo-Krome, product standard for alloy steel low-head socket cap screws, REV-01, 2011
+  (<https://www.globalindustrial.com/site/images/holokrome/lowhead.pdf>): ASME B18.3 dimensions, ASTM A574 material,
+  ASTM F835 mechanical properties. From a search summary (check the current standard).
+- Nu-Calgon, Product Bulletin 3-68, *Emkarate RL Lubricants*
+  (<https://resource.bakerdist.com/is/content/Watscocom/Gemaire/nu-calgon_4314-64_article_1372691419658_en_ss.pdf?fmt=pdf>).
+  Read directly: POE oils "designed specifically for use with HFC refrigerants"; RL32-3MAF approved by Copeland. It
+  gives no package part numbers. Nu-Calgon 4314-66 is the gallon (Zoro, <https://www.zoro.com/k/ultra-32-3maf/>) and
+  4314-64 the quart; Copeland 2311777 is RL32-3MAF in a gallon. All three from search summaries.
+
+## Cost estimate sources
+
+Found on 2026-12-10 for the [rough cost per pump](economics.md#rough-cost-per-pump). Most prices for the bought and
+made parts aren't published; where a page refused automated reading, the claim rests on a search summary and says so.
+The motor prices are under [supplier sources](#supplier-sources) and the material prices in
+[materials.md](materials.md) (Granta).
+
+- Fabcon, *CNC Machining Hourly Rates 2026: Complete US Pricing Guide*, last updated 2026-04-17
+  (<https://fabcon.com/articles/?p=302>). Read directly. CNC lathe about $50–100/h, 3-axis mill $35–60/h,
+  production work $70–150/h. A machining vendor's article that quotes third-party sources and gives no method of its
+  own (check). Used for the shop rate.
+- Global Sources, *Magnetic coupling suits drive pumps*, model RM-04-01, $300, 2023, torque not given
+  (<https://www.globalsources.com/knowledge/magnetic-coupling-suits-drive-pumps/>). From a search summary (check).
+  The low end of the coupling price.
+- IndiaMART, *Magnetic Couplings* listings (<https://m.indiamart.com/impcat/magnetic-couplings.html>): a 4 in
+  disc-type permanent magnetic coupling, 5 N·m (44 in·lbf), 1,000 RPM, ₹125,000, no can stated. From a search summary
+  (check). The high end of the coupling price, converted at 88 ₹/$ (check the rate).
+- Dandong Foundry, gray iron sand castings listed at 1.20–1.31 USD/kg (about $0.54–0.59/lb), undated, terms not stated
+  (<http://www.iron-foundry.com>). From a search summary (check). Below our $1.00/lb low end, which allows for a US
+  foundry.
+- Alibaba.com Seller Blog, *Nitriding Surface Hardening: Technical Guide for B2B Suppliers*, 2026
+  (<https://seller.alibaba.com/blogs/2026/southeast-asia/metalworking/nitriding-surface-hardening-guide-alibaba-b2b>):
+  gas nitriding about $10–50 per part at high volume, with no source given. From a search summary (check). Used for
+  the rotor's nitriding.
+- Zoro listings, for the check against market prices: a Fluid-o-Tech stainless rotary vane pump, 9.9 GPM, $870.99
+  (<https://zoro.com/fluid-o-tech-rotary-vane-pump-stainless-steel-99-gpm-lo1800cn0nv0000/i/G9347186>), and an
+  Oberdorfer 1 hp stainless magnetic-drive gear pump, $8,481.99
+  (<https://www.zoro.com/oberdorfer-1-hp-stainless-steel-magnetic-drive-gear-pump-115230v-sm21016cwm1-n47/i/G7890093>).
+  Zoro refused automated reading, so both rest on search summaries (check).
+- No price was found for HVOF coating, assembly labour, casting patterns or the carbon-graphite parts. Those inputs
+  are our estimates.
+
 ## Course material
 
-Lecture files received 2026-12-03 as a Google Drive download. They are kept in `course/`, which git ignores: the repo
-is public, and the GE deck below is marked non-public. Their content is written into the docs in our own words.
+Lecture files received 2026-12-03 as a Google Drive download, and the deliverables handout as a PDF on 2026-12-10.
+They are kept in `course/`, which git ignores: the repo is public, and the GE deck below is marked non-public. Their
+content is written into the docs in our own words.
 
+- Course handout, *Final Report and Presentation* (`course/final-report-and-presentation.pdf`, 2 pages, headed ME500;
+  received as *ME559 - Final Documentation and Presentation*). What is due on the day of the final presentation: CAD,
+  part and assembly drawings on paper, the digital team folder, and the 10-minute talk, and how they are judged. Its
+  content was first recorded on 2026-10-29; the PDF was checked against that record on 2026-12-10 and nothing was
+  missing. Used in [final deliverables](requirements.md#final-deliverables).
 - ME559 lecture, *Tolerance Analysis* (`course/tolerance-analysis.pptx`, 13 slides). What a tolerance and a
   tolerance analysis are; the three methods, worst case, root sum square (RSS) and Monte Carlo; a tolerance vector
   loop to get the mean, worst-case and RSS clearance; SolidWorks TolAnalyst, which needs the dimensions and
@@ -212,13 +299,24 @@ numbers is reproduced in `calcs/` yet; the docs mark them as the team's.
   [economics.md](economics.md#cost-model-structure), [D36](decisions.md), and
   [Q2, Q7, Q14, Q27, Q28, Q31, Q33 and Q35–Q39](open-questions.md).
 
+### Received 2026-12-10
+
+- *R3 Vane Pump · Tolerance analysis*, received as `R3_Tolerance_Analysis.xlsx`, first pass of 2026-11-30
+  ([notes/tolerance-analysis-2026-11-30.xlsx](../notes/tolerance-analysis-2026-11-30.xlsx)): eight stacks, S1 to
+  S8, each worked worst case, RSS and Monte Carlo, with a summary, a method sheet and a sheet of the design changes
+  the stacks led to. The Monte Carlo values are pasted in from the team's script (`build_tol.py`, not received).
+  Reproduced by [calcs/tolerance_stacks.py](../calcs/tolerance_stacks.py), which matches it, and written up in
+  [manufacturing.md](manufacturing.md#tolerance-analysis). It cites the GD&T evaluation workbook and the CAD guide
+  v1.1 for its part sizes (neither received). Its sizes match the CAD of 2026-12-08 apart from three, listed in
+  [manufacturing.md](manufacturing.md#checked-against-the-locked-cad).
+
 ### Team files not in the repo
 
 The tracker cites these. They aren't available to the repo (2026-12-03), so their results are quoted from the
-tracker and marked as the team's.
+tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([above](#received-2026-12-10)).
 
-- *R3_Tolerance_Analysis.xlsx*: stacks S1–S8, one sheet per stack.
 - The tolerance analysis document, first version 2026-12-01.
+- The team's CAD guide v1.1, which the tolerance workbook cites for part sizes.
 - The GD&T evaluation workbook, first pass 2026-11-30.
 - Drawings R3-04 Cam Ring and R3-06 Rotor, Rev A reference PDFs, 2026-12-01.
 - The fastener and thread calculations.
@@ -229,13 +327,19 @@ tracker and marked as the team's.
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
-- *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
-  18:57:30Z), the latest: the assembly
-  ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one
-  of each part the team makes ([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)).
-  Measured by [calcs/cad_check.py](../calcs/cad_check.py) and written up in the
-  [CAD check](functional-design.md#cad-check), with what changed since 2026-12-03. Used by the text-to-cad models in
+- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z), the
+  latest: the assembly only ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)),
+  received 2026-12-10. The team's revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
+  [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check), with
+  what changed since 2026-12-08. Used by [calcs/bom.py](../calcs/bom.py) and the text-to-cad models in
   [cad/models/](../cad/models/).
+- *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
+  18:57:30Z): the assembly
+  ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one
+  of each part the team makes ([cad/2026-12-08__Mag_pump_parts.step](../cad/2026-12-08__Mag_pump_parts.step)), the
+  snapshot the team locked ([D45](decisions.md)). Measured by [calcs/cad_check.py](../calcs/cad_check.py); its
+  changes from 2026-12-03 and its parts-file comparison are in the git history of the
+  [CAD check](functional-design.md#cad-check).
 - *Mag_pump_assembly*, exported 2026-12-03 (Onshape's time stamp 2026-12-03T18:43:24Z): the assembly only
   ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)). Measured by
   [calcs/cad_check.py](../calcs/cad_check.py); its changes from 2026-11-19 are in the git history of the

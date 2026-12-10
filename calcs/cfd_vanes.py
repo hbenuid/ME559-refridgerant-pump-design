@@ -42,10 +42,11 @@ from pathlib import Path
 import numpy as np
 from CoolProp.CoolProp import PropsSI
 
-from cad_check import MM, STEP, load, named, porting, pumping_element
+from cad_check import load, named, porting, pumping_element
 from r134a_properties import ATM_PSI, P_INLET_PSIG, P_OUTLET_PSIG, PA_PER_PSI, f_to_k
 
 ROOT = Path(__file__).resolve().parent.parent
+STEP = ROOT / "cad" / "2026-12-08__Mag_pump_assembly.step"   # the file it ran on (cad_check reads the newest)
 CASE = ROOT / "tmp" / "cfd_vanes"
 M = 0.0254
 T_F = 150

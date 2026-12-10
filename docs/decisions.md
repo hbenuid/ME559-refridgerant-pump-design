@@ -9,7 +9,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D3 | 2026-10-22 | Flow rate is ours to choose | Decided; method in D10 |
 | D4 | 2026-10-22 | Hermetic construction, motor inside the shell | Shell closure refined by D13; motor moved outside by D33 |
 | D5 | 2026-10-22 | Rotor diameter fixed at 3.1 in | Constraint |
-| D6 | 2026-10-22 | Tooling: Python + CoolProp for calcs, Onshape for CAD, Markdown in this repo for documentation; aPriori for cost (2026-11-12) | Decided; analysis tools per step proposed ([below](#d6-tooling)) |
+| D6 | 2026-10-22 | Tooling: Python + CoolProp for calcs, Onshape for CAD, Markdown in this repo for documentation; aPriori for cost (2026-11-12), dropped 2026-12-10 for a rough hand estimate | Decided; analysis tools per step proposed ([below](#d6-tooling)) |
 | D7 | — | Vane layout: single-lobe eccentric vs. balanced double-lobe | Decided in D36 (2026-12-03): single-lobe. Trade study in [functional-design.md](functional-design.md#vane-layout-trade-study) |
 | D8 | — | Lubrication assumption: oil-free vs. oil present | **Open** ([Q3](open-questions.md)) |
 | D9 | 2026-10-22 | The fluid is liquid at all times over −20 °F to 150 °F | Decided (course guidance) |
@@ -48,7 +48,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D42 | 2026-12-03 | Shaft: 17-4PH stainless (UNS S17400), condition H1025, HVOF WC-Co coating on the journals | Decided; confirms the team's choice |
 | D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
 | D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
-| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now |
+| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revision of 2026-12-09 keeps the size (update 2026-12-10) |
 | D46 | 2026-12-08 | Part numbers: the team's R3-xx from the Onshape part names; bought parts, fasteners and consumables from R3-16 on | Decided; supersedes D19, answers [Q39](open-questions.md#answered) |
 | D47 | 2026-12-08 | Socket head cap screws: alloy steel ASTM A574, black oxide | Decided |
 
@@ -160,6 +160,11 @@ build from [openfoam-app](https://github.com/gerlero/openfoam-app), installed wi
 Markdown tables. The case and raw results go in `tmp/` (ignored), and the pictures in `docs/figures/cfd/`. PyVista
 joined the uv environment to draw them. The first study is the
 [port passages](functional-design.md#cfd-port-passages).
+
+Update (2026-12-10): aPriori is not working, and the professor cancelled the cost analysis
+([requirements.md](requirements.md#course-guidance)). aPriori is no longer used. A rough hand estimate of the cost per
+pump, from catalog prices for bought parts and simple estimates for made parts, takes its place
+([economics.md](economics.md#cost-model-structure)).
 
 ## D9: Liquid at all times
 
@@ -750,6 +755,17 @@ What it means:
 
 Locked for now: reopening the physical design takes a new entry that supersedes this one.
 
+Update (2026-12-10): the team exported a revised model on 2026-12-09
+([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step),
+[changes](functional-design.md#changes-since-the-2026-12-08-snapshot)). The size and the pumping element are
+unchanged, so what this entry locks about the size stands. The parts changed in detail: the inner hub's bore now fits
+the shaft, the hub nut, washer and motor screws are drawn, the cover screws sit in counterbores, the housing's last
+undrafted gallery walls are drafted, and the adapter's core is reshaped. Two changes add problems: the adapter's motor
+pilot is drafted under the motor's spigot, and the anti-rotation pin is loose in both its holes. The docs, the BOM
+and the text-to-cad models now use the 2026-12-09 file, and the
+[known issues](functional-design.md#known-issues-in-the-locked-design) are those it still has. The 2026-12-08 files
+stay in `cad/`. Whether the team counts this as reopening the lock, or as part of it, is to check with the team.
+
 ## D46: Part numbers: the team's R3-xx
 
 Decided on 2026-12-08, while building the BOM ([bom.md](bom.md)). It supersedes [D19](#d19-assembly-coded-part-numbers)
@@ -759,6 +775,10 @@ and answers [Q39](open-questions.md#answered).
   R3-14 motor, R3-15a rotor key and R3-15b hub key.
 - Bought parts, fasteners and consumables that have no Onshape number carry on from R3-16, in BOM order: dowels,
   O-rings, screws, then the parts not in the CAD (can O-ring, hub nut, washer) and the assembly oil.
+
+Update (2026-12-10): the team's CAD of 2026-12-09 draws the hub nut (R3-23) and washer (R3-24), and the four motor
+screws (R3-21). Their numbers stay; only the can O-ring (R3-22) and the oil (R3-25) are still outside the model
+([bom.md](bom.md#rows-not-in-the-cad)).
 
 Why:
 
