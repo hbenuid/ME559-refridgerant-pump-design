@@ -27,6 +27,7 @@ Clarifications received after the brief.
 | 2026-10-22 | 80% of mechanical failures are due to fatigue | [Fatigue section](functional-design.md#fatigue) |
 | 2026-10-22 | R-134a will be replaced in the assignment next year | Regulatory phase-down is out of scope ([Q10](open-questions.md#answered)) |
 | 2026-10-29 | Final documentation and presentation handout: what is due and how it is judged | See [Final deliverables](#final-deliverables) |
+| 2026-12-10 | aPriori is not working, so the cost analysis is cancelled (reported by the user). A rough estimate of the cost per pump is still fine in the talk. The cost comparison PDF is dropped. Economic choices are still graded, on the reasoning, without a cost model. | [Final deliverables](#final-deliverables) and [economics.md](economics.md#cost-model-structure) updated; aPriori dropped from [D6](decisions.md) |
 
 ## Interpretation
 
@@ -229,25 +230,28 @@ Uploaded to a team folder in the ME559 shared folder. The handout's ME691 is lef
 
 1. Drawings (PDF)
 2. CAD Models (STEP)
-3. Supporting Documentation: material comparisons and cost comparisons (PDF)
+3. Supporting Documentation: material comparisons (PDF)
 4. Final Presentation (PDF)
 
-Other supporting information can be added as PDF.
+Other supporting information can be added as PDF. The handout also asked for cost comparisons in folder 3; they were
+dropped on 2026-12-10 with the cost analysis ([course guidance](#course-guidance)).
 
 ### Presentation
 
 - Up to 10 minutes **including Q&A**, timed.
 - Start with the project specifics: fluid, yearly production, operating pressure and temperature, duty cycle.
 - Then the final product; the material, design and manufacturing decisions; and the **predicted production cost per
-  pump**. Be ready to defend them in Q&A.
-- CAD models, animations, calculations, material choices and cost comparisons can all be shown. Pick what shows the
-  problems solved and why the solutions were right.
+  pump**. Be ready to defend them in Q&A. Since 2026-12-10 a rough estimate of the cost is fine: aPriori isn't
+  working and the cost analysis is cancelled ([course guidance](#course-guidance)).
+- CAD models, animations, calculations and material choices can all be shown. Pick what shows the problems solved and
+  why the solutions were right.
 
 ### How it is judged
 
 The handout's criteria: "Did you make reasonable engineering choices; and excellent design, and manufacturing
 choices? Did you properly communicate those choices in your drawings, documentation, and presentation?" It gives no
-weights ([Q8](open-questions.md)).
+weights ([Q8](open-questions.md)). Economic choices are still graded after the cost analysis was cancelled, on the
+reasoning behind them rather than on a cost model (2026-12-10).
 
 ### What it means for the design
 
@@ -258,6 +262,6 @@ weights ([Q8](open-questions.md)).
 | GD&T | The [critical-to-function features](manufacturing.md#critical-to-function-features) are the main callouts. |
 | Torque specs | Housing bolts are sized against the 300 psig design pressure ([D32](decisions.md)). |
 | Consumables in the BOM | Anything used inside the housing sits in refrigerant. See [materials.md](materials.md#consumables). |
-| Material and cost comparisons | [materials.md](materials.md) and [economics.md](economics.md) are the sources for these two supporting documents. |
-| Cost per pump | The cost model in [economics.md](economics.md) has to produce a number. |
+| Material comparison | [materials.md](materials.md) is the source for this supporting document. The cost comparison was dropped on 2026-12-10. |
+| Cost per pump | A rough estimate is enough since 2026-12-10. It comes from [economics.md](economics.md#cost-model-structure). |
 | Duty cycle | Continuous ([Interpretation](#interpretation)). |

@@ -43,8 +43,9 @@ All due on the day of the final presentation (date not given yet). Full requirem
   parts get GD&T and, if cast or molded, parting line, draft, gates and ejectors.
 - Assembly drawings with exploded views, a BOM (with consumables) and fastener torque specs.
 - Drawings on paper at B size (11 × 17 in), and as PDF.
-- Material comparisons and cost comparisons (PDF).
-- A 10-minute presentation, Q&A included, that gives the predicted production cost per pump.
+- Material comparisons (PDF). Cost comparisons were dropped on 2026-12-10, when the cost analysis was cancelled.
+- A 10-minute presentation, Q&A included, that gives the predicted production cost per pump (a rough estimate is
+  fine).
 
 ## Repo map
 

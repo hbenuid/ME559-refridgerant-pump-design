@@ -15,9 +15,17 @@ unit cost = material
           + overhead and scrap allowance
 ```
 
-The repo has no numbers yet for the parts we make. They are costed in aPriori 26 (in Citrix,
-[D6](decisions.md#d6-tooling)) from the teammates' Onshape models, exported as STEP, at 7,000/yr: material, processing
-and tooling per part. Bought parts (motor, magnetic coupling, bearings, seals, valves) use catalogue prices or quotes.
+The repo has no numbers yet for the parts we make. The plan was to cost them in aPriori 26 (in Citrix,
+[D6](decisions.md#d6-tooling)) from the teammates' Onshape models. On 2026-12-10 aPriori was not working and the
+professor cancelled the cost analysis ([requirements.md](requirements.md#course-guidance)). What is left:
+
+- A **rough estimate of the cost per pump** for the talk. Bought parts (motor, magnetic coupling, O-rings, fasteners)
+  use catalog prices or quotes. Made parts get a simple estimate: material weight × price, plus machining time × a
+  shop rate. Mark it as an estimate.
+- The **economic reasoning**, which is still graded: why each process, material and make-or-buy choice is the cheaper
+  sound option at 7,000 a year ([levers](#economic-levers)).
+- No cost comparison PDF: that deliverable was dropped.
+
 Cite every source in [references.md](references.md).
 
 The team's tracker (2026-12-03) marks the costing done: each made part (material, casting, machining, heat treat,
@@ -31,10 +39,9 @@ Purchased-part prices so far, at one-off distributor prices (a quote at 7,000/yr
 | Motor ([D35](decisions.md)) | WEG 00236ET3E56C-S | about $448–526 | Distributor listings, 2026-12-01 ([references.md](references.md#motor-catalogs)) (check) |
 | Motor, alternative | Baldor VEM3555 | about $1,075 | MRO Supply listing, 2026-12-01 (check) |
 
-The final presentation has to state the predicted production cost per pump, and a cost comparison document (PDF) is
-one of the supporting deliverables ([requirements.md](requirements.md#final-deliverables)). Each purchased part needs
-a vendor part number for its drawing anyway, so catalog prices or quotes for those parts can feed the purchased-parts
-line directly.
+The final presentation states the predicted production cost per pump; a rough estimate is fine
+([requirements.md](requirements.md#final-deliverables)). Each purchased part needs a vendor part number for its
+drawing anyway, so catalog prices or quotes for those parts can feed the purchased-parts line directly.
 
 ## Economic levers
 
