@@ -116,65 +116,73 @@ def span(pair):
     return f"{money(pair[0])}–{money(pair[1])}"
 
 
-def main():
-    parts = load(STEP)
-    made = made_parts(parts)
-
-    print("### Parts we make\n")
-    print("| Part | Material, form | Qty | Stock weight, lb | Metal, each | Machining, h | Extra operation | "
-          "Each | Per pump | Work |")
-    print("|---|---|---|---|---|---|---|---|---|---|")
-    made_total = [0.0, 0.0]
-    for name, material, form, qty, lb, metal, hours, extra, each, work in made:
-        per = (each[0] * qty, each[1] * qty)
-        made_total = [made_total[i] + per[i] for i in (0, 1)]
-        print(f"| {name} | {material}, {form} | {qty} | {lb:.2f} | {span(metal)} | {hours[0]:.2f}–{hours[1]:.2f} | "
-              f"{span(extra) if extra else '—'} | {span(each)} | {span(per)} | {work} |")
-    print(f"| **Total** | | | | | | | | **{span(made_total)}** | |")
+def estimate():
+    """Every number the estimate reports, low and high, as a dict (also used by calcs/cost_document.py)."""
+    made = made_parts(load(STEP))
+    made_total = [sum(each[i] * qty for _, _, _, qty, _, _, _, _, each, _ in made) for i in (0, 1)]
     split = {"Metal": [0.0, 0.0], "Machining": [0.0, 0.0], "Extra operations": [0.0, 0.0]}
     for _, _, _, qty, _, metal, hours, extra, _, _ in made:
         for i in (0, 1):
             split["Metal"][i] += metal[i] * qty
             split["Machining"][i] += hours[i] * SHOP_RATE[i] * qty
             split["Extra operations"][i] += (extra[i] if extra else 0) * qty
-    print("\nMade parts split: " + "; ".join(f"{k.lower()} {span(v)}" for k, v in split.items()) + ".")
-
-    print("\n### Bought parts\n")
-    print("| Part | Qty | Price each | Per pump | Basis |")
-    print("|---|---|---|---|---|")
-    bought_total = [0.0, 0.0]
-    for desc, qty, price, basis in BOUGHT:
-        per = (price[0] * qty, price[1] * qty)
-        bought_total = [bought_total[i] + per[i] for i in (0, 1)]
-        print(f"| {desc} | {qty} | {span(price)} | {span(per)} | {basis} |")
-    print(f"| **Total** | | | **{span(bought_total)}** | |")
-
+    bought = [(desc, qty, price, (price[0] * qty, price[1] * qty), basis) for desc, qty, price, basis in BOUGHT]
+    bought_total = [sum(b[3][i] for b in bought) for i in (0, 1)]
     assembly = tuple(ASSEMBLY_HOURS[i] * ASSEMBLY_RATE[i] for i in (0, 1))
     tooling = tuple(t / UNITS for t in TOOLING)
     scrap = tuple(SCRAP[i] * (made_total[i] + assembly[i]) for i in (0, 1))
     lines = [
-        ("Bought parts", bought_total),
-        ("Parts we make", made_total),
+        ("Bought parts", tuple(bought_total)),
+        ("Parts we make", tuple(made_total)),
         ("Assembly and test", assembly),
         ("Scrap and rework", scrap),
         ("Tooling, spread over 35,000 pumps", tooling),
     ]
     total = tuple(sum(v[i] for _, v in lines) for i in (0, 1))
-    mid = (total[0] + total[1]) / 2
+    motor, coupling = BOUGHT[0][2], BOUGHT[1][2]
+    both = (motor[0] + coupling[0], motor[1] + coupling[1])
+    return {
+        "made": made, "made_total": tuple(made_total), "split": split, "bought": bought,
+        "bought_total": tuple(bought_total), "lines": lines, "total": total, "mid": sum(total) / 2,
+        "motor": motor, "coupling": coupling, "both": both,
+        "without_motor": tuple(total[i] - motor[i] for i in (0, 1)),
+        "without_both": tuple(total[i] - both[i] for i in (0, 1)),
+    }
+
+
+def main():
+    e = estimate()
+
+    print("### Parts we make\n")
+    print("| Part | Material, form | Qty | Stock weight, lb | Metal, each | Machining, h | Extra operation | "
+          "Each | Per pump | Work |")
+    print("|---|---|---|---|---|---|---|---|---|---|")
+    for name, material, form, qty, lb, metal, hours, extra, each, work in e["made"]:
+        per = (each[0] * qty, each[1] * qty)
+        print(f"| {name} | {material}, {form} | {qty} | {lb:.2f} | {span(metal)} | {hours[0]:.2f}–{hours[1]:.2f} | "
+              f"{span(extra) if extra else '—'} | {span(each)} | {span(per)} | {work} |")
+    print(f"| **Total** | | | | | | | | **{span(e['made_total'])}** | |")
+    print("\nMade parts split: " + "; ".join(f"{k.lower()} {span(v)}" for k, v in e["split"].items()) + ".")
+
+    print("\n### Bought parts\n")
+    print("| Part | Qty | Price each | Per pump | Basis |")
+    print("|---|---|---|---|---|")
+    for desc, qty, price, per, basis in e["bought"]:
+        print(f"| {desc} | {qty} | {span(price)} | {span(per)} | {basis} |")
+    print(f"| **Total** | | | **{span(e['bought_total'])}** | |")
 
     print("\n### Cost per pump\n")
     print("| Line | Low | High | Share of the middle |")
     print("|---|---|---|---|")
-    for name, (lo, hi) in lines:
-        print(f"| {name} | {money(lo)} | {money(hi)} | {((lo + hi) / 2) / mid:.0%} |")
-    print(f"| **Cost per pump** | **{money(total[0])}** | **{money(total[1])}** | |")
+    for name, (lo, hi) in e["lines"]:
+        print(f"| {name} | {money(lo)} | {money(hi)} | {((lo + hi) / 2) / e['mid']:.0%} |")
+    print(f"| **Cost per pump** | **{money(e['total'][0])}** | **{money(e['total'][1])}** | |")
 
-    motor = BOUGHT[0][2]
-    coupling = BOUGHT[1][2]
-    both = (motor[0] + coupling[0], motor[1] + coupling[1])
-    print(f"\nWithout the motor: {span(tuple(total[i] - motor[i] for i in (0, 1)))}. Without the motor and the "
-          f"coupling: {span(tuple(total[i] - both[i] for i in (0, 1)))}. The motor and the coupling together: "
-          f"{span(both)}, {(both[0] + both[1]) / 2 / mid:.0%} of the middle. Middle of the range: {money(mid)}.")
+    both = e["both"]
+    print(f"\nWithout the motor: {span(e['without_motor'])}. Without the motor and the "
+          f"coupling: {span(e['without_both'])}. The motor and the coupling together: "
+          f"{span(both)}, {(both[0] + both[1]) / 2 / e['mid']:.0%} of the middle. Middle of the range: "
+          f"{money(e['mid'])}.")
 
 
 if __name__ == "__main__":
