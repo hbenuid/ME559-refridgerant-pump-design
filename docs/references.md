@@ -166,6 +166,38 @@ Where a page refused automated reading, the claim rests on a search summary and 
   gives no package part numbers. Nu-Calgon 4314-66 is the gallon (Zoro, <https://www.zoro.com/k/ultra-32-3maf/>) and
   4314-64 the quart; Copeland 2311777 is RL32-3MAF in a gallon. All three from search summaries.
 
+## Cost estimate sources
+
+Found on 2026-12-10 for the [rough cost per pump](economics.md#rough-cost-per-pump). Most prices for the bought and
+made parts aren't published; where a page refused automated reading, the claim rests on a search summary and says so.
+The motor prices are under [supplier sources](#supplier-sources) and the material prices in
+[materials.md](materials.md) (Granta).
+
+- Fabcon, *CNC Machining Hourly Rates 2026: Complete US Pricing Guide*, last updated 2026-04-17
+  (<https://fabcon.com/articles/?p=302>). Read directly. CNC lathe about $50–100/h, 3-axis mill $35–60/h,
+  production work $70–150/h. A machining vendor's article that quotes third-party sources and gives no method of its
+  own (check). Used for the shop rate.
+- Global Sources, *Magnetic coupling suits drive pumps*, model RM-04-01, $300, 2023, torque not given
+  (<https://www.globalsources.com/knowledge/magnetic-coupling-suits-drive-pumps/>). From a search summary (check).
+  The low end of the coupling price.
+- IndiaMART, *Magnetic Couplings* listings (<https://m.indiamart.com/impcat/magnetic-couplings.html>): a 4 in
+  disc-type permanent magnetic coupling, 5 N·m (44 in·lbf), 1,000 RPM, ₹125,000, no can stated. From a search summary
+  (check). The high end of the coupling price, converted at 88 ₹/$ (check the rate).
+- Dandong Foundry, gray iron sand castings listed at 1.20–1.31 USD/kg (about $0.54–0.59/lb), undated, terms not stated
+  (<http://www.iron-foundry.com>). From a search summary (check). Below our $1.00/lb low end, which allows for a US
+  foundry.
+- Alibaba.com Seller Blog, *Nitriding Surface Hardening: Technical Guide for B2B Suppliers*, 2026
+  (<https://seller.alibaba.com/blogs/2026/southeast-asia/metalworking/nitriding-surface-hardening-guide-alibaba-b2b>):
+  gas nitriding about $10–50 per part at high volume, with no source given. From a search summary (check). Used for
+  the rotor's nitriding.
+- Zoro listings, for the check against market prices: a Fluid-o-Tech stainless rotary vane pump, 9.9 GPM, $870.99
+  (<https://zoro.com/fluid-o-tech-rotary-vane-pump-stainless-steel-99-gpm-lo1800cn0nv0000/i/G9347186>), and an
+  Oberdorfer 1 hp stainless magnetic-drive gear pump, $8,481.99
+  (<https://www.zoro.com/oberdorfer-1-hp-stainless-steel-magnetic-drive-gear-pump-115230v-sm21016cwm1-n47/i/G7890093>).
+  Zoro refused automated reading, so both rest on search summaries (check).
+- No price was found for HVOF coating, assembly labour, casting patterns or the carbon-graphite parts. Those inputs
+  are our estimates.
+
 ## Course material
 
 Lecture files received 2026-12-03 as a Google Drive download, and the deliverables handout as a PDF on 2026-12-10.

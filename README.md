@@ -92,6 +92,7 @@ uv run calcs/bom.py                  # the BOM from the 2026-12-09 assembly, wit
 uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reproduced and checked against the CAD;
                                      # give a path to check a newer workbook
 uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report
+uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the 2026-12-09 assembly (about 10 s)
 ```
 
 Each script prints Markdown tables that are pasted into the docs.
