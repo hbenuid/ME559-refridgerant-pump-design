@@ -263,12 +263,15 @@ numbers is reproduced in `calcs/` yet; the docs mark them as the team's.
   [manufacturing.md](manufacturing.md#tolerance-analysis). It cites the GD&T evaluation workbook and the CAD guide
   v1.1 for its part sizes (neither received). Its sizes match the CAD of 2026-12-08 apart from three, listed in
   [manufacturing.md](manufacturing.md#checked-against-the-locked-cad).
-- The team's drawings, Onshape DXF exports, in two batches the same day (not in the repo): R3-00 assembly; R3-01
-  housing and a second machined-housing drawing, R3-01-PC; R3-02 front cover; R3-03 and R3-05 end plates; R3-04 cam
-  ring; R3-06 rotor; R3-07 vane; R3-08 shaft; R3-09 bushing; R3-13 motor adapter; the raw castings R3-01-R (with its
-  mold and core sheets), R3-02-R and R3-13-R (with its core); the team's B-size template; and an exploded-view draft
-  of 2026-11-15. The second batch changed R3-01-PC, R3-01-R and R3-02-R only. Checked in
-  [manufacturing.md](manufacturing.md#drawing-check-2026-12-10); the redlines went back to the team as PDFs.
+- The team's drawings, Onshape DXF exports, in two batches the same day: R3-00 assembly; R3-01 housing and a second
+  machined-housing drawing, R3-01-PC; R3-02 front cover; R3-03 and R3-05 end plates; R3-04 cam ring; R3-06 rotor;
+  R3-07 vane; R3-08 shaft; R3-09 bushing; R3-13 motor adapter; the raw castings R3-01-R (with its mold and core
+  sheets), R3-02-R and R3-13-R (with its core); the team's B-size template; and an exploded-view draft of 2026-11-15.
+  The second batch changed R3-01-PC, R3-01-R and R3-02-R only. Checked in
+  [manufacturing.md](manufacturing.md#drawing-check-2026-12-10). The originals aren't in the repo, but the redlines in
+  [cad/drawings/2026-12-10/redlines/](../cad/drawings/2026-12-10/redlines/) are the second batch plus a red layer, and
+  [cad/drawings/2026-12-10/corrected/](../cad/drawings/2026-12-10/corrected/) has the same drawings with the fixes
+  made.
 
 ### Team files not in the repo
 

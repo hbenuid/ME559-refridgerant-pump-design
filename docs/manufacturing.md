@@ -403,8 +403,14 @@ The team's drawings came as Onshape DXF exports on 2026-12-10, in two batches th
 ([D45](decisions.md)), the [tolerance stacks](#tolerance-analysis), the routes above and the decisions. The second
 batch changed only R3-01-PC (pin hole located, the six tapped holes put on a Ø5.250 in bolt circle), R3-01-R (a mold
 sheet and a core sheet added) and R3-02-R (one wrong note line removed, and a mold section added that shows the
-parting line at the flange's rear face). The redlines went back to the team the same
-day as PDFs, kept outside the repo, cut down to the worst mistakes on each drawing.
+parting line at the flange's rear face). Two sets went back to the team the same day,
+as PDFs: redlines, cut down to the worst mistakes on each drawing, and corrected drawings with those fixes made, as a
+guide for the changes in Onshape. Their DXFs are in [cad/drawings/2026-12-10/](../cad/drawings/2026-12-10/). On a
+corrected drawing, an underlined size is not to scale: the shape behind it still has to change in Onshape (the R3-01
+pin hole, the R3-01-R core, the R3-13 pilot, the R3-13-R motor flange and core), and the section views of R3-00 and
+R3-13 still have to be drawn there. Some values on the corrected drawings are suggestions to confirm, not decisions:
+the casting tolerance grade (ISO 8062-3 DCTG 10), the gate and riser positions, the rotor's sizes before nitriding,
+the shaft's coating thickness and the split lock washer under the hub nut, which isn't in [bom.md](bom.md).
 
 None of the drawings is ready to release. The cartridge, rotor, vane and shaft drawings are close: their datums and
 tolerances mostly match the stacks. The housing, the motor adapter and the casting drawings need the most work.
