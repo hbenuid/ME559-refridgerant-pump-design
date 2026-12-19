@@ -14,6 +14,8 @@ are replaced with the part's own. The views are hidden-line projections of a 3D 
   KTR gives no wall, flange or magnet thickness, so those are drawn approximately and not dimensioned.
 - R3-15a and R3-15b, the keys; R3-16 and R3-17, the dowel pins; R3-18, the cover O-ring: modelled from the
   makers' catalog sizes.
+- R3-23 and R3-24, the hub nut and washer: modelled from their standards' sizes (ASME B18.2.2 and B18.21.1). They
+  are fasteners, which need no drawing, but are drawn at the user's request (D49, update of 2026-12-10).
 
 Every dimension is reference unless it carries a tolerance: the maker controls the part. The sources are in
 docs/references.md and the choices in docs/decisions.md (D49, D50).
@@ -265,10 +267,11 @@ class View:
         """A centre-line circle, such as a bolt circle."""
         self.sheet.msp.add_circle(self.to_sheet(c), self.k * r, dxfattribs={"layer": "CENTER"})
 
-    def dim(self, p1, p2, offset, text="<>", horizontal=None, dec=3, tol=None, limits=None):
+    def dim(self, p1, p2, offset, text="<>", horizontal=None, dec=3, tol=None, limits=None, beside=None):
         """A linear dimension between two model points. `offset` (sheet in) sets the dimension line from the farther
         point: positive is up for a horizontal dimension and right for a vertical one. The value is measured from
-        the model; `text` may add to it ("Ø<>"). `tol` is ± and `limits` is (upper, lower) deviation."""
+        the model; `text` may add to it ("Ø<>"). `tol` is ± and `limits` is (upper, lower) deviation. `beside`
+        (sheet in, from the middle of the dimension line) moves the text out of a dimension too narrow to hold it."""
         a, b = self.to_sheet(p1), self.to_sheet(p2)
         if horizontal is None:
             horizontal = abs(b[0] - a[0]) >= abs(b[1] - a[1])
@@ -289,6 +292,9 @@ class View:
             if not horizontal:
                 location = (base[0] + 0.40, base[1])
                 override["dimtmove"] = 2
+        if beside is not None:
+            location = (base[0] + beside[0], base[1] + beside[1])
+            override["dimtmove"] = 2
         d = self.sheet.msp.add_linear_dim(base=base, p1=a, p2=b, angle=angle, dimstyle="R3", text=text,
                                           location=location, override=override, dxfattribs={"layer": "DIM"})
         if tol is not None:
@@ -369,7 +375,7 @@ class Sheet:
             self.text(f"{i}.", (x, y), height=0.10)
             # no break inside a part number or before a unit: textwrap splits only on ASCII spaces, so these are tied
             # with no-break spaces, which print as spaces
-            for word in (" °F", " IN-LBF", " PSI", " PSIG", " BAR", " 46510", " N1239", " B17", " B18"):
+            for word in (" °F", " IN-LBF", " PSI", " PSIG", " BAR", " 46510", " N1239", " B17", " B18", " UNF"):
                 note = note.replace(word, "\u00a0" + word[1:])
             for line in textwrap.wrap(note, NOTE_WIDTH, break_on_hyphens=False):
                 if y - 0.10 < FRAME[1] + 0.04:
@@ -558,6 +564,78 @@ def r3_18():
     side.axis((-0.2, 0, 0), (0.2, 0, 0))
     side.dim((0, 0, r_out), (cs, 0, r_out), 0.4, horizontal=True, tol=0.004)
     View(sheet, ring, *ISO, centre=(14.2, 6.4), scale=0.5, hidden=False, label="ISOMETRIC VIEW\\PSCALE 1:2")
+    return sheet
+
+
+# The hub nut and washer: no material, maker's part number or locking chosen yet (docs/bom.md, Q21, Q35)
+HUB_STACK_OPEN = ("MATERIAL, FINISH, VENDOR PART NO. AND LOCKING NOT YET CHOSEN (Q21, Q35). LOCK MECHANICALLY: NO"
+                  " THREAD LOCKER IN THE CAN. NO TORQUE IS SET UNTIL THE LOCKING IS CHOSEN.")
+HUB_STACK_VENDOR = "VENDOR: McMASTER-CARR, FOR THE PROTOTYPE (BOM). VENDOR PART NO. PER NOTE 4."
+
+
+def r3_23():
+    """Hex jam nut 3/8-24 UNF, ASME B18.2.2 (2010, Table 4): width across flats .551/.562, across corners .628/.650,
+    jam nut thickness .210/.227 in. Drawn at the largest sizes, as the team's CAD has them: 9/16 across flats,
+    0.227 thick, double chamfered 30° to a circle the width across flats, with a Ø.330 bore (the thread's minor
+    diameter) countersunk 90° to Ø.375 on both faces."""
+    f, h = 0.5625, 0.227
+    g = f / math.cos(math.radians(30))
+    rf = f / 2
+    up = (bd.Align.CENTER, bd.Align.CENTER, bd.Align.MIN)
+    hexagon = bd.extrude(bd.RegularPolygon(g / 2, 6), h)              # corners on ±X, flats on ±Y
+    run = (h / 2) / math.tan(math.radians(30))                        # the 30° chamfer grows outward this much
+    profile = bd.Plane.XZ * bd.Polygon((0, 0), (rf, 0), (rf + run, h / 2), (rf, h), (0, h), align=None)
+    nut = hexagon & bd.revolve(profile, bd.Axis.Z)
+    csk = (0.375 - 0.330) / 2
+    nut -= bd.Cylinder(0.330 / 2, h, align=up)
+    nut -= bd.Cone(0.375 / 2, 0.330 / 2, csk, align=up)
+    nut -= bd.Pos(0, 0, h - csk) * bd.Cone(0.330 / 2, 0.375 / 2, csk, align=up)
+    nut = along_x(nut)                                                # axis on X, corners on ±Z, flats on ±Y
+    sheet = Sheet("R3-23", "HUB NUT, 3/8-24 HEX JAM", "5:1", "NOT YET CHOSEN,\\PSEE NOTE 4", "SEE NOTE 4", [
+        REFERENCE,
+        HUB_STACK_VENDOR,
+        "HEX JAM NUT, 3/8-24 UNF-2B, DOUBLE CHAMFERED, PER ASME B18.2.2.",
+        HUB_STACK_OPEN,
+        "USED ON: SHAFT R3-08, CLAMPS INNER MAGNET ROTOR R3-10 OVER WASHER R3-24. 1 PER PUMP. WETTED BY R-134a AND"
+        " POE OIL.",
+    ])
+    front = View(sheet, nut, *FRONT, centre=(4.6, 6.6), scale=5)
+    front.axis((0, 0, 0), (h, 0, 0), extend=0.4)
+    front.dim((0, 0, rf), (h, 0, rf), 0.75, limits=(0.0, -0.017))
+    end = View(sheet, nut, *RIGHT, centre=(9.4, 6.6), scale=5)
+    end.centre_mark((h, 0, 0), g / 2)
+    end.dim((h, -rf, -g / 4), (h, rf, -g / 4), -1.3, horizontal=True, limits=(0.0, -0.0115))
+    end.dim((h, 0, -g / 2), (h, 0, g / 2), 1.2, horizontal=False, limits=(0.0005, -0.0215))
+    a = math.radians(135)
+    end.leader((h, 0.165 * math.cos(a), 0.165 * math.sin(a)), "3/8-24 UNF-2B THRU", -0.9, 2.5)
+    View(sheet, nut, *ISO, centre=(13.6, 6.4), scale=3, hidden=False, label="ISOMETRIC VIEW\\PSCALE 3:1")
+    return sheet
+
+
+def r3_24():
+    """Type A plain washer, 3/8 N (narrow, the SAE series), ASME B18.21.1-2009, which took in B18.22.1: inside
+    diameter .406 +.015/-.005, outside diameter .812 +.015/-.007, thickness .065 (.051 to .080) in."""
+    od, inside, t = 0.812, 0.406, 0.065
+    washer = ring_with_bore(od, t, inside)
+    sheet = Sheet("R3-24", "HUB WASHER, 3/8 TYPE A N", "5:1", "NOT YET CHOSEN,\\PSEE NOTE 4", "SEE NOTE 4", [
+        REFERENCE,
+        HUB_STACK_VENDOR,
+        "TYPE A PLAIN WASHER, 3/8 N (NARROW, SAE), PER ASME B18.21.1 (FORMERLY B18.22.1).",
+        HUB_STACK_OPEN,
+        "USED ON: SHAFT R3-08, UNDER HUB NUT R3-23, AGAINST INNER MAGNET ROTOR R3-10. 1 PER PUMP. WETTED BY R-134a"
+        " AND POE OIL.",
+        "IN THE TEAM'S CAD THE BORE SITS ON THE ROOT FILLET OF THE SHAFT'S THREAD: A BORE CHAMFER OR A SMALLER"
+        " FILLET IS STILL TO CHOOSE (CHECK).",
+    ])
+    front = View(sheet, washer, *FRONT, centre=(4.6, 6.6), scale=5)
+    front.axis((0, 0, 0), (t, 0, 0), extend=0.4)
+    front.dim((0, 0, od / 2), (t, 0, od / 2), 0.5, limits=(0.015, -0.014), beside=(0.45, 0.0))
+    front.dim((t, 0, -od / 2), (t, 0, od / 2), 1.0, text="Ø<>", limits=(0.015, -0.007))
+    end = View(sheet, washer, *RIGHT, centre=(9.6, 6.6), scale=5)
+    end.centre_mark((t, 0, 0), od / 2)
+    a = math.radians(225)
+    end.leader((t, inside / 2 * math.cos(a), inside / 2 * math.sin(a)), "Ø.406 +.015/-.005 THRU", -1.6, -1.9)
+    View(sheet, washer, *ISO, centre=(13.6, 6.4), scale=3, hidden=False, label="ISOMETRIC VIEW\\PSCALE 3:1")
     return sheet
 
 
@@ -762,7 +840,7 @@ def compare(step=HERE.parent / "2026-12-10__Mag_pump_assembly.step"):
 
 
 PARTS = {"R3-10": r3_10, "R3-11": r3_11, "R3-12": r3_12, "R3-14": r3_14, "R3-15a": r3_15a, "R3-15b": r3_15b,
-         "R3-16": r3_16, "R3-17": r3_17, "R3-18": r3_18}
+         "R3-16": r3_16, "R3-17": r3_17, "R3-18": r3_18, "R3-23": r3_23, "R3-24": r3_24}
 
 if __name__ == "__main__":
     if "--compare" in sys.argv:

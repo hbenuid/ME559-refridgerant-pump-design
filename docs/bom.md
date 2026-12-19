@@ -149,6 +149,11 @@ The nut sits in liquid R-134a inside the can. How it is locked, and so its torqu
 ([Q21](open-questions.md), [Q35](open-questions.md)). Mechanical locking is preferred to thread locker inside the
 housing. Until that's settled, item 24 has no torque.
 
+Both have drawings, though fasteners need none ([D49](decisions.md), update of 2026-12-10): R3-23 and R3-24 in
+[cad/drawings/bought/](../cad/drawings/bought/). They show the sizes of the standards, ASME B18.2.2 for the nut and
+ASME B18.21.1 (which replaced B18.22.1) for the washer, and the CAD draws the same sizes. Their material, finish and
+part numbers are still to choose, so the sheets say so.
+
 ## Consumables
 
 | Item | Consumable | Where | Why |

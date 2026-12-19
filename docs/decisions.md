@@ -23,7 +23,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D17 | 2026-10-22 | The 50,000 h MTBF applies to the pump mechanism only | Decided |
 | D18 | 2026-10-22 | Tooling is amortized over 5 years of production (35,000 units) | Decided |
 | D19 | 2026-10-29 | Part numbers are assembly-coded | Superseded by D46 (2026-12-08): the team's R3-xx numbers |
-| D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided; torques in [bom.md](bom.md#screw-torques) (2026-12-08) |
+| D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided; torques in [bom.md](bom.md#screw-torques) (2026-12-08); the hub nut and washer drawn anyway, at the user's request (update 2026-12-10) |
 | D21 | 2026-10-29 | Materials are chosen with Ashby's method in Granta EduPack 2026 R1, Level 3 database | Decided |
 | D22 | 2026-11-03 | Granta screens use only numeric requirements as Limit stages, passing on the whole record; no hand-picked families | Decided |
 | D23 | 2026-11-03 | The metal stack is screened with a fracture toughness minimum of 10 ksi·in^0.5; the all-carbon stack is judged from supplier data | Decided |
@@ -52,7 +52,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D46 | 2026-12-08 | Part numbers: the team's R3-xx from the Onshape part names; bought parts, fasteners and consumables from R3-16 on | Decided; supersedes D19, answers [Q39](open-questions.md#answered) |
 | D47 | 2026-12-08 | Socket head cap screws: alloy steel ASTM A574, black oxide | Decided |
 | D48 | 2026-12-10 | Anti-rotation pin: press fit in the housing, clearance hole in the rear end plate | Decided; updates D45 for these two holes |
-| D49 | 2026-12-10 | Bought-part drawings: made in code on the team's B-size template; the coupling drawn as KTR's MINEX-S SA 60/8; dowel pins and keys drawn too, the keys bought with rounded ends | Decided; an exception to D6's Onshape rule for these drawings only |
+| D49 | 2026-12-10 | Bought-part drawings: made in code on the team's B-size template; the coupling drawn as KTR's MINEX-S SA 60/8; dowel pins and keys drawn too, the keys bought with rounded ends; the hub nut and washer drawn too (update 2026-12-10) | Decided; an exception to D6's Onshape rule for these drawings only |
 | D50 | 2026-12-10 | O-rings: HNBR, Parker compound N1239-70; the cover O-ring is Parker 2-243 N1239-70 | Decided; answers [Q37](open-questions.md#answered) |
 
 ## D1: Liquid pump
@@ -291,6 +291,9 @@ gets no drawing.
 
 Update (2026-12-08): the BOM and every screw's torque are in [bom.md](bom.md), from
 [calcs/bom.py](../calcs/bom.py). The screw grade is [D47](#d47-socket-head-cap-screws-astm-a574).
+
+Update (2026-12-10): one exception. The hub nut R3-23 and washer R3-24 get drawings at the user's request
+([D49](#d49-bought-part-drawings-made-in-code-on-the-teams-template)). The screws still get none.
 
 ## D21: Materials selection method
 
@@ -900,6 +903,22 @@ CAD ([known issues](functional-design.md#known-issues-in-the-locked-design)).
 
 Still to do: the DRAWN name in the title blocks is blank; the vendor part numbers marked (check) in
 [references.md](references.md#bought-part-drawings) are to confirm before an order.
+
+Update (2026-12-10): the hub nut R3-23 and washer R3-24 are now drawn too, at the user's request, by the same script.
+This entry had left them out as fasteners, and [D20](#d20-fasteners-in-the-bom) gives fasteners no drawing. The screws
+still get none. Both are drawn at the sizes of their standards, which are the sizes the team's CAD of 2026-12-09
+draws:
+
+- **R3-23, hex jam nut 3/8-24 UNF-2B**, ASME B18.2.2 (2010, Table 4): 0.551–0.562 in across flats, 0.628–0.650 in
+  across the corners, 0.210–0.227 in thick, double chamfered. The CAD draws 0.5625, 0.650 and 0.227 in.
+- **R3-24, Type A plain washer 3/8 N** (narrow, the SAE series), ASME B18.21.1, which replaced B18.22.1: bore 0.406
+  +0.015/−0.005 in, outside 0.812 +0.015/−0.007 in, 0.051–0.080 in thick (0.065 in basic). The CAD draws 0.406,
+  0.812 and 0.065 in.
+
+Their material, finish, maker's part number and locking aren't chosen yet ([Q21](open-questions.md),
+[Q35](open-questions.md)), so the title blocks say "not yet chosen" and a note says so. The washer's sheet also notes
+that its bore sits on the root fillet of the shaft's thread in the CAD
+([CAD check](functional-design.md#what-it-means-1), point 3). The sheets are to be reissued once those are chosen.
 
 ## D50: O-rings: HNBR, Parker compound N1239-70
 

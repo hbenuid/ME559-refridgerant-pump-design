@@ -204,6 +204,15 @@ rests on a search summary and says so.
   size then compound (check with Parker).
 - Canyon Components, AS568 size chart (<https://www.canyoncomponents.com/as568-sizing-chart>): -243 is 4.109 ±0.028
   in inside diameter and 0.139 ±0.004 in cross-section. Read directly; a distributor's chart (check against AS568).
+- fasten.it, ASME B18.2.2 Table 4, hexagon nuts and hexagon jam nuts, 2010 edition
+  (<https://fasten.it/norms/norm/asme_b18.2.2_table_4>), read directly on 2026-12-10: the 3/8 jam nut on drawing
+  R3-23, 0.551–0.562 in across flats, 0.628–0.650 in across corners, 0.210–0.227 in thick. A distributor's copy of
+  the standard's table, and an older edition than the current B18.2.2-2022 (check against the standard).
+- AmesWeb, Type A plain washers, preferred sizes, per ASME B18.21.1-2009
+  (<https://amesweb.info/Fasteners/Washers/Type-A-Plain-Washers-Dimensions-Chart.aspx>), read directly on
+  2026-12-10: the 3/8 N washer on drawing R3-24, bore 0.406 +0.015/−0.005 in, outside 0.812 +0.015/−0.007 in,
+  thickness 0.065 in (0.051–0.080). B18.21.1-2009 took in B18.22.1, the standard the BOM names. A secondary chart
+  (check against the standard).
 - The team's B-size drawing template, an Onshape DXF received 2026-12-10
   ([received 2026-12-10](#received-2026-12-10)), kept as received in `cad/drawings/2026-12-10/template/`.
 

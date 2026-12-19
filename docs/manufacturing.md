@@ -535,9 +535,11 @@ professor whether he wants SLOF labels on the drawings, as they aren't standard 
 Heat-treat and coating specs go on the drawings: rotor gas nitrided to AMS 2759/6; shaft 17-4PH H1025 with HVOF
 WC-Co. Every drawing is exported to PDF and every part to STEP.
 
-The bought parts' drawings, R3-10 to R3-12, R3-14, R3-15a, R3-15b and R3-16 to R3-18, aren't in this plan: they are
-made in code on the team's template ([D49](decisions.md)), in [cad/drawings/bought/](../cad/drawings/bought/), with
-the maker and the maker's part number in a note. The can O-ring, R3-22, waits for its size from KTR.
+The bought parts' drawings, R3-10 to R3-12, R3-14, R3-15a, R3-15b, R3-16 to R3-18, R3-23 and R3-24, aren't in this
+plan: they are made in code on the team's template ([D49](decisions.md)), in
+[cad/drawings/bought/](../cad/drawings/bought/), with the maker and the maker's part number in a note. The hub nut
+R3-23 and washer R3-24 are fasteners, drawn at the user's request; their material and part numbers aren't chosen yet.
+The can O-ring, R3-22, waits for its size from KTR.
 
 ### Drawing check (2026-12-10)
 
