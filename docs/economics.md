@@ -50,7 +50,7 @@ The estimate and the economic reasoning behind the design are also written up fo
 [cost-and-economic-choices.pdf](cost-and-economic-choices.pdf) (5 pages, 2026-12-10), built by
 [calcs/cost_document.py](../calcs/cost_document.py), which runs the estimate itself.
 
-From [calcs/cost_estimate.py](../calcs/cost_estimate.py), 2026-12-10, on the team's CAD of 2026-12-09. Each input has
+From [calcs/cost_estimate.py](../calcs/cost_estimate.py), 2026-12-10, on the team's CAD of 2026-12-10. Each input has
 a low and a high value. The low total takes every low input, the high total every high one, so the real cost should
 fall inside the range, most likely near the middle. This is an estimate, not a quote (check).
 
@@ -59,14 +59,14 @@ fall inside the range, most likely near the middle. This is an estimate, not a q
 | Line | Low | High | Share of the middle |
 |---|---|---|---|
 | Bought parts | $774 | $1,966 | 65% |
-| Parts we make | $240 | $965 | 29% |
+| Parts we make | $238 | $961 | 28% |
 | Assembly and test | $35 | $120 | 4% |
-| Scrap and rework | $14 | $109 | 3% |
+| Scrap and rework | $14 | $108 | 3% |
 | Tooling, spread over 35,000 pumps | $1.00 | $3.00 | 0% |
-| **Cost per pump** | **$1,063** | **$3,163** | |
+| **Cost per pump** | **$1,062** | **$3,158** | |
 
-Without the motor: $594–$2,651. Without the motor and the coupling: $294–$1,231. The motor and the coupling together:
-$769–$1,932, 64% of the middle. Middle of the range: $2,113.
+Without the motor: $593–$2,646. Without the motor and the coupling: $293–$1,226. The motor and the coupling together:
+$769–$1,932, 64% of the middle. Middle of the range: $2,110.
 
 What it means for the design:
 
@@ -76,7 +76,7 @@ What it means for the design:
 - **Tooling costs almost nothing per pump.** Three casting patterns and the machining fixtures come to $1–3 a pump
   over 35,000 pumps ([D18](decisions.md)). At 7,000 a year, sand casting the housing, cover and motor adapter needs
   no break-even argument.
-- **Machining, not metal, is the made parts' cost.** Of the made parts' $240–965, the metal is $57–184 and the
+- **Machining, not metal, is the made parts' cost.** Of the made parts' $238–961, the metal is $56–179 and the
   machining $152–672; nitriding and coating add $30–110. Fewer features and looser tolerances save money; a cheaper
   material barely does. The tolerance chart [below](#economic-levers) shows where.
 - **The 17-4PH shaft's price doesn't matter.** Its bar costs $3.46–12, against $38–132 for the finished shaft. That
@@ -89,7 +89,7 @@ What it means for the design:
 |---|---|---|---|---|---|---|---|---|---|
 | 01 Housing | ductile iron, cast | 1 | 25.62 | $26–$77 | 0.50–1.00 | — | $51–$177 | $51–$177 | Bores, faces, ports, bolt holes |
 | 02 Front Cover | ductile iron, cast | 1 | 9.86 | $9.86–$30 | 0.25–0.50 | — | $22–$80 | $22–$80 | Faces, O-ring groove, bolt holes |
-| 13 Motor Adapter | gray iron, cast | 1 | 13.65 | $14–$41 | 0.30–0.60 | — | $29–$101 | $29–$101 | Pilots, faces, two bolt circles |
+| 13 Motor Adapter | gray iron, cast | 1 | 12.15 | $12–$36 | 0.30–0.60 | — | $27–$96 | $27–$96 | Pilots, faces, two bolt circles |
 | 03 Front End Plate | gray iron, bar | 1 | 4.65 | $0.78–$2.70 | 0.30–0.60 | — | $16–$63 | $16–$63 | Ports, bushing bore, face lapped |
 | 05 Rear End Plate | gray iron, bar | 1 | 4.65 | $0.78–$2.70 | 0.30–0.60 | — | $16–$63 | $16–$63 | Ports, bushing bore, face lapped |
 | 04 Cam Ring | gray iron, bar | 1 | 2.92 | $0.49–$1.69 | 0.20–0.40 | — | $10–$42 | $10–$42 | Bored and honed |
@@ -97,7 +97,7 @@ What it means for the design:
 | 08 Shaft | 17-4PH, bar | 1 | 1.16 | $3.46–$12 | 0.30–0.60 | $20–$60 | $38–$132 | $38–$132 | Turned, keyways, ground; HVOF WC-Co journals |
 | 07 Vane | carbon, bar | 7 | 0.01 | $0.08–$0.53 | 0.03–0.08 | — | $1.75–$8.87 | $12–$62 | Molded blank, ground (carbon supplier) |
 | 09 Bushing | carbon, bar | 2 | 0.12 | $0.75–$5.02 | 0.08–0.17 | — | $4.91–$22 | $9.82–$43 | Molded blank, ground (carbon supplier) |
-| **Total** | | | | | | | | **$240–$965** | |
+| **Total** | | | | | | | | **$238–$961** | |
 
 ### Bought parts
 
@@ -117,7 +117,7 @@ What it means for the design:
 
 | Input | Low | High | Basis |
 |---|---|---|---|
-| Part weights | — | — | Volume of each part in the 2026-12-09 STEP × a typical density (ductile iron 0.256, gray iron 0.260, 4140 0.284, 17-4PH 0.282, impregnated carbon 0.090 lb/in³) (check) |
+| Part weights | — | — | Volume of each part in the 2026-12-10 STEP × a typical density (ductile iron 0.256, gray iron 0.260, 4140 0.284, 17-4PH 0.282, impregnated carbon 0.090 lb/in³) (check) |
 | Casting weight | Finished weight × 1.15 | — | Machining stock (estimate) |
 | Bar size | Smallest round bar holding the part, + 0.125 in on diameter and length | — | Turning, facing and cut-off (estimate) |
 | Iron castings | $1.00/lb | $3.00/lb | Estimate. A Chinese foundry lists gray iron at about $0.54–0.59/lb; a US foundry costs more (check with a foundry) |
@@ -139,10 +139,10 @@ found. A quote at 7,000 a year would be lower, so the low end is not a floor.
 - **By hand (verification).** Housing, low end: 25.62 lb × $1.00/lb + 0.50 h × $50/h = $51, as in the table.
 - **Against market prices (validation).** Catalog pumps sell for more than they cost to make, so they bound the
   estimate from above. A Fluid-o-Tech stainless rotary vane pump of 9.9 GPM, pump only and probably with a shaft seal,
-  lists at $870.99. Our pump without the motor and the coupling costs $294–1,231: the top of that range is above
+  lists at $870.99. Our pump without the motor and the coupling costs $293–1,226: the top of that range is above
   what the Fluid-o-Tech pump sells for, so the high end is probably pessimistic and the real cost more likely sits in
   the lower half. An Oberdorfer 1 hp stainless magnetic-drive gear pump with its motor lists at $8,481.99, well
-  above our $1,063–3,163. Both prices come from search summaries of Zoro listings; the pages refused automated
+  above our $1,062–3,158. Both prices come from search summaries of Zoro listings; the pages refused automated
   reading (check).
 
 ## Economic levers
