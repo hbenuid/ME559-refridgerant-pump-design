@@ -1187,7 +1187,7 @@ For a 3D view, [calcs/cfd_pump_flow.py](../calcs/cfd_pump_flow.py) traces stream
 the pockets over a settled turn of stage 1 coloured by pressure, the liquid as streaks through a see-through pump
 from the port CFD, and from the preview a section through the rotor, the streamlines on a dark background, and a
 section travelling along the shaft. [calcs/frames_to_mp4.py](../calcs/frames_to_mp4.py) makes the frames a video.
-The frames go in `tmp/` (ignored), and the videos are kept outside the repo.
+The frames go in `tmp/` (ignored), and the videos in `media/` (ignored).
 
 ### Not modelled
 
