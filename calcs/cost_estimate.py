@@ -7,7 +7,7 @@ and a high value; the low total takes every low, the high total every high.
     made part   = stock weight x price per lb + machining hours x shop rate + extra operation (nitriding, coating)
     cost / pump = made parts + bought parts + assembly and test + tooling / 35,000 + scrap allowance
 
-- Weights come from the team's CAD of 2026-12-09 (cad/, the locked design of D45): each part's volume times its
+- Weights come from the team's CAD of 2026-12-10 (cad/, the locked design of D45): each part's volume times its
   density. Castings get a machining allowance on top; bar parts are cut from the smallest round bar that holds them.
 - Cast iron is priced per pound of finished casting (the foundry's price, which covers the metal, the mould and the
   cleaning). Bar is priced from Granta's price per volume, which is for metal in bulk; the high end allows for a

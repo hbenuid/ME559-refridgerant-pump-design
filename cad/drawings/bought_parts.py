@@ -813,7 +813,7 @@ def r3_14():
     return sheet
 
 
-def compare(step=HERE.parent / "2026-12-09__Mag_pump_assembly.step"):
+def compare(step=HERE.parent / "2026-12-10__Mag_pump_assembly.step"):
     """KTR's coupling against the hubs and can drawn in the team's CAD, as a Markdown table. The CAD's shaft axis is
     its Y axis, so a part's diameter is its X extent and its length its Y extent."""
     cad = {}

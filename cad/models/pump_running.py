@@ -1,4 +1,4 @@
-"""The team's pump assembly (Onshape, 2026-12-09), running.
+"""The team's pump assembly (Onshape, 2026-12-10), running.
 
 Reads the assembly STEP in cad/ and adds the mechanism: the shaft, rotor, keys, inner magnet hub and its nut and
 washer turn as one; the
@@ -6,13 +6,13 @@ outer magnet hub turns with them through the magnetic coupling (1:1, slip ignore
 its tip stays on the cam ring bore. WEG's motor (cad/vendor/, D35) replaces the team's placeholder block, seated on
 the adapter by its C-face, feet down (cad/models/weg_motor.py). The motor is one solid, so only the outer hub turns on the motor side.
 
-The vanes are radial. The 2026-12-03 STEP draws them all pushed in; the 2026-12-08 and 2026-12-09 ones draw four too
+The vanes are radial. The 2026-12-03 STEP draws them all pushed in; the 2026-12-08 to 2026-12-10 ones draw four too
 deep and two out into the ring. Here each vane is moved along its slot to where its 0.25 in tip radius touches the
 ring: the tip centre sits R_bore - r_tip from the ring centre. Ring, rotor and vane sizes are measured
 from the STEP, as calcs/cad_check.py measures them.
 
-The inner magnet hub gets the keyway it lacks. The 2026-12-09 STEP draws its bore at 0.500 in, line to line on the
-shaft's 0.500 in step (the 2026-12-08 one drew 0.700 in), but with no keyway for the 1/8 in hub key, which stands
+The inner magnet hub gets the keyway it lacks. The 2026-12-09 and 2026-12-10 STEPs draw its bore at 0.500 in, line
+to line on the shaft's 0.500 in step (the 2026-12-08 one drew 0.700 in), but with no keyway for the 1/8 in hub key, which stands
 0.0625 in above the shaft and so runs into the hub. Here the bore is made 0.500 in (nominal, line to line; the fit is
 not set) and a keyway is cut right through the hub, as wide as the key and as deep as its top, so the key fills it
 with no gap. ANSI B17.1 hub keyways allow some clearance over the key (check). Onshape stays the master: this shows
@@ -48,7 +48,7 @@ from inner_hub import fit_inner_hub
 from weg_motor import weg_motor
 
 HERE = Path(__file__).resolve().parent
-STEP = HERE / ".." / "2026-12-09__Mag_pump_assembly.step"
+STEP = HERE / ".." / "2026-12-10__Mag_pump_assembly.step"
 
 TURN = -1                    # -1: counterclockwise from the front cover (Q34 working assumption)
 REV_SECONDS = 3.0            # one revolution of the animation

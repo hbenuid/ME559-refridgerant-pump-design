@@ -67,6 +67,7 @@ All due on the day of the final presentation (date not given yet). Full requirem
 | [data/granta/](data/granta/) | Granta EduPack Pass/Fail tables, one per selection project ([materials.md](docs/materials.md#selection-in-granta)) |
 | [notes/](notes/) | Teammates' notes as received (Word, PDF), dated snapshots of the team task tracker and the team's tolerance workbook (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
 | `course/` | Course lecture files, on one machine only: git-ignored, because the repo is public. Their content is in the docs ([references.md](docs/references.md#course-material)) |
+| `media/` | Videos and animations for the presentation (CFD flow, pressure, the running pump), on one machine only: git-ignored, too big for git |
 | [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. One file isn't as received: `*_classed.step`, the team's parts file with its surface classing finished by `calcs/surface_classing.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py`, and `drawings/` review PDFs, all from text-to-cad. `drawings/2026-12-10/` holds the check of the team's drawings: redlines and corrected versions, as DXF ([drawing check](docs/manufacturing.md#drawing-check-2026-12-10)). `drawings/bought/` holds the bought parts' drawings, PDF and DXF on the team's template, made by `drawings/bought_parts.py` ([D49](docs/decisions.md)). `vendor/` holds makers' STEPs of purchased parts, as received |
 
 CAD lives in Onshape (link TBD) and Onshape is the master. STEP and PDF snapshots go in `cad/`. Design studies, FEA
@@ -86,19 +87,19 @@ uv run calcs/pressure_cases.py
 uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
 uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
-uv run calcs/cad_check.py            # measures the 2026-12-09 assembly in cad/ (about a minute); give a path for
+uv run calcs/cad_check.py            # measures the 2026-12-10 assembly in cad/ (about a minute); give a path for
                                      # another, --parts <file> to compare a parts-only export with it, and
                                      # --swap <file> to measure it with that export's changed parts in place
 uv run calcs/surface_classing.py     # checks and finishes the team's surface classing of 2026-12-10, writes the
                                      # classed STEP to cad/ (a few seconds)
-uv run calcs/bom.py                  # the BOM from the 2026-12-09 assembly, with screw torques (about 10 s)
+uv run calcs/bom.py                  # the BOM from the 2026-12-10 assembly, with screw torques (about 10 s)
 uv run calcs/material_comparison.py  # writes docs/material-comparison.pdf, the material comparison deliverable
 uv run calcs/cost_document.py        # writes docs/cost-and-economic-choices.pdf (runs the cost estimate, about 15 s)
 uv run calcs/design_document.py      # writes docs/design-calculations.pdf, the design calculations summary
 uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reproduced and checked against the CAD;
                                      # give a path to check a newer workbook
 uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report
-uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the 2026-12-09 assembly (about 10 s)
+uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the 2026-12-10 assembly (about 10 s)
 uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM, on the 2026-12-08 assembly; redraws
                                      # docs/figures/cfd/ (see its docstring for the run time; --report redraws from
                                      # the last run)
