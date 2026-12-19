@@ -81,8 +81,12 @@ Add each source when it is first used, and say what it's used for. Mark anything
 - Loss coefficients for the CFD hand check: 0.5 for a sharp-edged entry and 1.0 for an exit into a large space, with
   the Blasius friction factor 0.316 Re^−0.25 for a smooth pipe, as in standard fluid mechanics texts (for example
   White, *Fluid Mechanics*, chapter 6). From memory, not yet checked against the book (check).
-- text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11, and 0.11.21 on 2026-12-03. A second
-  STEP reader for the [CAD check](functional-design.md#cad-check): the same sizes and overlap volumes.
+- text-to-cad (<https://github.com/earthtojake/text-to-cad>), version 0.11.11, 0.11.21 on 2026-12-03 and 0.11.30 on
+  2026-12-19. A second STEP reader for the [CAD check](functional-design.md#cad-check): the same sizes and overlap
+  volumes. On 0.11.30 the [running model](functional-design.md#running-motion) and the
+  [motor fit](functional-design.md#fit-on-the-teams-adapter) were built again from scratch and give the same results:
+  the same motor fit table, and the same 30 fixed overlaps at every point of the turn. It builds with the same
+  build123d (0.13.0) and OpenCascade (OCP 8.0.1.1.0) as `uv.lock`.
 - Fastenal, *Mechanical Properties of Inch Fasteners* (rev. 2009-08-25,
   <https://crafter.fastenal.com/static-assets/pdfs/Mechanical_Properties_of_Inch_Fasteners.pdf>), read 2026-12-08.
   ASTM A574 socket head cap screws up to 1/2 in: proof stress 140,000 psi, minimum tensile strength 180,000 psi
