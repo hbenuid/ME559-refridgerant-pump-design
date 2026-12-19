@@ -107,6 +107,15 @@ uv run calcs/cfd_pumping.py          # animation of the pump at work, from that 
 uv run calcs/cfd_vanes.py            # CFD with the vanes moving, pumping element only (about 25 minutes)
 uv run calcs/cfd_pump.py --preview   # CFD of the whole pump with the vanes moving: half a turn from rest (about 20
                                      # minutes to solve); without --preview, four turns (about 2 hours, not run yet)
+uv run calcs/frames_to_mp4.py <frames> <out.mp4>   # PNG frames to an MP4, after a video script below
+```
+
+The CFD videos are drawn in ParaView, with its own Python (`pvbatch`), not with uv, after the CFD runs they show:
+
+```sh
+PVBATCH=/Applications/ParaView-6.2.1.app/Contents/bin/pvbatch
+$PVBATCH --force-offscreen-rendering calcs/cfd_videos.py <look>   # pockets, particles, front, glow or sweep
+$PVBATCH --force-offscreen-rendering calcs/cfd_pump_video.py      # the whole pump, the camera circling it
 ```
 
 Each script prints Markdown tables that are pasted into the docs.
