@@ -6,3 +6,6 @@ tmp/
 
 # Course lecture files: local only, never pushed (the repo is public; see AGENTS.md)
 course/
+
+# Videos and animations for the presentation: too big for git, kept on one machine
+media/
