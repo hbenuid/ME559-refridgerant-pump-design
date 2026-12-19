@@ -1096,7 +1096,11 @@ the colours are not the running pump's.*
 For a 3D view, [calcs/cfd_pump_flow.py](../calcs/cfd_pump_flow.py) traces streamlines through every saved moment,
 [calcs/cfd_pump_view.py](../calcs/cfd_pump_view.py) opens the result in ParaView to turn and play, and
 [calcs/cfd_pump_video.py](../calcs/cfd_pump_video.py) renders the frames of a video with the camera circling the pump.
-The frames go in `tmp/` (ignored), and the video is kept outside the repo.
+[calcs/cfd_videos.py](../calcs/cfd_videos.py) renders five more looks for the presentation, from all three CFD runs:
+the pockets over a settled turn of stage 1 coloured by pressure, the liquid as streaks through a see-through pump
+from the port CFD, and from the preview a section through the rotor, the streamlines on a dark background, and a
+section travelling along the shaft. [calcs/frames_to_mp4.py](../calcs/frames_to_mp4.py) makes the frames a video.
+The frames go in `tmp/` (ignored), and the videos are kept outside the repo.
 
 ### Not modelled
 
