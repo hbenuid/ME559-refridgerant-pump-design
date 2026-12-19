@@ -4,10 +4,11 @@ The BOM for the assembly drawing R3-00, in the drawing's format: item number, pa
 It goes in the upper-left corner of the sheet, with the item numbers as balloons on the exploded view
 ([final deliverables](requirements.md#final-deliverables)).
 
-[calcs/bom.py](../calcs/bom.py) builds it from the team's CAD of 2026-12-09, its revision of the design locked on
-2026-12-08 ([D45](decisions.md)). The script counts each part in the STEP and stops if a part in the file has no row,
-so the BOM can't miss a part. First written 2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which draws the
-hub nut, washer and motor screws that were added by hand before.
+[calcs/bom.py](../calcs/bom.py) builds it from the team's CAD of 2026-12-10, its latest revision of the design
+locked on 2026-12-08 ([D45](decisions.md)). The script counts each part in the STEP and stops if a part in the file
+has no row, so the BOM can't miss a part. First written 2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which
+draws the hub nut, washer and motor screws that were added by hand before, and on the 2026-12-10 file the same day,
+which changes no row.
 
 - **Part numbers** are the team's R3-xx, after the Onshape part names. Bought parts, fasteners and consumables carry
   on from R3-16 ([D46](decisions.md)).

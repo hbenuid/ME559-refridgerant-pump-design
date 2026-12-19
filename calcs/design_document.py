@@ -60,7 +60,7 @@ def basis():
 def sizing():
     return [
         p("2. Size of the pump", H1),
-        p("The locked design (team CAD of 2026-12-08, revised 2026-12-09) is a single-lobe pump: a round rotor "
+        p("The locked design (team CAD of 2026-12-08, revised 2026-12-09 and 2026-12-10) is a single-lobe pump: a round rotor "
           "turning off-centre in a round ring. Measured from the STEP file by <i>calcs/cad_check.py</i>:"),
         table([
             ["Item", "Value (in)", "Item", "Value (in)"],
@@ -72,7 +72,7 @@ def sizing():
             ["", "", "Ideal flow", "<b>11.75 GPM at 3,600 RPM</b> (11.26 at 3,450)"],
         ], [0.22, 0.2, 0.22, 0.36]),
         Spacer(1, 6),
-        figure(pump_frame(), "The team's CAD of 2026-12-09 from the front, cover and end plate removed: the rotor "
+        figure(pump_frame(), "The team's CAD of 2026-12-10 from the front, cover and end plate removed: the rotor "
                "(blue) with its seven carbon vanes (orange) in the round cam ring. A frame of the running-pump "
                "animation; the direction of rotation is assumed.", width=0.42),
         bullets([
@@ -266,8 +266,8 @@ def stacks():
             "<b>Side gap and leakage:</b> the stacks allow up to 0.0014 in of total side gap. If it all sits on one "
             "face, that face leaks about four times as much as with the rotor centred, so the model's 0.0005 in "
             "case is optimistic (open check).",
-            "Against the CAD, S3 and S8 still pass; S6 has to be rerun because the anti-rotation pin is now loose "
-            "in both of its holes.",
+            "Against the CAD, S3 and S8 still pass. S6 fails: the CAD of 2026-12-10 presses the anti-rotation pin "
+            "into the rear end plate as well as the housing, where D48 has a clearance hole in the plate.",
         ]),
     ]
 
@@ -287,8 +287,10 @@ def issues():
             ["No keyway in the inner or outer magnet hub", "Torque has no positive drive", "Drawing change"],
             ["Washer rests on the thread's root fillet; hub flush with its shaft step", "The hub may not clamp",
              "Axial location and locking open"],
-            ["Anti-rotation pin and ring dowels loose in their holes", "Location of the cartridge; stack S6 to rerun",
-             "Drawing change"],
+            ["Anti-rotation pin pressed into the rear plate too; ring dowels loose in their holes",
+             "Stack S6 fails; the cartridge has to be pulled off the pin at service", "CAD change (D48)"],
+            ["Adapter windows run out through its housing face, leaving four legs", "Machining; a guard for the "
+             "outer magnet hub (check)", "To check with the team"],
             ["Casting rounds R0.1, under the R0.12 minimum; no lead-in chamfer at the Ø4.375 bore", "Foundry and "
              "assembly", "Drawing change"],
             ["Mounting ears 1.013 in below the motor feet", "Mounting", "Mounting open"],

@@ -368,21 +368,29 @@ tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([ab
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
-- *Classing*, a parts file exported 2026-12-10 (Onshape's time stamp 2026-12-10T07:47:42Z), the latest: one of each
-  of the 12 parts the team makes, with every face coloured by class
+- *Mag_pump_assembly*, exported 2026-12-10 at 15:40 local time (Onshape's time stamp 2026-12-10T20:40:34Z), the
+  latest: the assembly only
+  ([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step)), received 2026-12-10. The
+  team's second revision of the design locked on 2026-12-08 ([D45](decisions.md)); its 12 made parts match the
+  *Classing* parts file below. Measured by [calcs/cad_check.py](../calcs/cad_check.py) and written up in the
+  [CAD check](functional-design.md#cad-check), with what changed since 2026-12-09. Used by
+  [calcs/bom.py](../calcs/bom.py), [calcs/cost_estimate.py](../calcs/cost_estimate.py) and the text-to-cad models in
+  [cad/models/](../cad/models/).
+- *Classing*, a parts file exported 2026-12-10 (Onshape's time stamp 2026-12-10T07:47:42Z): one of each of the 12
+  parts the team makes, with every face coloured by class
   ([cad/2026-12-10__Mag_pump_parts_classing.step](../cad/2026-12-10__Mag_pump_parts_classing.step)), received
-  2026-12-10 as `Classing.step`. Nine parts match the 2026-12-09 assembly; the housing, the rear end plate and the
-  motor adapter have changed ([CAD check](functional-design.md#the-parts-file-of-2026-12-10)). Its classing is checked
-  and finished by [calcs/surface_classing.py](../calcs/surface_classing.py)
-  ([manufacturing.md](manufacturing.md#surface-classing)), which writes a classed copy,
+  2026-12-10 as `Classing.step`. Against the 2026-12-09 assembly, the housing, the rear end plate and the motor
+  adapter have changed; the 2026-12-10 assembly has all 12 parts as here
+  ([CAD check](functional-design.md#changes-since-the-2026-12-09-snapshot)). Its classing is checked and finished by
+  [calcs/surface_classing.py](../calcs/surface_classing.py) ([manufacturing.md](manufacturing.md#surface-classing)),
+  which writes a classed copy,
   [cad/2026-12-10__Mag_pump_parts_classed.step](../cad/2026-12-10__Mag_pump_parts_classed.step). That copy isn't as
   received: it is the team's file with only the face colours changed.
-- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z), the
-  latest assembly: the assembly only
-  ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)), received 2026-12-10. The team's revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
-  [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check), with
-  what changed since 2026-12-08. Used by [calcs/bom.py](../calcs/bom.py) and the text-to-cad models in
-  [cad/models/](../cad/models/).
+- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z): the
+  assembly only ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)), received
+  2026-12-10. The team's first revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
+  [calcs/cad_check.py](../calcs/cad_check.py); what changed from 2026-12-08 is in the
+  [CAD check](functional-design.md#changes-since-the-2026-12-08-snapshot).
 - *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
   18:57:30Z): the assembly
   ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one

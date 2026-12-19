@@ -48,7 +48,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D42 | 2026-12-03 | Shaft: 17-4PH stainless (UNS S17400), condition H1025, HVOF WC-Co coating on the journals | Decided; confirms the team's choice |
 | D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
 | D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
-| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revision of 2026-12-09 keeps the size (update 2026-12-10); the anti-rotation pin holes reopened by D48 |
+| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revisions of 2026-12-09 and 2026-12-10 keep the size (updates 2026-12-10); the anti-rotation pin holes reopened by D48 |
 | D46 | 2026-12-08 | Part numbers: the team's R3-xx from the Onshape part names; bought parts, fasteners and consumables from R3-16 on | Decided; supersedes D19, answers [Q39](open-questions.md#answered) |
 | D47 | 2026-12-08 | Socket head cap screws: alloy steel ASTM A574, black oxide | Decided |
 | D48 | 2026-12-10 | Anti-rotation pin: press fit in the housing, clearance hole in the rear end plate | Decided; updates D45 for these two holes |
@@ -779,6 +779,14 @@ the anti-rotation pin holes: a Ø0.1873 in press fit in the housing and the Ø0.
 tolerance workbook in the rear end plate. The 2026-12-08 file had the press fit in both; the 2026-12-09 revision has
 the clearance hole in both.
 
+Update (2026-12-10): the team exported a second revision on 2026-12-10
+([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step),
+[changes](functional-design.md#changes-since-the-2026-12-09-snapshot)), with the parts of its parts file of the same
+day. The size and the pumping element are unchanged again. The motor adapter's core draws one way again, and its side
+windows now run out through the face that bolts to the housing, leaving four legs off the motor ring. The
+anti-rotation pin is pressed into both its holes, as on 2026-12-08, against D48's clearance hole in the plate. The
+docs, the BOM and the text-to-cad models now use the 2026-12-10 file; the 2026-12-09 file stays in `cad/`.
+
 ## D46: Part numbers: the team's R3-xx
 
 Decided on 2026-12-08, while building the BOM ([bom.md](bom.md)). It supersedes [D19](#d19-assembly-coded-part-numbers)
@@ -848,6 +856,11 @@ Why:
 
 To do: the next Onshape export should have the housing's hole back at Ø0.1873 (check it with `calcs/cad_check.py`),
 and the housing drawing R3-01, which draws its hole Ø0.195, goes back to Ø0.1873.
+
+Update (2026-12-10): the team's CAD of 2026-12-10, both the parts file and the assembly, has the housing's hole back
+at Ø0.1873, but the rear plate's hole is Ø0.1873 too, so the pin is pressed into both, as on 2026-12-08, and stack S6
+fails ([CAD check](functional-design.md#cad-check), point 5). The plate's hole still has to go back to Ø0.1950, as
+drawing R3-05 already has it.
 
 ## D49: Bought-part drawings, made in code on the team's template
 
