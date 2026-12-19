@@ -10,7 +10,8 @@ For the sand-cast parts (housing, front cover, motor adapter: docs/manufacturing
 draft on every wall along the pull (Y), which way each wall draws, the walls with no draft, and the radius of every
 round, to set against the team's casting rules. It also measures the front cover's O-ring gland: squeeze, stretch,
 groove fill and where the O-ring sits in its groove; the motor adapter's pilot bore, its draft and its fit on the
-motor's spigot; and the inner hub's seat and nut: how far the hub stands proud of its shaft step, the thread left
+motor's spigot, and whether its face at the housing joint is a whole ring or cut into pads by the side windows; and
+the inner hub's seat and nut: how far the hub stands proud of its shaft step, the thread left
 past the nut and the room to the can end.
 
 Parts are found by their Onshape names, with or without the leading part number, and features by their geometry. The
@@ -21,9 +22,10 @@ sealing face), so draft on their walls doesn't move them.
 The can stresses are thin-shell and flat-plate hand formulas (Roark, Table 11.2 cases 10a and 10b), not FEA.
 
 Prints Markdown tables quoted in docs/functional-design.md (CAD check). Takes about a minute. With --parts, it also
-compares the team's parts-only export with the assembly, part by part.
+compares the team's parts-only export with the assembly, part by part. With --swap, it measures the assembly with
+each part that a later parts-only export has changed put in its place, for an export that comes without its assembly.
 
-    uv run calcs/cad_check.py [assembly.step] [--parts parts.step]
+    uv run calcs/cad_check.py [assembly.step] [--parts parts.step] [--swap parts.step]
 """
 import math
 import re
@@ -39,7 +41,7 @@ from displacement import ROTOR_DIA_IN, gpm, single_lobe_in3
 from pressure_cases import DESIGN_PSIG
 from vane_pocket_model import SLOT_GAP_IN
 
-STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-09__Mag_pump_assembly.step"
+STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-10__Mag_pump_assembly.step"
 CAST = ("01 Housing", "02 Front Cover", "13 Motor Adapter")    # sand cast (docs/manufacturing.md, process routes)
 WALL = math.sin(math.radians(15))    # a face whose normal is within 15° of square to the pull (Y) is a wall
 ROUND_MAX = 0.6                      # in: a part-cylinder smaller than this is a round, not a feature
@@ -708,16 +710,52 @@ def housing_seal_faces(parts):
     return {"bore": 2 * bore["r"], "lead_in": lead, "rear": rear, "rear_y": y1}
 
 
+def adapter_joint(parts):
+    """The motor adapter's front face, which bolts to the housing: how many separate pads it is made of (one if it is
+    a whole ring; more if the side windows run out through it), their area, and how far its inner edge is from the
+    axis, sampled along the edges."""
+    adapter = one(parts, "13 Motor Adapter")
+    y0 = ybox(adapter)[0]
+    pads = [f for f, n in planes(adapter) if abs(n[1]) > 0.999 and abs(f.center().Y / MM - y0) < TOL]
+    inner = []
+    for f in pads:
+        for e in f.edges():
+            c = BRepAdaptor_Curve(e.wrapped)
+            t0, t1 = c.FirstParameter(), c.LastParameter()
+            inner.append(min(math.hypot(c.Value(t0 + (t1 - t0) * i / 20).X(), c.Value(t0 + (t1 - t0) * i / 20).Z())
+                             for i in range(21)) / MM)
+    return {"y": y0, "pads": len(pads), "area": sum(f.area for f in pads) / MM ** 2, "inner": min(inner)}
+
+
 # ---------- output ----------
 
-def main(path, parts_path=None):
+def swap_in(parts, path):
+    """Put in place of the assembly's part each part of a parts file that has changed: one in the assembly, a
+    different volume in the parts file, and drawn where the assembly has it along Y. Returns the names swapped."""
+    swapped = []
+    for name, solids in load(path).items():
+        mine = parts.get(name, [])
+        if len(mine) != 1 or abs(solids[0].volume - mine[0].volume) <= 1e-4 * MM**3:
+            continue
+        if any(abs(a - b) > 0.01 for a, b in zip(ybox(solids[0]), ybox(mine[0]))):
+            sys.exit(f"{name} in {Path(path).name} isn't where the assembly has it")
+        parts[name] = solids
+        swapped.append(name)
+    return swapped
+
+
+def main(path, parts_path=None, swap_path=None):
     parts = load(path)
+    swapped = swap_in(parts, swap_path) if swap_path else []
     pe = pumping_element(parts)
     po = porting(parts, pe)
     dr = drive(parts)
     st = can_stress(dr)
 
     print(f"## CAD check: {Path(path).name}\n")
+    if swap_path:
+        print(f"With the parts changed in {Path(swap_path).name} put in place of the assembly's: "
+              f"{', '.join(swapped) or 'none'}.\n")
     print(f"{len(parts)} distinct parts, {sum(len(v) for v in parts.values())} in all. Lengths in inches.\n")
     print("### Parts\n")
     print("| Part | Count | Volume of one, in³ |")
@@ -895,6 +933,10 @@ def main(path, parts_path=None):
     lead = ", ".join(f"{a:.0f}° to the axis, {length:.3f} long" for a, length in hs["lead_in"]) or "none"
     print(f"\nHousing: lead-in chamfer at the front of the Ø{hs['bore']:.3f} bore: {lead}. On-axis features in the "
           f"rear face (Y {hs['rear_y']:.2f}): " + ", ".join(f"Ø{d:.3f}" for d in hs["rear"]) + ".")
+    aj = adapter_joint(parts)
+    shape = "one whole ring" if aj["pads"] == 1 else f"{aj['pads']} separate pads"
+    print(f"\nMotor adapter: its face at the housing joint (Y {aj['y']:.2f}) is {shape}, {aj['area']:.2f} in² in all, "
+          f"with its inner edge {aj['inner']:.2f} from the axis.")
 
     gl = oring_gland(parts)
     if gl:
@@ -924,9 +966,10 @@ def main(path, parts_path=None):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    parts_file = None
-    if "--parts" in args:
-        i = args.index("--parts")
-        parts_file = args[i + 1]
-        del args[i:i + 2]
-    main(args[0] if args else STEP, parts_file)
+    files = {}
+    for flag in ("--parts", "--swap"):
+        if flag in args:
+            i = args.index(flag)
+            files[flag] = args[i + 1]
+            del args[i:i + 2]
+    main(args[0] if args else STEP, files.get("--parts"), files.get("--swap"))

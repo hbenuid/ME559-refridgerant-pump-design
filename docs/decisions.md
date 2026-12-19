@@ -23,7 +23,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D17 | 2026-10-22 | The 50,000 h MTBF applies to the pump mechanism only | Decided |
 | D18 | 2026-10-22 | Tooling is amortized over 5 years of production (35,000 units) | Decided |
 | D19 | 2026-10-29 | Part numbers are assembly-coded | Superseded by D46 (2026-12-08): the team's R3-xx numbers |
-| D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided; torques in [bom.md](bom.md#screw-torques) (2026-12-08) |
+| D20 | 2026-10-29 | Fasteners appear in the BOM with torque specs, but get no drawing | Decided; torques in [bom.md](bom.md#screw-torques) (2026-12-08); the hub nut and washer drawn anyway, at the user's request (update 2026-12-10) |
 | D21 | 2026-10-29 | Materials are chosen with Ashby's method in Granta EduPack 2026 R1, Level 3 database | Decided |
 | D22 | 2026-11-03 | Granta screens use only numeric requirements as Limit stages, passing on the whole record; no hand-picked families | Decided |
 | D23 | 2026-11-03 | The metal stack is screened with a fracture toughness minimum of 10 ksi·in^0.5; the all-carbon stack is judged from supplier data | Decided |
@@ -48,9 +48,12 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D42 | 2026-12-03 | Shaft: 17-4PH stainless (UNS S17400), condition H1025, HVOF WC-Co coating on the journals | Decided; confirms the team's choice |
 | D43 | 2026-12-03 | Bushings: antimony-impregnated carbon-graphite, the vanes' material | Decided for the sleeve bushings; bearing type ([D16](functional-design.md#bearing-trade-study)) stays open until the PV check |
 | D44 | 2026-12-03 | Motor adapter: gray iron ASTM A48 Class 30, sand cast | Decided; magnetic drag on the coupling to check |
-| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revision of 2026-12-09 keeps the size (update 2026-12-10) |
+| D45 | 2026-12-08 | Physical design locked at the team's CAD of 2026-12-08, size included | Decided, for now; the team's revisions of 2026-12-09 and 2026-12-10 keep the size (updates 2026-12-10); the anti-rotation pin holes reopened by D48 |
 | D46 | 2026-12-08 | Part numbers: the team's R3-xx from the Onshape part names; bought parts, fasteners and consumables from R3-16 on | Decided; supersedes D19, answers [Q39](open-questions.md#answered) |
 | D47 | 2026-12-08 | Socket head cap screws: alloy steel ASTM A574, black oxide | Decided |
+| D48 | 2026-12-10 | Anti-rotation pin: press fit in the housing, clearance hole in the rear end plate | Decided; updates D45 for these two holes |
+| D49 | 2026-12-10 | Bought-part drawings: made in code on the team's B-size template; the coupling drawn as KTR's MINEX-S SA 60/8; dowel pins and keys drawn too, the keys bought with rounded ends; the hub nut and washer drawn too (update 2026-12-10) | Decided; an exception to D6's Onshape rule for these drawings only |
+| D50 | 2026-12-10 | O-rings: HNBR, Parker compound N1239-70; the cover O-ring is Parker 2-243 N1239-70 | Decided; answers [Q37](open-questions.md#answered) |
 
 ## D1: Liquid pump
 
@@ -165,6 +168,11 @@ Update (2026-12-10): aPriori is not working, and the professor cancelled the cos
 ([requirements.md](requirements.md#course-guidance)). aPriori is no longer used. A rough hand estimate of the cost per
 pump, from catalog prices for bought parts and simple estimates for made parts, takes its place
 ([economics.md](economics.md#cost-model-structure)).
+
+Update (2026-12-10): the bought parts' drawings are made in code on the team's own Onshape template, by
+[cad/drawings/bought_parts.py](../cad/drawings/bought_parts.py) with build123d and ezdxf, not in Onshape
+([D49](#d49-bought-part-drawings-made-in-code-on-the-teams-template)). The drawings of the parts we make still come
+from Onshape.
 
 ## D9: Liquid at all times
 
@@ -283,6 +291,9 @@ gets no drawing.
 
 Update (2026-12-08): the BOM and every screw's torque are in [bom.md](bom.md), from
 [calcs/bom.py](../calcs/bom.py). The screw grade is [D47](#d47-socket-head-cap-screws-astm-a574).
+
+Update (2026-12-10): one exception. The hub nut R3-23 and washer R3-24 get drawings at the user's request
+([D49](#d49-bought-part-drawings-made-in-code-on-the-teams-template)). The screws still get none.
 
 ## D21: Materials selection method
 
@@ -766,6 +777,19 @@ and the text-to-cad models now use the 2026-12-09 file, and the
 [known issues](functional-design.md#known-issues-in-the-locked-design) are those it still has. The 2026-12-08 files
 stay in `cad/`. Whether the team counts this as reopening the lock, or as part of it, is to check with the team.
 
+Update (2026-12-10): [D48](#d48-anti-rotation-pin-press-fit-in-the-housing-clearance-hole-in-the-rear-plate) settles
+the anti-rotation pin holes: a Ø0.1873 in press fit in the housing and the Ø0.1950 in clearance hole of the team's
+tolerance workbook in the rear end plate. The 2026-12-08 file had the press fit in both; the 2026-12-09 revision has
+the clearance hole in both.
+
+Update (2026-12-10): the team exported a second revision on 2026-12-10
+([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step),
+[changes](functional-design.md#changes-since-the-2026-12-09-snapshot)), with the parts of its parts file of the same
+day. The size and the pumping element are unchanged again. The motor adapter's core draws one way again, and its side
+windows now run out through the face that bolts to the housing, leaving four legs off the motor ring. The
+anti-rotation pin is pressed into both its holes, as on 2026-12-08, against D48's clearance hole in the plate. The
+docs, the BOM and the text-to-cad models now use the 2026-12-10 file; the 2026-12-09 file stays in `cad/`.
+
 ## D46: Part numbers: the team's R3-xx
 
 Decided on 2026-12-08, while building the BOM ([bom.md](bom.md)). It supersedes [D19](#d19-assembly-coded-part-numbers)
@@ -804,3 +828,111 @@ Why:
 Against: black oxide gives little protection if the basement floods ([requirements.md](requirements.md)). 18-8
 stainless doesn't rust but has about half the strength. Zinc-plated alloy screws need baking against hydrogen
 embrittlement. Both were weighed and not chosen.
+
+## D48: Anti-rotation pin: press fit in the housing, clearance hole in the rear plate
+
+Chosen on 2026-12-10, after the check of the team's drawings
+([drawing check](manufacturing.md#drawing-check-2026-12-10)). It updates
+[D45](#d45-physical-design-locked-at-the-2026-12-08-cad) for these two holes.
+
+The 3/16 × 1/2 dowel pin (R3-17) that stops the pumping cartridge turning in the housing:
+
+- **Housing (R3-01):** a press fit. Hole Ø0.1873 +0.0002/−0 in, 0.300 ±0.005 in deep to full diameter, at R1.300 in
+  basic at the top, position Ø0.003 in to A and B. The pin stays in the housing.
+- **Rear end plate (R3-05):** a clearance hole. Ø0.1950 +0.0010/−0 in, 0.250 ±0.005 in deep, at R1.300 in basic at
+  the top, position Ø0.002 in to A and B. Datum B is the plate's two ring-dowel holes, which already fix its rotation,
+  so the workbook's third datum, C, isn't needed.
+
+Why:
+
+- **Stack S6 needs it.** With the pin pressed into both parts, as in the CAD of 2026-12-08, the plate's hole has to
+  line up with the pin within the cartridge's float in the housing bore, and S6 fails all three ways: about 24% of
+  assemblies would need the pin or the cartridge forced. With the clearance hole it passes all three ways, with
+  0.00035 in to spare in the worst case ([tolerance analysis](manufacturing.md#tolerance-analysis)).
+- **It is the team's own design.** The tolerance workbook's Changes sheet has the press fit in the housing and the
+  clearance hole in the plate, the tracker has the clearance hole in the plate, and the team's drawings R3-05 and
+  R3-01-PC of 2026-12-10 draw them that way. The CAD has had neither pair: the 2026-12-08 export pressed the pin into
+  both parts, and the 2026-12-09 revision leaves it loose in both, so it can drop out when the cartridge comes out
+  ([CAD check](functional-design.md#cad-check), point 5).
+- **Service:** the cartridge lifts off the pin, which stays in the housing, so a field repair never has to pull a
+  pressed pin.
+
+To do: the next Onshape export should have the housing's hole back at Ø0.1873 (check it with `calcs/cad_check.py`),
+and the housing drawing R3-01, which draws its hole Ø0.195, goes back to Ø0.1873.
+
+Update (2026-12-10): the team's CAD of 2026-12-10, both the parts file and the assembly, has the housing's hole back
+at Ø0.1873, but the rear plate's hole is Ø0.1873 too, so the pin is pressed into both, as on 2026-12-08, and stack S6
+fails ([CAD check](functional-design.md#cad-check), point 5). The plate's hole still has to go back to Ø0.1950, as
+drawing R3-05 already has it.
+
+## D49: Bought-part drawings, made in code on the team's template
+
+Chosen on 2026-12-10. The handout wants a drawing of every part, bought ones included, with fasteners the only
+exception ([requirements.md](requirements.md#drawings-and-cad)). No bought part had one.
+
+- **Made in code, not in Onshape.** [cad/drawings/bought_parts.py](../cad/drawings/bought_parts.py) draws each sheet
+  on the team's own B-size template (the Onshape DXF received 2026-12-10, kept as received in
+  `cad/drawings/2026-12-10/template/`), so the sheets match the team's set. The views are hidden-line projections of a
+  3D model, in third angle; the title block is filled in and a revision table is added at Initial Release, which the
+  template lacks. The PDFs and DXFs are in [cad/drawings/bought/](../cad/drawings/bought/). This is an exception to
+  [D6](#d6-tooling)'s rule that the drawings we hand in come from Onshape. The parts we make are still drawn there.
+- **Nine drawings:** R3-10, R3-11 and R3-12 (the coupling), R3-14 (the motor), R3-15a and R3-15b (the keys), R3-16
+  and R3-17 (the dowel pins) and R3-18 (the cover O-ring). Not drawn: the screws, nut and washer, which are fasteners
+  ([D20](#d20-fasteners-in-the-bom)); the oil, a consumable; and the can O-ring R3-22, whose size comes from KTR.
+- **The coupling is drawn as KTR's MINEX-S SA 60/8**, the first candidate ([bom.md](bom.md#magnetic-coupling)), with
+  KTR's catalog sizes rather than the hubs and can in the team's CAD. Its notes require the can to be rated 300 psig
+  at 150 °F, confirmed by KTR in writing, and the rotors to be bored 0.500 and 0.625 in H7 with ANSI B17.1 keyways,
+  which KTR doesn't make as standard (its keyways are metric, DIN 6885).
+- **The dowel pins and keys get drawings too**, as the safer reading of "every part but fasteners". The keys are
+  bought already cut and rounded (McMaster-Carr 98870A696 and 98870A664, 1008–1045 carbon steel, undersized to ASME
+  B17.1 Class 1) instead of being cut from key stock. McMaster lists no 316 rounded keys in these sizes, and the maker
+  sets a bought part's material. Plain carbon steel in dry R-134a and POE oil is usual inside refrigeration
+  compressors (check).
+
+Why:
+
+- **A bought part's drawing names the part and shows its envelope and interfaces.** Taking those from the makers'
+  own data (WEG's STEP, KTR's tables, the catalog pages) traces every size to a script, and it is quicker than
+  redrawing nine parts in Onshape while the team fixes its own drawings.
+- **One template keeps the set uniform**: the same border, title block, tolerance block and notes style as the team's
+  drawings.
+
+What the drawings turned up is recorded as known issues of the locked design
+([D45](#d45-physical-design-locked-at-the-2026-12-08-cad)), not changed: KTR's can and rotors don't match the team's
+CAD ([known issues](functional-design.md#known-issues-in-the-locked-design)).
+
+Still to do: the DRAWN name in the title blocks is blank; the vendor part numbers marked (check) in
+[references.md](references.md#bought-part-drawings) are to confirm before an order.
+
+Update (2026-12-10): the hub nut R3-23 and washer R3-24 are now drawn too, at the user's request, by the same script.
+This entry had left them out as fasteners, and [D20](#d20-fasteners-in-the-bom) gives fasteners no drawing. The screws
+still get none. Both are drawn at the sizes of their standards, which are the sizes the team's CAD of 2026-12-09
+draws:
+
+- **R3-23, hex jam nut 3/8-24 UNF-2B**, ASME B18.2.2 (2010, Table 4): 0.551–0.562 in across flats, 0.628–0.650 in
+  across the corners, 0.210–0.227 in thick, double chamfered. The CAD draws 0.5625, 0.650 and 0.227 in.
+- **R3-24, Type A plain washer 3/8 N** (narrow, the SAE series), ASME B18.21.1, which replaced B18.22.1: bore 0.406
+  +0.015/−0.005 in, outside 0.812 +0.015/−0.007 in, 0.051–0.080 in thick (0.065 in basic). The CAD draws 0.406,
+  0.812 and 0.065 in.
+
+Their material, finish, maker's part number and locking aren't chosen yet ([Q21](open-questions.md),
+[Q35](open-questions.md)), so the title blocks say "not yet chosen" and a note says so. The washer's sheet also notes
+that its bore sits on the root fillet of the shaft's thread in the CAD
+([CAD check](functional-design.md#what-it-means-1), point 3). The sheets are to be reissued once those are chosen.
+
+## D50: O-rings: HNBR, Parker compound N1239-70
+
+Chosen on 2026-12-10, answering [Q37](open-questions.md#answered). The front cover O-ring (R3-18) is Parker 2-243
+N1239-70: size AS568-243 in compound N1239-70. The can O-ring (R3-22) takes the same compound once KTR gives its
+size.
+
+Why:
+
+- **HNBR suits both fluids.** Marco Rubber's chart rates HNBR excellent with R-134a and with POE oil, and EPDM only
+  good ([references.md](references.md#supplier-sources)).
+- **N1239-70 is a Parker HNBR made for refrigerant.** A distributor's datasheet for it says "well suited for
+  refrigerant service, including R134a", at 70 Shore A, rated −26 °F to 300 °F. That covers −20 °F to 150 °F, with
+  6 °F to spare at the cold end.
+
+The choice rests on the makers' charts, not on Granta. To check: Parker's own data for N1239-70 (Parker's site
+refused automated reading), and its rating with POE oil, which the datasheet doesn't mention.

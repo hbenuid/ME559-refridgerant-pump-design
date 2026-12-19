@@ -176,6 +176,46 @@ Where a page refused automated reading, the claim rests on a search summary and 
   gives no package part numbers. Nu-Calgon 4314-66 is the gallon (Zoro, <https://www.zoro.com/k/ultra-32-3maf/>) and
   4314-64 the quart; Copeland 2311777 is RL32-3MAF in a gallon. All three from search summaries.
 
+## Bought-part drawings
+
+Read on 2026-12-10 for the drawings of the bought parts ([D49](decisions.md), [D50](decisions.md)), made by
+[cad/drawings/bought_parts.py](../cad/drawings/bought_parts.py). Where a page refused automated reading, the claim
+rests on a search summary and says so.
+
+- KTR's catalog p. 214 and KTR-N 46510 EN Table 1 ([supplier sources](#supplier-sources)): every size of the SA 60/8
+  on drawings R3-10, R3-11 and R3-12. KTR-N 46510 also gives the set screws (Table 4: M5 at 2 N·m in the internal
+  rotor, M6 at 4.8 N·m in the external rotor, 18 and 42 in·lbf), the can screws (Table 5: 8 × M5, A2-70, 5.1 N·m,
+  45 in·lbf), and says the can seals with "the O-ring or the flat seal", chosen by the user to suit the medium.
+- WEG's STEP of the 00236ET3E56C-S ([vendor CAD](#vendor-cad)): every size on drawing R3-14, measured by the script.
+- McMaster-Carr product pages, read: 98381A505, dowel pin, alloy steel, 3/16 × 1/2 in, diameter 0.0001–0.0003 in
+  over nominal, Rockwell C47 minimum, ASME B18.8.2, double shear 5,900 lbf
+  (<https://www.mcmaster.com/product/98381A505/>); rounded machine keys, 1008–1045 carbon steel, undersized
+  (−0.002/0 in), ASME B17.1 Class 1: 98870A696, 3/16 × 3/16 × 1/2 in (<https://www.mcmaster.com/products/keys/width~3-16>),
+  and 98870A664, 1/8 × 1/8 × 1 in (<https://mcmaster.com/products/keys/width~0-125>). The 3/16 in dowel page lists
+  lengths only up to 7/8 in (<https://www.mcmaster.com/dowel-pins/diameter~3-16/>), and no 316 rounded keys come in
+  these sizes (<https://www.mcmaster.com/pins/rounded-machine-keys/>).
+- Zoro Select 18R150DPSO (Zoro item G1473403): dowel pin, alloy steel, 3/16 × 1-1/2 in, ASME B18.8.2, pack of 100
+  (<https://www.zoro.com/zoro-select-dowel-pin-alloy-stl-316x1-12-l-pk100-18r150dpso/i/G1473403/>). From a search
+  summary; the page refused automated reading (check before ordering).
+- Canyon Components, a Parker distributor: product page for Parker N1239-70, HNBR, 70 Shore A, −26 °F to 300 °F
+  (<https://www.canyoncomponents.com/product/n1239-70-or-010>), and its datasheet, "well suited for refrigerant
+  service, including R134a", with no mention of POE (<https://www.canyoncomponents.com/datasheets/n1239-70>). Read
+  directly. Parker's own pages refused automated reading. The part number 2-243 N1239-70 follows Parker's usual form,
+  size then compound (check with Parker).
+- Canyon Components, AS568 size chart (<https://www.canyoncomponents.com/as568-sizing-chart>): -243 is 4.109 ±0.028
+  in inside diameter and 0.139 ±0.004 in cross-section. Read directly; a distributor's chart (check against AS568).
+- fasten.it, ASME B18.2.2 Table 4, hexagon nuts and hexagon jam nuts, 2010 edition
+  (<https://fasten.it/norms/norm/asme_b18.2.2_table_4>), read directly on 2026-12-10: the 3/8 jam nut on drawing
+  R3-23, 0.551–0.562 in across flats, 0.628–0.650 in across corners, 0.210–0.227 in thick. A distributor's copy of
+  the standard's table, and an older edition than the current B18.2.2-2022 (check against the standard).
+- AmesWeb, Type A plain washers, preferred sizes, per ASME B18.21.1-2009
+  (<https://amesweb.info/Fasteners/Washers/Type-A-Plain-Washers-Dimensions-Chart.aspx>), read directly on
+  2026-12-10: the 3/8 N washer on drawing R3-24, bore 0.406 +0.015/−0.005 in, outside 0.812 +0.015/−0.007 in,
+  thickness 0.065 in (0.051–0.080). B18.21.1-2009 took in B18.22.1, the standard the BOM names. A secondary chart
+  (check against the standard).
+- The team's B-size drawing template, an Onshape DXF received 2026-12-10
+  ([received 2026-12-10](#received-2026-12-10)), kept as received in `cad/drawings/2026-12-10/template/`.
+
 ## Cost estimate sources
 
 Found on 2026-12-10 for the [rough cost per pump](economics.md#rough-cost-per-pump). Most prices for the bought and
@@ -309,6 +349,15 @@ numbers is reproduced in `calcs/` yet; the docs mark them as the team's.
   [manufacturing.md](manufacturing.md#tolerance-analysis). It cites the GD&T evaluation workbook and the CAD guide
   v1.1 for its part sizes (neither received). Its sizes match the CAD of 2026-12-08 apart from three, listed in
   [manufacturing.md](manufacturing.md#checked-against-the-locked-cad).
+- The team's drawings, Onshape DXF exports, in two batches the same day: R3-00 assembly; R3-01 housing and a second
+  machined-housing drawing, R3-01-PC; R3-02 front cover; R3-03 and R3-05 end plates; R3-04 cam ring; R3-06 rotor;
+  R3-07 vane; R3-08 shaft; R3-09 bushing; R3-13 motor adapter; the raw castings R3-01-R (with its mold and core
+  sheets), R3-02-R and R3-13-R (with its core); the team's B-size template; and an exploded-view draft of 2026-11-15.
+  The second batch changed R3-01-PC, R3-01-R and R3-02-R only. Checked in
+  [manufacturing.md](manufacturing.md#drawing-check-2026-12-10). The originals aren't in the repo, but the redlines in
+  [cad/drawings/2026-12-10/redlines/](../cad/drawings/2026-12-10/redlines/) are the second batch plus a red layer, and
+  [cad/drawings/2026-12-10/corrected/](../cad/drawings/2026-12-10/corrected/) has the same drawings with the fixes
+  made.
 
 ### Team files not in the repo
 
@@ -318,7 +367,8 @@ tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([ab
 - The tolerance analysis document, first version 2026-12-01.
 - The team's CAD guide v1.1, which the tolerance workbook cites for part sizes.
 - The GD&T evaluation workbook, first pass 2026-11-30.
-- Drawings R3-04 Cam Ring and R3-06 Rotor, Rev A reference PDFs, 2026-12-01.
+- Drawings R3-04 Cam Ring and R3-06 Rotor, Rev A reference PDFs, 2026-12-01 (the DXF exports of 2026-12-10 replace
+  them, [above](#received-2026-12-10)).
 - The fastener and thread calculations.
 - The shaft fatigue (Goodman) check.
 - The part cost estimates and unit cost summary.
@@ -327,12 +377,29 @@ tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([ab
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
-- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z), the
-  latest: the assembly only ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)),
-  received 2026-12-10. The team's revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
-  [calcs/cad_check.py](../calcs/cad_check.py) and written up in the [CAD check](functional-design.md#cad-check), with
-  what changed since 2026-12-08. Used by [calcs/bom.py](../calcs/bom.py) and the text-to-cad models in
+- *Mag_pump_assembly*, exported 2026-12-10 at 15:40 local time (Onshape's time stamp 2026-12-10T20:40:34Z), the
+  latest: the assembly only
+  ([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step)), received 2026-12-10. The
+  team's second revision of the design locked on 2026-12-08 ([D45](decisions.md)); its 12 made parts match the
+  *Classing* parts file below. Measured by [calcs/cad_check.py](../calcs/cad_check.py) and written up in the
+  [CAD check](functional-design.md#cad-check), with what changed since 2026-12-09. Used by
+  [calcs/bom.py](../calcs/bom.py), [calcs/cost_estimate.py](../calcs/cost_estimate.py) and the text-to-cad models in
   [cad/models/](../cad/models/).
+- *Classing*, a parts file exported 2026-12-10 (Onshape's time stamp 2026-12-10T07:47:42Z): one of each of the 12
+  parts the team makes, with every face coloured by class
+  ([cad/2026-12-10__Mag_pump_parts_classing.step](../cad/2026-12-10__Mag_pump_parts_classing.step)), received
+  2026-12-10 as `Classing.step`. Against the 2026-12-09 assembly, the housing, the rear end plate and the motor
+  adapter have changed; the 2026-12-10 assembly has all 12 parts as here
+  ([CAD check](functional-design.md#changes-since-the-2026-12-09-snapshot)). Its classing is checked and finished by
+  [calcs/surface_classing.py](../calcs/surface_classing.py) ([manufacturing.md](manufacturing.md#surface-classing)),
+  which writes a classed copy,
+  [cad/2026-12-10__Mag_pump_parts_classed.step](../cad/2026-12-10__Mag_pump_parts_classed.step). That copy isn't as
+  received: it is the team's file with only the face colours changed.
+- *Mag_pump_assembly*, exported 2026-12-09 at 23:42 local time (Onshape's time stamp 2026-12-10T04:42:26Z): the
+  assembly only ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)), received
+  2026-12-10. The team's first revision of the design locked on 2026-12-08 ([D45](decisions.md)). Measured by
+  [calcs/cad_check.py](../calcs/cad_check.py); what changed from 2026-12-08 is in the
+  [CAD check](functional-design.md#changes-since-the-2026-12-08-snapshot).
 - *Mag_pump_assembly* and *Mag_pump_parts*, exported 2026-12-08 (Onshape's time stamps 2026-12-08T18:57:08Z and
   18:57:30Z): the assembly
   ([cad/2026-12-08__Mag_pump_assembly.step](../cad/2026-12-08__Mag_pump_assembly.step)) and a parts file with one

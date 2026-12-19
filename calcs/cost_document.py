@@ -75,7 +75,7 @@ def headline(e):
         p("This document gives a rough production cost per pump and the economic reasoning behind the design. The "
           "formal cost analysis in aPriori was cancelled on 2026-12-10 because the software was not working, so the "
           "cost is a hand estimate, shown as a low-to-high range. Every number in Section 1 is computed by the "
-          "team's script <i>calcs/cost_estimate.py</i> from the part volumes in the team's CAD of 2026-12-09."),
+          "team's script <i>calcs/cost_estimate.py</i> from the part volumes in the team's CAD of 2026-12-10."),
         p("1. Cost per pump", H1),
         p(f"<b>About {tens(lo)}–{tens(hi)} per pump, motor included.</b> Each input has a low and a high value; the "
           "low total takes every low input and the high total every high one, so the real cost should fall inside "
@@ -233,7 +233,7 @@ def details(e):
     lo, hi = 0, 1
     inputs = [
         ["Input", "Low", "High", "Basis"],
-        ["Part weights", "—", "—", "Each part's volume in the 2026-12-09 STEP × a typical density (check)"],
+        ["Part weights", "—", "—", "Each part's volume in the 2026-12-10 STEP × a typical density (check)"],
         ["Casting weight", f"Finished × {ce.CASTING_ALLOWANCE}", "—", "Machining stock (estimate)"],
         ["Bar size", f"Smallest round bar + {ce.BAR_ALLOWANCE} in", "—", "Turning, facing and cut-off (estimate)"],
         ["Iron castings", f"${ce.CASTING_PER_LB[lo]:.2f}/lb", f"${ce.CASTING_PER_LB[hi]:.2f}/lb",
