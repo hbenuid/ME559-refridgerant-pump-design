@@ -1,19 +1,22 @@
 """The team's raw castings against the machined parts: machining stock, mold split and draft.
 
-The final submission (2026-12-21) carries each sand-cast part twice: machined, in the assembly
-(cad/2026-12-21__Mag_pump_assembly.step), and as cast, in cad/2026-12-21__castings/, with its mold split into halves
-and cores in mold_split/. Both are drawn in the pump's frame, except the housing's mold, which is turned (the pull is
-its Z) and is turned back here.
+The team's Onshape model, exported again on 2026-12-21 after the course, carries each sand-cast part as cast too, in
+cad/2026-12-21__castings/, with its mold split into halves and cores in mold_split/. The hand-in has the castings as
+drawings only. Each is measured against its machined part in the assembly as handed in (cad_check.STEP, the same
+design). Both are drawn in the pump's frame, except the housing's mold, which is turned (the pull is its Z) and is
+turned back here.
 
 For each casting it works out:
 - the casting's weight against the cost estimate's (calcs/cost_estimate.py: machined weight x CASTING_ALLOWANCE), and
   what the difference does to the cost per pump;
-- the machining stock on every machined face: how far the casting reaches past it, along the face's normal, on a
-  grid of points. A face of the machined part that lies on the casting's surface is as-cast. A face that lies outside
-  the casting anywhere has no metal there to cut. The plan of 0.12 in (docs/manufacturing.md, process routes) applies
-  to faces, bores and spigots, and to holes of 1 in or more, bored from a cast hole; smaller holes are drilled from
-  solid, spot faces and counterbore floors (under 0.5 in²) are cut from solid, and chamfers and rounds take no stock.
-  Along the normal, a face cut partly from solid reads more than the casting's stock;
+- the machining stock on every machined face: how far the casting reaches past it, along the face's normal, on a grid
+  of points. A face of the machined part that lies on the casting's surface is as-cast. A face that lies outside the
+  casting anywhere has no metal there to cut. Stock is read on a 12 x 12 grid of each face, at the points 0.05 in or
+  more inside its edges, where a ray can't leave the casting sideways through a wall or a round. The plan of 0.12 in
+  (docs/manufacturing.md, process routes) applies to faces, bores and spigots, and to holes of 1 in or more, bored
+  from a cast hole; smaller holes are drilled from solid, spot faces and counterbore floors (under 0.5 in²) are cut
+  from solid, and chamfers and rounds take no stock. Along the normal, a face cut partly from solid reads more than
+  the casting's stock;
 - the parting plane, from the mold halves, and which way the pattern leaves each half;
 - the draft on every wall the pattern forms (the core's walls are the core box's), against the plan of 2° outside and
   3° in pockets, using cad_check.cast_part()'s rules: a wall is a face within 15° of parallel to the pull (Y), and it
@@ -50,6 +53,8 @@ ON_SURFACE = 0.001             # in: a machined-part face this close to the cast
 TOUCH = 0.002                  # in: a wall this close to a core is formed by the core
 BORED = 1.0                    # in: a hole this size or more is bored from a cast hole; smaller, drilled
 SPOT = 0.5                     # in²: a flat face square to the axis smaller than this is cut from solid
+STOCK_GRID = 12                # points a side of the grid stock is read on
+EDGE = 0.05                    # in: stock is read this far or more inside a face's edges
 
 # CAD name, material (cost_estimate.MATERIALS), raw casting, mold file, the mold file's frame turned to the pump's
 PARTS = [
@@ -152,9 +157,15 @@ def machining(finished, raw):
         g[0] += 1
         g[1] = applies
         g[4] = max(g[4], -min(near))
-        inside = [pt for pt, v in zip(pts, near) if v >= ON_SURFACE]
-        if applies and inside:
-            st = ray_stock(inside, raw, skin)
+        if applies:
+            # Stock is read on a finer grid: a coarse one can miss the thinnest spot, where a cored passage comes close
+            fine = samples(SimpleNamespace(face=f.wrapped), STOCK_GRID)
+            rim = bd.Compound(f.edges()).wrapped
+            # Away from the face's edges: there a ray can leave the casting sideways, through a wall or a round
+            inside = [pt for pt in fine
+                      if BRepClass3d_SolidClassifier(raw.wrapped, pt[0], 1e-7).State() != TopAbs_OUT
+                      and distance(BRepBuilderAPI_MakeVertex(pt[0]).Vertex(), rim) >= EDGE]
+            st = ray_stock(inside, raw, skin) if inside else []
             if st:
                 g[2], g[3] = min(g[2], min(st)), max(g[3], max(st))
     return groups, as_cast

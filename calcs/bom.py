@@ -1,6 +1,6 @@
 """Bill of materials for the assembly drawing (R3-00), with a tightening torque for every screw.
 
-Reads the team's final assembly of 2026-12-21 (cad/, D51), counts each part, and fills the BOM in the drawing's
+Reads the team's assembly as handed in (submission/, D51), counts each part, and fills the BOM in the drawing's
 format: item number, part number, description, quantity. Every part in the file must have a row here, or the script
 stops. Part numbers follow D46: the team's R3-01 to R3-15b for the parts named in Onshape, then R3-16 onwards for the
 bought parts and fasteners; the three machined castings carry -PC, as on the team's final drawings (D51). Rows for

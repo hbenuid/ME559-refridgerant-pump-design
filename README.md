@@ -4,12 +4,13 @@ A sealless rotary vane pump for liquid R-134a, driven through a magnetic couplin
 field-repairable, remanufacturable and recyclable. This repo is the engineering notebook for the project. It gathers
 requirements, research, calculations and design decisions in one place.
 
-Status (2026-12-21): finished. The course is over and the team's final design is submitted: a single-lobe vane
-pump, 0.754 in³/rev, 11.75 GPM at 3600 RPM, driven by a 2 hp motor through a magnetic coupling
-([D51](docs/decisions.md)). Its CAD and drawings are in [cad/](cad/), checked in the
-[CAD check](docs/functional-design.md#cad-check), the [drawing check](docs/manufacturing.md#drawing-check-2026-12-21)
-and the [raw castings](docs/manufacturing.md#raw-castings-2026-12-21). What was still open at the end is in
-[open-questions.md](docs/open-questions.md#left-open-at-the-projects-end). The repo is kept as the project's record.
+Status (2026-12-21): finished. The course is over and the team's final design is handed in: a single-lobe vane pump,
+0.754 in³/rev, 11.75 GPM at 3600 RPM, driven by a 2 hp motor through a magnetic coupling ([D51](docs/decisions.md)). The
+hand-in, as received, is in [submission/](submission/), checked in the [CAD check](docs/functional-design.md#cad-check)
+and the [drawing check](docs/manufacturing.md#drawing-check-2026-12-21); the raw castings, which the team's Onshape
+document also models, in [raw castings](docs/manufacturing.md#raw-castings-2026-12-21). What was still open at the end
+is in [open-questions.md](docs/open-questions.md#left-open-at-the-projects-end). The repo is kept as the project's
+record.
 
 ## Brief
 
@@ -41,9 +42,10 @@ line and what follows from it.
 
 ## Final deliverables
 
-All due on the day of the final presentation, and submitted by 2026-12-21. Full requirements are in
-[docs/requirements.md](docs/requirements.md#final-deliverables). The submitted CAD and drawings (DXF) are in
-[cad/](cad/) ([references.md](docs/references.md#received-2026-12-21-the-final-submission)).
+All due on the day of the final presentation. Full requirements are in
+[docs/requirements.md](docs/requirements.md#final-deliverables). What the team handed in, dated 2026-12-10, is in
+[submission/](submission/) as received: CAD (STEP), drawings and presentation (PDF), and the supporting documents
+([references.md](docs/references.md#received-2026-12-21-the-hand-in)). The presentation gives no cost per pump.
 
 - CAD models (STEP) and drawings for every part, off-the-shelf parts included, each with our own part number. Made
   parts get GD&T and, if cast or molded, parting line, draft, gates and ejectors.
@@ -74,10 +76,11 @@ All due on the day of the final presentation, and submitted by 2026-12-21. Full 
 | [notes/](notes/) | Teammates' notes as received (Word, PDF), dated snapshots of the team task tracker and the team's tolerance workbook (Excel). Their content is in the docs ([references.md](docs/references.md#team-notes)) |
 | `course/` | Course lecture files, on one machine only: git-ignored, because the repo is public. Their content is in the docs ([references.md](docs/references.md#course-material)) |
 | `media/` | Videos and animations for the presentation (CFD flow, pressure, the running pump), on one machine only: git-ignored, too big for git |
-| [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. The final submission is `2026-12-21__*`: the assembly, the parts file and the purchased parts, with the raw castings and their mold splits in `2026-12-21__castings/` ([D51](docs/decisions.md)). One file isn't as received: `*_classed.step`, the team's parts file with its surface classing finished by `calcs/surface_classing.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py` and both on the 2026-12-10 file, which has the final design's geometry, and `drawings/` review PDFs, all from text-to-cad. `drawings/2026-12-21/` holds the team's final drawings as submitted, DXF only ([drawing check](docs/manufacturing.md#drawing-check-2026-12-21)). `drawings/2026-12-10/` holds the check of the team's drawings of that day: redlines and corrected versions, as DXF ([drawing check](docs/manufacturing.md#drawing-check-2026-12-10)). `drawings/bought/` holds the bought parts' drawings, PDF and DXF on the team's template, made by `drawings/bought_parts.py` ([D49](docs/decisions.md)). `vendor/` holds makers' STEPs of purchased parts, as received |
+| [cad/](cad/) | STEP snapshots of the team's Onshape CAD, as received ([references.md](docs/references.md#team-cad)), checked by `calcs/cad_check.py`. `2026-12-21__*` is a later export of the design handed in, made after the course: the assembly, the parts file and the purchased parts, with the raw castings and their mold splits in `2026-12-21__castings/` ([D51](docs/decisions.md)). One file isn't as received: `*_classed.step`, the team's parts file with its surface classing finished by `calcs/surface_classing.py`. `models/` holds design studies in code, the running-pump animation (`pump_running.py`) and the motor fit (`motor_fit.py`), both with WEG's motor placed by `weg_motor.py` and both on the 2026-12-10 file, which has the final design's geometry, and `drawings/` review PDFs, all from text-to-cad. `drawings/2026-12-21/` holds the team's drawings from that export, as DXF: the sheets handed in, plus R3-01 and the template ([drawing check](docs/manufacturing.md#drawing-check-2026-12-21)). `drawings/2026-12-10/` holds the check of the team's drawings of that day: redlines and corrected versions, as DXF ([drawing check](docs/manufacturing.md#drawing-check-2026-12-10)). `drawings/bought/` holds the bought parts' drawings, PDF and DXF on the team's template, made by `drawings/bought_parts.py` ([D49](docs/decisions.md)). `vendor/` holds makers' STEPs of purchased parts, as received |
+| [submission/](submission/) | The team's hand-in, as received ([D51](docs/decisions.md), [references.md](docs/references.md#received-2026-12-21-the-hand-in)): CAD (STEP), the main and bought-part drawings and the presentation (PDF), and the supporting documents. Its videos and slide deck are in `media/submission/`, on one machine only. Never edited |
 
-The CAD was done in Onshape, which was the master during the project. The STEP snapshots in `cad/` are the record;
-the final one is `cad/2026-12-21__*` ([D51](docs/decisions.md)). Design studies, FEA
+The CAD was done in Onshape, which was the master during the project. The hand-in in `submission/` and the STEP
+snapshots in `cad/` are the record ([D51](docs/decisions.md)). Design studies, FEA
 and review drawings use [text-to-cad](https://github.com/earthtojake/text-to-cad), and CFD uses OpenFOAM v2606, both
 installed on one machine only ([D6](docs/decisions.md#d6-tooling)).
 
@@ -94,7 +97,7 @@ uv run calcs/pressure_cases.py
 uv run calcs/vane_kinematics.py
 uv run calcs/vane_pocket_model.py    # about a minute; also redraws docs/figures/
 uv run calcs/motor_sizing.py         # shaft power at the CAD size and the smallest sizes, against the motor (D35)
-uv run calcs/cad_check.py            # measures the final assembly in cad/ (about a minute); give a path for
+uv run calcs/cad_check.py            # measures the assembly as handed in (about a minute); give a path for
                                      # another, --parts <file> to compare a parts-only export with it,
                                      # --swap <file> to measure it with that export's changed parts in place, and
                                      # --against <file> to compare it part by part with another snapshot
@@ -102,14 +105,14 @@ uv run calcs/casting_stock.py        # the raw castings against the machined par
                                      # (about a minute)
 uv run calcs/surface_classing.py     # checks and finishes the team's surface classing of 2026-12-10, writes the
                                      # classed STEP to cad/ (a few seconds)
-uv run calcs/bom.py                  # the BOM from the final assembly, with screw torques (about 10 s)
+uv run calcs/bom.py                  # the BOM from the assembly as handed in, with screw torques (about 10 s)
 uv run calcs/material_comparison.py  # writes docs/material-comparison.pdf, the material comparison deliverable
 uv run calcs/cost_document.py        # writes docs/cost-and-economic-choices.pdf (runs the cost estimate, about 15 s)
 uv run calcs/design_document.py      # writes docs/design-calculations.pdf, the design calculations summary
 uv run calcs/tolerance_stacks.py     # the team's tolerance stacks S1-S8, reproduced and checked against the CAD;
                                      # give a path to check a newer workbook
 uv run calcs/tolerance_sheet.py      # writes docs/tolerance-stacks.xlsx, a short table of the stacks for the report
-uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the final assembly (about 10 s)
+uv run calcs/cost_estimate.py        # rough cost per pump, low to high, from the hand-in (about 10 s)
 uv run calcs/cfd_ports.py            # CFD of the port passages with OpenFOAM, on the 2026-12-08 assembly; redraws
                                      # docs/figures/cfd/ (see its docstring for the run time; --report redraws from
                                      # the last run)

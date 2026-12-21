@@ -27,8 +27,8 @@ each part that a later parts-only export has changed put in its place, for an ex
 With --against, it compares the assembly with another snapshot, part by part: volume, place, and the total area of
 each plane, cylinder, cone and torus by size and place, so a redesign shows and a re-export doesn't.
 
-It reads both of Onshape's STEP writers (load()): the older one, and the newer one of the final snapshot, which names
-its parts differently and splits some round faces at their seams.
+It reads both of Onshape's STEP writers (load()): the older one, and the newer one of the later export of 2026-12-21,
+which names its parts differently and splits some round faces at their seams.
 
     uv run calcs/cad_check.py [assembly.step] [--parts parts.step] [--swap parts.step] [--against assembly.step]
 """
@@ -56,7 +56,8 @@ from displacement import ROTOR_DIA_IN, gpm, single_lobe_in3
 from pressure_cases import DESIGN_PSIG
 from vane_pocket_model import SLOT_GAP_IN
 
-STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-21__Mag_pump_assembly.step"   # the final snapshot
+# The assembly as handed in (D51): the 2026-12-10 snapshot, exported again that day
+STEP = Path(__file__).resolve().parent.parent / "submission" / "CAD Models (STEP)" / "Mag_pump_assembly.step"
 CAST = ("01 Housing", "02 Front Cover", "13 Motor Adapter")    # sand cast (docs/manufacturing.md, process routes)
 WALL = math.sin(math.radians(15))    # a face whose normal is within 15° of square to the pull (Y) is a wall
 ROUND_MAX = 0.6                      # in: a part-cylinder smaller than this is a round, not a feature
@@ -234,7 +235,7 @@ UNNAMED = {"", "0", "COMPOUND"}   # what a part is called when its name hasn't c
 def solid_names(path):
     """For each shape representation in a STEP file that holds solids directly, the names of its solids in file order.
 
-    Onshape's newer export (HOOPS Exchange, the final snapshot of 2026-12-21) names every product "0" and lists each
+    Onshape's newer export (HOOPS Exchange, the later export of 2026-12-21) names every product "0" and lists each
     part used once as a bare solid in the assembly's own shape representation. Their names are only on the
     MANIFOLD_SOLID_BREP entities, which the STEP reader keeps in that order."""
     text = Path(path).read_text(errors="replace")

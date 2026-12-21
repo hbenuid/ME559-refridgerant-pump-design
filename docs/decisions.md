@@ -11,7 +11,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D5 | 2026-10-22 | Rotor diameter fixed at 3.1 in | Constraint |
 | D6 | 2026-10-22 | Tooling: Python + CoolProp for calcs, Onshape for CAD, Markdown in this repo for documentation; aPriori for cost (2026-11-12), dropped 2026-12-10 for a rough hand estimate | Decided; analysis tools per step proposed ([below](#d6-tooling)) |
 | D7 | — | Vane layout: single-lobe eccentric vs. balanced double-lobe | Decided in D36 (2026-12-03): single-lobe. Trade study in [functional-design.md](functional-design.md#vane-layout-trade-study) |
-| D8 | — | Lubrication assumption: oil-free vs. oil present | Left open at the project's end ([D51](#d51-final-design-the-teams-submission-of-2026-12-21)): the design takes oil-free wear, with POE oil only at assembly ([Q3](open-questions.md)) |
+| D8 | — | Lubrication assumption: oil-free vs. oil present | Left open at the project's end ([D51](#d51-final-design-the-teams-hand-in)): the design takes oil-free wear, with POE oil only at assembly ([Q3](open-questions.md)) |
 | D9 | 2026-10-22 | The fluid is liquid at all times over −20 °F to 150 °F | Decided (course guidance) |
 | D10 | 2026-10-22 | Size the smallest practical pump; flow follows from the geometry | Decided; the size is locked at the team's CAD by D45 (2026-12-08), larger than the smallest ([Q2](open-questions.md)) |
 | D11 | 2026-10-22 | MTBF is read literally, as a constant failure rate | Superseded by D12 |
@@ -54,7 +54,7 @@ One entry per decision. Never delete an entry; if a decision is reversed, add a 
 | D48 | 2026-12-10 | Anti-rotation pin: press fit in the housing, clearance hole in the rear end plate | Decided; updates D45 for these two holes; not followed by the final CAD or drawing R3-05 (D51) |
 | D49 | 2026-12-10 | Bought-part drawings: made in code on the team's B-size template; the coupling drawn as KTR's MINEX-S SA 60/8; dowel pins and keys drawn too, the keys bought with rounded ends; the hub nut and washer drawn too (update 2026-12-10) | Decided; an exception to D6's Onshape rule for these drawings only |
 | D50 | 2026-12-10 | O-rings: HNBR, Parker compound N1239-70; the cover O-ring is Parker 2-243 N1239-70 | Decided; answers [Q37](open-questions.md#answered) |
-| D51 | 2026-12-21 | Final design: the team's submission of 2026-12-21, the 2026-12-10 revision of the locked design | Final; settles D16, answers [Q14, Q21, Q29, Q34, Q44 and Q45](open-questions.md#answered) |
+| D51 | 2026-12-21 | Final design: the team's hand-in, dated 2026-12-10: the 2026-12-10 revision of the locked design | Final; settles D16, answers [Q14, Q19, Q21, Q29, Q34 and Q44](open-questions.md#answered) |
 
 ## D1: Liquid pump
 
@@ -250,7 +250,7 @@ instead of the system's. This makes field repair much cheaper, at the cost of th
 points.
 
 Update (2026-12-21): the final design has no valves on the pump. Its ports are SAE J1926-1 straight-thread bosses
-for the customer's fittings ([D51](#d51-final-design-the-teams-submission-of-2026-12-21)), so isolating the pump for
+for the customer's fittings ([D51](#d51-final-design-the-teams-hand-in)), so isolating the pump for
 service falls to valves in the customer's piping.
 
 ## D17: MTBF scope is the pump mechanism
@@ -795,9 +795,8 @@ windows now run out through the face that bolts to the housing, leaving four leg
 anti-rotation pin is pressed into both its holes, as on 2026-12-08, against D48's clearance hole in the plate. The
 docs, the BOM and the text-to-cad models now use the 2026-12-10 file; the 2026-12-09 file stays in `cad/`.
 
-Update (2026-12-21): the course ended. The team's final submission has the geometry of the 2026-12-10 revision, so
-the lock held to the end and [D51](#d51-final-design-the-teams-submission-of-2026-12-21) records it as the final
-design.
+Update (2026-12-21): the course ended. The design the team handed in is the 2026-12-10 revision, so the lock held to
+the end and [D51](#d51-final-design-the-teams-hand-in) records it as the final design.
 
 ## D46: Part numbers: the team's R3-xx
 
@@ -946,23 +945,28 @@ Why:
 The choice rests on the makers' charts, not on Granta. To check: Parker's own data for N1239-70 (Parker's site
 refused automated reading), and its rating with POE oil, which the datasheet doesn't mention.
 
-## D51: Final design: the team's submission of 2026-12-21
+## D51: Final design: the team's hand-in
 
-The course is over. The team's submission, downloaded from Onshape on 2026-12-21, is the final design: the assembly,
-parts file, purchased parts, raw castings and mold splits in [cad/](../cad/), and the drawings in
-[cad/drawings/2026-12-21/](../cad/drawings/2026-12-21/) ([references.md](references.md#team-cad)).
+The course is over. The design the team handed in is the final design: the files dated 2026-12-10 in
+[submission/](../submission/), which the user downloaded on 2026-12-21
+([references.md](references.md#received-2026-12-21-the-hand-in)): the assembly and its parts as STEP, the 14 main
+drawings and the bought-part drawings as PDF, the presentation and the supporting documents. On 2026-12-21 the user also
+exported the team's Onshape document again ([references.md](references.md#received-2026-12-21-a-later-export)): the same
+design, plus the raw castings and their molds, which the hand-in has only as drawings.
 
 What it is:
 
 - **The 2026-12-10 revision of the locked design ([D45](#d45-physical-design-locked-at-the-2026-12-08-cad)).** The
-  same parts, sizes and places ([CAD check](functional-design.md#changes-since-the-2026-12-10-snapshot)):
-  single-lobe, e = 0.070 in, L = 0.579 in, 7 vanes, 0.754 in³/rev, 11.75 GPM ideal at 3600 RPM. The
+  hand-in's assembly measures exactly as the snapshot of 2026-12-10
+  ([CAD check](functional-design.md#the-hand-in-and-the-later-export)): single-lobe, e = 0.070 in, L = 0.579 in,
+  7 vanes, 0.754 in³/rev, 11.75 GPM ideal at 3600 RPM. The
   [known issues](functional-design.md#known-issues-in-the-locked-design) of the locked design are the final design's.
+  The presentation states the team's own figures, 0.795 in³/rev and 10.5 GPM at 85% volumetric efficiency.
 - **Part numbers** ([Q44](open-questions.md#answered)): the machined castings are R3-01-PC, R3-02-PC and R3-13-PC,
-  made from the raw castings R3-01-CAST, R3-02-CAST and R3-13-CAST, with cores R3-01-CORE and R3-13-CORE, as on every
-  final drawing and in R3-00's BOM. This replaces [D46](#d46-part-numbers-the-teams-r3-xx)'s R3-01, R3-02 and
-  R3-13 for these three parts; the [BOM](bom.md) uses them. The bare R3-01 and R3-02 are left only on the
-  surface-class sheets.
+  made from the raw castings R3-01-CAST, R3-02-CAST and R3-13-CAST, with cores R3-01-CORE and R3-13-CORE, as on the
+  drawings handed in and in R3-00's BOM. This replaces [D46](#d46-part-numbers-the-teams-r3-xx)'s R3-01, R3-02 and
+  R3-13 for these three parts; the [BOM](bom.md) uses them. R3-00 numbers the fasteners and the can O-ring, R3-19 to
+  R3-24, in another order than the BOM and the bought-part drawings; the BOM keeps its own.
 - **Bearings** ([D16](functional-design.md#bearing-trade-study)): product-lubricated sleeve bushings of
   antimony-impregnated carbon-graphite (R3-09, material by [D43](#d43-bushings-in-antimony-impregnated-carbon)),
   the team's working choice since 2026-12-03. Drawing R3-09 asks for a grade rated to at least 85,000 psi·ft/min in
@@ -973,8 +977,6 @@ What it is:
   ([Q34](open-questions.md#answered)).
 - **Consumables** ([Q21](open-questions.md#answered)): POE oil ISO VG 32 on the hub nut's threads at assembly, and no
   thread locker (R3-00, note 2).
-- **Surface classing** ([Q45](open-questions.md#answered)): the team submitted the classed copy that
-  [calcs/surface_classing.py](../calcs/surface_classing.py) wrote, so its key is the team's.
 - **Lubrication** ([D8](#decision-log), [Q3](open-questions.md)): left open. The design takes the worse case,
   oil-free wear, with POE oil only at assembly.
 
@@ -982,16 +984,23 @@ What the final design leaves undone:
 
 - **[D15](#d15-integral-isolation-valves)'s isolation valves** are not on the pump: its ports are plain bosses.
 - **[D48](#d48-anti-rotation-pin-press-fit-in-the-housing-clearance-hole-in-the-rear-plate)'s clearance hole** in the
-  rear end plate: the CAD has pressed the pin into both parts since 2026-12-10, and the final drawing R3-05 now draws
+  rear end plate: the CAD has pressed the pin into both parts since 2026-12-10, and the drawing R3-05 handed in draws
   the plate's hole as a press fit too, so stack S6 fails
   ([drawing check](manufacturing.md#drawing-check-2026-12-21)).
-- **The drawings:** none is ready to release; 10 need minor fixes and 5 major
-  ([drawing check](manufacturing.md#drawing-check-2026-12-21)).
-- **The adapter's raw casting** has its motor flange at the finished thickness, so it machines 0.142 in thinner than
-  drawn ([raw castings](manufacturing.md#raw-castings-2026-12-21)).
+- **The drawings:** none is ready to release; of the 14 handed in, 9 need minor fixes and 5 major. R3-00 gives no
+  torques ([drawing check](manufacturing.md#drawing-check-2026-12-21)).
+- **The cost per pump:** the presentation gives none, though the handout asked for it
+  ([economics.md](economics.md#rough-cost-per-pump)).
+- **The adapter's raw casting**, as the Onshape document models it, has its motor flange at the finished thickness, so
+  it machines 0.142 in thinner than drawn ([raw castings](manufacturing.md#raw-castings-2026-12-21)).
 
-Kept as they were before the submission: the cost estimate of $1,060–3,160 per pump, the range for the talk
-([economics.md](economics.md#rough-cost-per-pump)), which the final CAD doesn't change by more than 1%; the PDFs of
+Kept as they were before the hand-in: the cost estimate of $1,060–3,160 per pump
+([economics.md](economics.md#rough-cost-per-pump)), which the raw castings don't change by more than 1%; the PDFs of
 2026-12-10 (design calculations, cost and economic choices, material comparison); and the text-to-cad models, which
 read the 2026-12-10 file. What was still open at the end is in
 [open-questions.md](open-questions.md#left-open-at-the-projects-end).
+
+Update (2026-12-21): first written the same day on the Onshape export of 2026-12-21, taken then for the hand-in. The
+hand-in itself came to the repo a few hours later: it is the 2026-12-10 design, and that export a later copy of it.
+This entry now says so. The surface classing is no longer counted as settled: the classed copy reached the Onshape
+document, but the hand-in has no classing file ([Q45](open-questions.md)).

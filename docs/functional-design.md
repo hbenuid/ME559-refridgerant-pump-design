@@ -363,51 +363,56 @@ of each other at both 0.0005 and 0.001 in.
 
 ## CAD check
 
-The team's final design, as submitted, came out of Onshape on 2026-12-21 (00:26 local time; the file's stamp is
-2026-12-21T05:26Z): the assembly
-[cad/2026-12-21__Mag_pump_assembly.step](../cad/2026-12-21__Mag_pump_assembly.step), with a parts file, the
-purchased parts and the raw castings ([references.md](references.md#team-cad), [D51](decisions.md)). It has the same
-geometry as the export of 2026-12-10
-([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step),
-[below](#changes-since-the-2026-12-10-snapshot)), so what this section says of the 2026-12-10 file holds for the final
-design. The 2026-12-10 export revised that of 2026-12-09, which revised the snapshot of 2026-12-08 at which the team
-locked the design ([D45](decisions.md)): the size and the pumping element are the same throughout, and the changes
-are listed below. The 2026-12-09 assembly
+The team's design as handed in ([D51](decisions.md)) is the assembly in
+[submission/CAD Models (STEP)/](../submission/), exported from Onshape on 2026-12-10 (the file's stamp is
+2026-12-10T17:12Z). It is the same design as the export of later that day,
+[cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step), which this section was written
+on: the script's every measurement comes out the same on both ([below](#the-hand-in-and-the-later-export)). Onshape
+exported the model again on 2026-12-21, after the course, with the raw castings
+([cad/2026-12-21__Mag_pump_assembly.step](../cad/2026-12-21__Mag_pump_assembly.step),
+[references.md](references.md#team-cad)). The 2026-12-10 export revised that of 2026-12-09, which revised the
+snapshot of 2026-12-08 at which the team locked the design ([D45](decisions.md)): the size and the pumping element are
+the same throughout, and the changes are listed below. The 2026-12-09 assembly
 ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)) and the 2026-12-08 files
-([assembly](../cad/2026-12-08__Mag_pump_assembly.step) and [parts file](../cad/2026-12-08__Mag_pump_parts.step)) stay in
-`cad/` for comparison, as do those of 2026-12-03
+([assembly](../cad/2026-12-08__Mag_pump_assembly.step) and [parts file](../cad/2026-12-08__Mag_pump_parts.step)) stay
+in `cad/` for comparison, as do those of 2026-12-03
 ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)) and 2026-11-19
 ([cad/2026-11-19__Mag_pump_assembly.step](../cad/2026-11-19__Mag_pump_assembly.step), with one STEP per part in
 [cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/)).
 [calcs/cad_check.py](../calcs/cad_check.py) reads the assembly and measures it; every number in this section comes
-from that script, run on the final file (`uv run calcs/cad_check.py`) unless it says otherwise. Lengths are in
+from that script, run on the hand-in's file (`uv run calcs/cad_check.py`) unless it says otherwise. Lengths are in
 inches. The shaft axis is Y, from the front cover (−Y) to the motor (+Y), and angles run from the top (+Z), where the
 rotor comes closest to the ring, towards +X.
 
-### Changes since the 2026-12-10 snapshot
+### The hand-in and the later export
 
-None to the design. The final assembly has the same 24 parts, 49 in all, in the same places. Compared part by part
-(`uv run calcs/cad_check.py --against cad/2026-12-10__Mag_pump_assembly.step`), every plane, cylinder, cone and
-torus of every part has the same size, place and area, except the housing's drafted outside wall: 62.044 in² against
-62.046 in² on 2026-12-10, from Onshape rebuilding it. The same comparison of the 2026-12-10 file against the
-2026-12-09 one finds the pin holes and the adapter's core that changed then, so it would show a redesign. The final
-parts file holds the same made parts as the assembly, each within 0.0002 in³ (`--parts
-cad/2026-12-21__Mag_pump_parts.step`). The script measures the 2026-12-10 and final files alike except in the third
-decimal:
+The hand-in's assembly is the 2026-12-10 snapshot. Compared part by part
+(`uv run calcs/cad_check.py --against cad/2026-12-10__Mag_pump_assembly.step`), all 24 parts, 49 in all, have the same
+volume and every plane, cylinder, cone and torus the same size, place and area, and every table in this section comes
+out the same, line for line. The hand-in's per-part STEPs, the 10 exported with it and the 50 of "CAD FILES WITH
+STANDARD PARTS" (exported at 2026-12-11T04:07Z), are the assembly's parts, each with the same volume and surfaces; the
+moving parts and the fasteners are exported where Onshape left them, not where the assembly puts them.
 
-| Item | 2026-12-10 | 2026-12-21 |
+The later export of 2026-12-21 is the same design again. Against the hand-in
+(`--against cad/2026-12-21__Mag_pump_assembly.step`), only the housing's drafted outside wall differs: 62.046 in² in
+the hand-in against 62.044 in², from Onshape rebuilding it, and the housing is 87.0264 in³ against 87.0254 in³. The
+same comparison of the 2026-12-10 file against the 2026-12-09 one finds the pin holes and the adapter's core that
+changed then, so it would show a redesign. Run on the later export, the script differs from the tables here only in
+the third decimal:
+
+| Item | Hand-in | Export of 2026-12-21 |
 |---|---|---|
-| Housing volume, in³ | 87.026 | 87.025 (87.0264 and 87.0254 to four places) |
+| Housing volume, in³ | 87.026 | 87.025 |
 | Shaft's Ø0.875 collar starts at Y | 1.29 | 1.30, the same step rounding the other way |
 | Can tube, axial stress / yield | 0.16 | 0.15, the same 4,650 psi |
 | Front cover and O-ring overlap, in³ | 0.10997 | 0.10998 |
 
-The final file comes from Onshape's newer STEP writer, which names its parts differently and splits some round faces
-at their seams. The script now reads both kinds of file and joins split faces before it measures; run on the
-2026-12-10 file, it prints exactly what it did before. The BOM ([bom.md](bom.md)) and the cost estimate
-([economics.md](economics.md#rough-cost-per-pump)) are the same on the final file, apart from the casting part numbers
-the team settled ([D51](decisions.md)). The text-to-cad models in [cad/models/](../cad/models/) still read the
-2026-12-10 file. New in the submission are the raw castings, measured in
+The later export comes from Onshape's newer STEP writer, which names its parts differently and splits some round faces
+at their seams. The script reads both kinds of file and joins split faces before it measures; run on the older files,
+it prints exactly what it did before. The BOM ([bom.md](bom.md)) and the cost estimate
+([economics.md](economics.md#rough-cost-per-pump)) are the same on all three files, apart from the casting part
+numbers the team settled ([D51](decisions.md)). The text-to-cad models in [cad/models/](../cad/models/) read the
+2026-12-10 file. New in the later export are the raw castings, measured in
 [manufacturing.md](manufacturing.md#raw-castings-2026-12-21).
 
 ### Changes since the 2026-12-09 snapshot
@@ -505,7 +510,7 @@ stand like this in the 2026-12-10 STEP:
 
 | Part | Count | Volume of one, in³ |
 |---|---|---|
-| 01 Housing | 1 | 87.025 |
+| 01 Housing | 1 | 87.026 |
 | 02 Front Cover | 1 | 33.507 |
 | 03 Front End Plate | 1 | 12.528 |
 | 04 Cam Ring | 1 | 3.886 |
@@ -579,7 +584,7 @@ sealing face).
 |---|---|---|
 | Bushings | 2 flanged sleeves, bore 0.6265, OD 0.875 / 1.120, 1.000 long | Sleeve option of [D16](decisions.md), settled by D51 |
 | Shaft journal, diametral clearance | 0.6250, 0.0015 | — |
-| Shaft diameters, front to rear | 0.625 from Y -1.22 to 1.27; 0.875 from Y 1.30 to 1.39; 0.625 from Y 1.45 to 2.20; 0.500 from Y 2.20 to 3.45; 0.375 from Y 3.48 to 3.83 | — |
+| Shaft diameters, front to rear | 0.625 from Y -1.22 to 1.27; 0.875 from Y 1.29 to 1.39; 0.625 from Y 1.45 to 2.20; 0.500 from Y 2.20 to 3.45; 0.375 from Y 3.48 to 3.83 | — |
 | Bushing centres apart; inner hub centre beyond the rear bushing | 1.580, 2.035 | For step 5 (bearing load) |
 | Containment can | ID 2.440, OD 2.520, wall 0.040, flat end 0.040 thick, flange 0.100 | Material open ([Q28](open-questions.md)) |
 | Inner magnet hub | OD 2.300, Y 2.20 to 3.45 | Magnets not drawn |
@@ -603,7 +608,7 @@ and flat-plate hand formulas ([Roark](references.md#used), Table 11.2 cases 10a 
 | Stress | psi | Times the 316 yield |
 |---|---|---|
 | Tube, hoop (p·r/t) | 9,300 | 0.31 |
-| Tube, axial (p·r/2t) | 4,650 | 0.15 |
+| Tube, axial (p·r/2t) | 4,650 | 0.16 |
 | Flat end, edge held fixed (3pa²/4t²) | 209,306 | 6.98 |
 | Flat end, edge simply supported (3(3+ν)pa²/8t²), at the centre | 345,355 | 11.51 |
 | Hemispherical end of the same 0.040 in (p·r/2t) | 4,650 | 0.15 |
@@ -693,7 +698,7 @@ O-ring -243 4.109 x 0.139: 0.139 cross-section, 4.109 ID, as drawn.
 | 01 Housing / O-ring -243 4.109 x 0.139 | 1 | 0.00314 | O-ring drawn at its free size (see the O-ring gland) |
 | 01 Housing / Socket head cap screw 1/4-20 x 0.5 | 6 | 0.00668 | Screw drawn at full size in a tapped hole (expected) |
 | 01 Housing / Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.01423 | Screw drawn at full size in a tapped hole (expected) |
-| 02 Front Cover / O-ring -243 4.109 x 0.139 | 1 | 0.10998 | O-ring drawn at its free size (see the O-ring gland) |
+| 02 Front Cover / O-ring -243 4.109 x 0.139 | 1 | 0.10997 | O-ring drawn at its free size (see the O-ring gland) |
 | 05 Rear End Plate / Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 0.00002 | Dowel press fit (expected) |
 | 08 Shaft / Hex jam nut 3/8-24 | 1 | 0.00511 | Nut drawn with a plain bore at its thread's minor diameter; the thread isn't drawn (expected) |
 | 13 Motor Adapter / Socket head cap screw 3/8-16 x 1 | 4 | 0.01687 | Screw drawn at full size in a tapped hole (expected) |
@@ -916,7 +921,7 @@ Carried over from 2026-12-08 and before, updated where the new file changes them
 
 The team locked the physical design on 2026-12-08 ([D45](decisions.md)) and revised it on 2026-12-09 and 2026-12-10,
 fixing some of the issues found on 2026-12-08 and adding new ones. These are what the 2026-12-10 file still has, and
-the final design of 2026-12-21 has them all: its geometry is the same ([D51](decisions.md)). They are listed so the
+the design as handed in has them all: it is that file's design ([D51](decisions.md)). They are listed so the
 report and any later revision account for them. The final drawings add their own
 ([drawing check](manufacturing.md#drawing-check-2026-12-21)), and the raw castings theirs
 ([raw castings](manufacturing.md#raw-castings-2026-12-21)): the adapter's motor flange is too thin as cast.

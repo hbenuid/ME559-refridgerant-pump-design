@@ -54,7 +54,8 @@ From [calcs/cost_estimate.py](../calcs/cost_estimate.py), 2026-12-10, on the tea
 a low and a high value. The low total takes every low input, the high total every high one, so the real cost should
 fall inside the range, most likely near the middle. This is an estimate, not a quote (check).
 
-**About $1,060–3,160 per pump, motor included.** That is the range for the talk.
+**About $1,060–3,160 per pump, motor included.** That is the range for the talk. The presentation the team handed in
+doesn't give it, on the slides or in their notes ([submission/](../submission/), [D51](decisions.md)).
 
 | Line | Low | High | Share of the middle |
 |---|---|---|---|
@@ -144,12 +145,12 @@ found. A quote at 7,000 a year would be lower, so the low end is not a floor.
   the lower half. An Oberdorfer 1 hp stainless magnetic-drive gear pump with its motor lists at $8,481.99, well
   above our $1,062–3,158. Both prices come from search summaries of Zoro listings; the pages refused automated
   reading (check).
-- **Against the team's raw castings (2026-12-21).** The final submission models the three castings as cast
-  ([raw castings](manufacturing.md#raw-castings-2026-12-21)). They weigh 1.320, 1.201 and 1.075 times their machined
-  parts, against the 1.15 assumed: the housing is heavier, the adapter lighter. With them, the cost per pump rises by
-  $3.44 to $10.33, under 1% (`uv run calcs/casting_stock.py`). The estimate is left as presented. The final CAD
-  changes no other input: the BOM and the part volumes are the same as on 2026-12-10, and
-  `uv run calcs/cost_estimate.py` on the final file prints the same tables ([D51](decisions.md)).
+- **Against the team's raw castings (2026-12-21).** The team's Onshape document, exported again after the course, models
+  the three castings as cast ([raw castings](manufacturing.md#raw-castings-2026-12-21)). They weigh 1.320, 1.201 and
+  1.075 times their machined parts, against the 1.15 assumed: the housing is heavier, the adapter lighter. With them,
+  the cost per pump rises by $3.44 to $10.33, under 1% (`uv run calcs/casting_stock.py`). The estimate is left as it
+  was. The CAD handed in changes no other input: it is the 2026-12-10 design, and `uv run calcs/cost_estimate.py` on it
+  prints the same tables ([D51](decisions.md)).
 
 ## Economic levers
 
