@@ -77,10 +77,10 @@ front; the containment can and motor adapter bolt to its rear.
   fit on the pin, where the housing should hold it ([CAD check](functional-design.md#cad-check), points 5 and 8).
 - **In the CAD of 2026-12-10:** the pin hole is Ø0.1873 again, the press fit [D48](decisions.md) wants
   ([CAD check](functional-design.md#cad-check), point 5).
-- **In the final submission (2026-12-21):** the same housing ([D51](decisions.md)), now with the raw casting
-  R3-01-CAST and its mold split modelled. As planned: parting at the rear face, every pattern wall drafted the right
-  way, 0.142 in of stock on the end faces. Not as planned: the bore core leaves 0.215 to 0.506 in a side
-  ([raw castings](#raw-castings-2026-12-21)).
+- **In the hand-in:** the same housing ([D51](decisions.md)). The team's Onshape model, exported again on 2026-12-21,
+  also models the raw casting R3-01-CAST and its mold split. As planned: parting at the rear face, every pattern wall
+  drafted the right way, 0.142 in of stock on the end faces. Not as planned: the bore core leaves 0.224 to 0.527 in a
+  side ([raw castings](#raw-castings-2026-12-21)).
 
 ### 02 Front cover
 
@@ -108,8 +108,8 @@ proof.
   0.188 in wide, and the flange-to-spigot length is 0.885 in. The O-ring is drawn half out of its groove. The front
   edge's round is R0.1, under the tracker's R0.12. On 2026-12-09 the six screw holes gained Ø0.531 in counterbores,
   0.100 in deep, machined like the holes.
-- **In the final submission (2026-12-21):** the same cover ([D51](decisions.md)), with the raw casting R3-02-CAST
-  and its two-part mold modelled: parting at the flange's rear face, and 0.142 to 0.16 in of stock on every machined
+- **In the hand-in:** the same cover ([D51](decisions.md)). The export of 2026-12-21 also models the raw casting
+  R3-02-CAST and its two-part mold: parting at the flange's rear face, and 0.142 in of stock or more on every machined
   face ([raw castings](#raw-castings-2026-12-21)).
 
 ### 03/05 End plates
@@ -168,11 +168,12 @@ From the tracker; routes not yet written up by the team.
 
 ## Raw castings (2026-12-21)
 
-The final submission models each sand-cast part as cast too, with its mold split into halves and cores
-([cad/2026-12-21__castings/](../cad/2026-12-21__castings/), [references.md](references.md#team-cad)). On 2026-12-10
-they were only drawn. [calcs/casting_stock.py](../calcs/casting_stock.py) measures each casting against its machined
-part in the final assembly. Stock is how far the casting reaches past a machined face, along the face's normal. Every
-number here is from `uv run calcs/casting_stock.py`.
+The team's Onshape model also holds each sand-cast part as cast, with its mold split into halves and cores. They came
+out in the export of 2026-12-21, after the course ([cad/2026-12-21__castings/](../cad/2026-12-21__castings/),
+[references.md](references.md#team-cad)); the hand-in has the castings as drawings only (R3-01-CAST, R3-02-CAST,
+R3-13-CAST). [calcs/casting_stock.py](../calcs/casting_stock.py) measures each casting against its machined part in the
+assembly as handed in. Stock is how far the casting reaches past a machined face, along the face's normal, read 0.05 in
+or more inside the face's edges. Every number here is from `uv run calcs/casting_stock.py`.
 
 | Casting | Casting, in³ | Machined, in³ | Machined away | Casting, lb | Cost estimate's casting, lb |
 |---|---|---|---|---|---|
@@ -203,12 +204,12 @@ lie up to 0.007 in outside the casting. The ears' own walls draw the right way.
 | Casting | Surface | Stock, in | Means |
 |---|---|---|---|
 | Housing | Front and rear faces | 0.142 | As planned |
-| Housing | Rear-wall face in the bore (datum A, stack S5) | 0.126 to 0.142 | As planned |
-| Housing | Bore Ø4.375 | 0.215 to 0.506 | Two to four times the plan: the core is undersize, as the 2026-12-10 drawing check found from the DXF. A core sized to the plan would save iron and boring time |
-| Housing | Port boss faces | 0.052 to 0.160 | Under the plan at one end: the cast face is drafted 3° and the machined face isn't |
-| Housing | Port bores, −20 (Ø1.547) and −16 (Ø1.234) | 0.144 and more; 0.916 and more | The −16 port is bored mostly from solid |
+| Housing | Rear-wall face in the bore (datum A, stack S5) | 0.142, down to 0.012 at its outer edge | As planned, but for its edge next to the bore wall, where the cast corner is rounded (check) |
+| Housing | Bore Ø4.375 | 0.224 to 0.527 | Two to four times the plan: the core is undersize, as the 2026-12-10 drawing check found from the DXF. A core sized to the plan would save iron and boring time |
+| Housing | Port boss faces | 0.040 to 0.167 | Under the plan at one end: the cast face is drafted 3° and the machined face isn't |
+| Housing | Port bores, −20 (Ø1.547) and −16 (Ø1.234) | More than the plan | Both are bored mostly from solid: the cast holes are much smaller |
 | Front cover | Flange rear face, spigot end | 0.142 | As planned |
-| Front cover | Spigot Ø4.373 | 0.148 to 0.16, more near the flange | As planned |
+| Front cover | Spigot Ø4.373 | 0.149 to 0.150 at its end, 0.162 and more near the flange | As planned |
 | Motor adapter | Joint pads and motor face | 0.142 | As planned |
 | Motor adapter | Front face of the motor flange | None: 0.142 outside the casting | See below |
 
@@ -435,9 +436,9 @@ The team coloured every face of the 12 parts it makes by class, in an Onshape pa
 ([references.md](references.md#team-cad)). The classes say which faces are machined, which of those are critical, and
 which stay as cast. The drawings and process plans need that. The team never wrote down what each colour means. The
 key below follows how the team used the colours. "Critical" is tied to the [tolerance stacks](#tolerance-analysis), the
-seals and the [drawing datums](#teams-drawing-plan). The team's final submission of 2026-12-21 carries the classed
-copy this section ends with, exported again from Onshape, so the key is the team's
-([Q45](open-questions.md#answered), [references.md](references.md#team-cad)).
+seals and the [drawing datums](#teams-drawing-plan). The classed copy this section ends with was imported into the
+team's Onshape document by 2026-12-21, but the hand-in has no classing file, so whether the team took up the key isn't
+shown ([Q45](open-questions.md), [references.md](references.md#team-cad)).
 
 [calcs/surface_classing.py](../calcs/surface_classing.py) checks the team's colours, applies the fixes below, and
 writes the result to [cad/2026-12-10__Mag_pump_parts_classed.step](../cad/2026-12-10__Mag_pump_parts_classed.step).
@@ -585,10 +586,10 @@ From the tracker of 2026-12-03. ANSI B sheets, ASME Y14.5-2018, with the univers
 part: A is the face it seats on, B the feature that locates it, and C only where rotation matters. The team asked the
 professor whether he wants SLOF labels on the drawings, as they aren't standard ASME; the answer isn't recorded, and
 the final drawings carry none ([Q38](open-questions.md)). The status is from the
-[drawing check](#drawing-check-2026-12-21) of the final drawings, as submitted on 2026-12-21; the drawing numbers are
-the team's final ones ([D51](decisions.md)).
+[drawing check](#drawing-check-2026-12-21) of the drawings as handed in; the drawing numbers are the team's final ones
+([D51](decisions.md)).
 
-| Drawing | Status (2026-12-21, final) | Main callouts planned |
+| Drawing | Status (as handed in) | Main callouts planned |
 |---|---|---|
 | R3-04 Cam ring | Drawn; minor fixes | Datums A = rear face, B = 2X dowel holes |
 | R3-06 Rotor | Drawn; minor fixes | Datums A = face, B = bore; keyway depth 0.719/0.729 in |
@@ -597,7 +598,7 @@ the team's final ones ([D51](decisions.md)).
 | R3-07 Vane | Drawn; minor fixes | Thickness and length ±0.0001 in; tip R0.25 in with profile 0.001 in |
 | R3-08 Shaft | Drawn; minor fixes | Journals; rotor seat runout 0.0005 in to A-B; keyseats by position; 3/8-24 thread; H1025 and HVOF notes |
 | R3-09 Bushing | Drawn; minor fixes | A = flange face, B = OD; ID finish-bored after pressing |
-| R3-01 Housing | Only the surface-class sheet now; minor fixes | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes. All moved to R3-01-PC |
+| R3-01 Housing | Only the surface-class sheet now; not handed in | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes. All moved to R3-01-PC |
 | R3-01-PC Housing | The machined housing's only dimensioned drawing ([Q44](open-questions.md#answered)); minor fixes | As R3-01 |
 | R3-01-CAST Housing casting (was R3-01-R) | Drawn, with its mold and core sheets; major fixes | Not in the plan: the raw casting, with machining stock |
 | R3-02-PC Front cover (file *R3-02 Front Cap*, its sheet 2 the R3-02 surface classes) | Drawn; minor fixes | Spigot, O-ring groove, flange holes |
@@ -617,19 +618,24 @@ The can O-ring, R3-22, waits for its size from KTR.
 
 ### Drawing check (2026-12-21)
 
-The team's final drawings, as submitted ([references.md](references.md#received-2026-12-21-the-final-submission)),
-checked against our redlines of 2026-12-10 ([below](#drawing-check-2026-12-10)), the
-[tolerance stacks](#tolerance-analysis), the decisions, the [BOM](bom.md) and the final CAD, which has the same
-geometry as on 2026-12-10 ([D51](decisions.md)). The GD&T frames were read from the DXFs' tolerance entities. Sizes
-marked (check) were measured off the DXF, not read from it.
+The 14 drawings the team handed in, as PDFs made on 2026-12-10 after the DXFs we checked that day
+([submission/Drawings (PDF)/](../submission/), [references.md](references.md#received-2026-12-21-the-hand-in)),
+checked on 2026-12-21 against our redlines of 2026-12-10 ([below](#drawing-check-2026-12-10)), the
+[tolerance stacks](#tolerance-analysis), the decisions, the [BOM](bom.md) and the CAD as handed in
+([D51](decisions.md)). The check was first made on the DXFs that Onshape exported again on 2026-12-21
+([cad/drawings/2026-12-21/](../cad/drawings/2026-12-21/)), then each PDF was compared with them. Twelve are the same
+sheets. R3-01-CAST and R3-02-CAST were handed in with the 2026-12-10 general tolerance of ±0.005 in, and R3-00 differs
+as its row says. R3-01, the housing's surface-class sheet, wasn't handed in. Sizes marked (check) were measured off a
+drawing, not read from it.
 
-What the team fixed:
+What the team fixed before handing in:
 
 - **Materials are on every sheet** and match [D37–D44](decisions.md). R3-07 and R3-09 spell antimony "ANITIMONY".
 - **The housing's machining moved to R3-01-PC,** now its only dimensioned drawing: datums A (rear-wall face), B (bore)
   and C (pin hole); the bore Ø4.3764/4.3750 in and its depth 3.455 ±0.002 in, as stacks S5 and S6 have them; the pin
   hole Ø0.1875/0.1873 in at position Ø0.003 in, as [D48](decisions.md) has it; the SAE J1926-1 ports; the ferritizing
-  anneal, vacuum impregnation, 450 psig proof test and helium leak test. R3-01 is now only the surface-class sheet.
+  anneal, vacuum impregnation, 450 psig proof test and helium leak test. R3-01 became the surface-class sheet, and
+  wasn't handed in.
 - **R3-02-PC** has the spigot at Ø4.373 ±0.001 in, always under the bore, and its six holes located. **R3-13-PC** has
   datums and its grade of iron. R3-04's position frames have Ø, and R3-07's chamfers are 4X.
 - **The part numbers are settled:** -PC for the machined castings, -CAST for the raw castings, -CORE for the cores
@@ -638,14 +644,14 @@ What the team fixed:
 What didn't change: the checked, finish and weight boxes are empty on every sheet, and there is no revision table on
 any drawing or on the template. R3-08 is the 2026-12-10 sheet with one note removed.
 
-| Drawing | 2026-12-10 | 2026-12-21 | Worst left |
+| Drawing | 2026-12-10 | Handed in | Worst left |
 |---|---|---|---|
-| R3-00 Assembly | Major fixes | Major fixes | Note 1 stops at "TORQUE, AS-RECEIVED THREADS: ITEM", so the sheet gives no torque; rows 17–24 have no description; balloons 20 and 21 are swapped and items 23–25 are in another order than the BOM, so the part numbers on those rows name the wrong parts; no section view; the hub nut only snug, with no locking ([Q35](open-questions.md)) |
-| R3-01 Housing | Major fixes | Minor fixes | Now only the surface-class sheet; its blank sheet 1 also claims DWG NO. R3-01-PC, in "CAST IRON" |
+| R3-00 Assembly | Major fixes | Major fixes | Note 1 stops at "TORQUE, AS-RECEIVED THREADS: ITEM", so the sheet gives no torque (the 2026-12-10 sheet had them, under the BOM's); R3-19 to R3-24 name other parts than in the BOM and the bought-part drawings handed in with it; row 19's O-ring is nitrile where note 4 says HNBR; the keys are 316 stainless where the BOM has carbon steel; no section view; the hub nut only snug, with no locking ([Q35](open-questions.md)) |
+| R3-01 Housing | Major fixes | Not handed in | Now only the surface-class sheet. In the export of 2026-12-21 its blank sheet 1 also claims DWG NO. R3-01-PC, in "CAST IRON" |
 | R3-01-PC Housing | Major fixes | Minor fixes | Pin hole has no depth (S7); the rear 6X 1/4-20 aren't called out; the 5/16-18 tap drill is Ø0.275 in, above the thread's largest minor diameter, about 0.263 in (check), and 0.55 in of thread where the cover screw reaches 0.590 in (our 2026-12-10 redline's 0.50 in was short too); a position tolerance on a plane |
-| R3-01-CAST Housing casting | Major fixes | Major fixes | The bore core is undersize: 0.22 to 0.51 in a side to machine ([raw castings](#raw-castings-2026-12-21)); no gates or risers; no casting tolerance standard; the core sheet's note names the adapter's parts; notes give 6° draft and R0.1 fillets where the views have 2°/3° and R0.12 |
+| R3-01-CAST Housing casting | Major fixes | Major fixes | The bore core is undersize: 0.224 to 0.527 in a side to machine ([raw castings](#raw-castings-2026-12-21)); no gates or risers; as-cast sizes on the title block's ±0.005 in, with no casting tolerance standard (the export of 2026-12-21 has ±0.021 in); the core sheet's note names the adapter's parts; notes give 6° draft and R0.1 fillets where the views have 2°/3° and R0.12 |
 | R3-02-PC Front cover | Major fixes | Minor fixes | O-ring groove root not dimensioned; spigot length 0.885 in with a tolerance of zero, where S5 takes ±0.003 in; the spigot dimensioned twice, once on the title block's ±0.005 in |
-| R3-02-CAST Front cover casting | Minor fixes | Minor fixes | No gates or risers; no casting tolerance standard; core notes on a part with no core; machined faces not marked |
+| R3-02-CAST Front cover casting | Minor fixes | Minor fixes | No gates or risers; as-cast sizes on ±0.005 in, with no casting tolerance standard; core notes on a part with no core; machined faces not marked |
 | R3-03 Front end plate | Minor fixes | Minor fixes | Bushing counterbore 0.125 in at ±0.005 in (S5); the note holding the bushing end flush to 0.0001 in is gone (S1) |
 | R3-04 Cam ring | Minor fixes | Minor fixes | Bore edges broken 0.005–0.010 in, a leak path past the vane tips; a blank sheet 2 |
 | R3-05 Rear end plate | Major fixes | Major fixes | The pin hole is now Ø0.1883/0.1873 in, following the CAD, where on 2026-12-10 it was D48's Ø0.1950 in clearance hole, so S6 fails; the ring dowel holes are still a press fit; the counterbore and flush note as R3-03 |
@@ -655,18 +661,20 @@ any drawing or on the template. R3-08 is the 2026-12-10 sheet with one note remo
 | R3-09 Bushing | Minor fixes | Minor fixes | Finished ID Ø0.6264–0.6269 in against the plates' Ø0.6265–0.6270 in |
 | R3-13-PC Motor adapter | Major fixes | Major fixes | Still no Ø4.505/4.503 in pilot: the bore is the CAD's Ø4.395 in, drafted 6°, so the motor's Ø4.500 in spigot can't enter; the pilot's position Ø0.004 in frame sits on the 4.680 in step |
 | R3-13-CAST Motor adapter casting | Major fixes | Major fixes | The motor flange is drawn at its finished 0.500 in, so it machines down to 0.358 in (measured from the DXF, check; [raw castings](#raw-castings-2026-12-21)); 0.011–0.054 in a side to bore the pilot (check); no parting line, gates, risers or tolerance standard; a Ø0.004 in position on a raw casting |
-| Template | — | — | No revision table; still carries note 3 on (P) tolerances, so every new sheet starts with it |
+| Template (in the export of 2026-12-21; not handed in) | — | — | No revision table; still carries note 3 on (P) tolerances, so every new sheet starts with it |
 
 R3-00's BOM against [bom.md](bom.md): the quantities all match, and items 1, 2 and 13 carry the -PC numbers the BOM
-now uses. Items 10 to 12 name no maker, model or magnet material, and item 11 says 316L where KTR's can is 1.4571
-([Q28](open-questions.md)). Rows 17 to 24 carry a part number and a quantity only, and the part numbers R3-19 to R3-24
-sit on rows whose balloons point at other parts. Notes 2, 3 and 6 use the old item numbers. The blank rows and the
-cut-off note may be a fault of the DXF export; the submission has only the DXF. The BOM in [bom.md](bom.md) is the
-reference.
+now uses. Within the drawing, the rows, balloons and notes agree. Against the BOM, items 20 and 21 and items 23 to 25
+come in another order, so R3-19 to R3-24 name other parts: R3-00 has R3-19 as the cover screw, R3-22 as the hub nut,
+R3-23 as the washer and R3-24 as the can O-ring, where the BOM and the bought-part drawings R3-23 and R3-24 have the
+nut and the washer. Items 10 to 12 name no maker, model or magnet material, and item 11 says 316L where KTR's can is
+1.4571 ([Q28](open-questions.md)). In the DXFs of 2026-12-21, rows 17 to 24 lost their descriptions, an export fault;
+the PDF has them. The BOM in [bom.md](bom.md) is the reference.
 
-None of the drawings is ready to release: 10 need minor fixes and 5 major. The cartridge drawings are close, as on
-2026-12-10. The motor adapter, the rear end plate, the housing casting and the assembly drawing carry the faults that
-would stop production: the motor can't go on, the pin can't be assembled without force, and the torques are missing.
+None of the drawings is ready to release: of the 14 handed in, 9 need minor fixes and 5 major. The cartridge drawings
+are close, as on 2026-12-10. The motor adapter, the rear end plate, the housing casting and the assembly drawing carry
+the faults that would stop production: the motor can't go on, the pin can't be assembled without force, and the torques
+are missing.
 
 ### Drawing check (2026-12-10)
 

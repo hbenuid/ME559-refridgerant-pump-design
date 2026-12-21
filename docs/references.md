@@ -363,16 +363,61 @@ numbers is reproduced in `calcs/` yet; the docs mark them as the team's.
   [cad/drawings/2026-12-10/corrected/](../cad/drawings/2026-12-10/corrected/) has the same drawings with the fixes
   made.
 
-### Received 2026-12-21: the final submission
+### Received 2026-12-21: the hand-in
 
-The user downloaded the team's submission from Onshape on 2026-12-21, after the course ended. Its CAD is listed under
-[Team CAD](#team-cad). Its drawings, Onshape DXF exports as submitted, are kept as received in
-[cad/drawings/2026-12-21/](../cad/drawings/2026-12-21/): R3-00 assembly; R3-01 housing and R3-01-PC, a second
-drawing of the machined housing; R3-02 front cover (titled *Front Cap*); R3-03 and R3-05 end plates; R3-04 cam ring;
-R3-06 rotor; R3-07 vane; R3-08 shaft; R3-09 bushing; R3-13 motor adapter; the raw castings, renamed R3-01-CAST,
-R3-02-CAST and R3-13-CAST (in `raw_cast_drawings/`); and the team's B-size template, as DXF and as an AutoCAD
-template (`R3 ANSI B.dwt`). The submission holds no PDFs. Checked against our redlines of 2026-12-10 in
-[manufacturing.md](manufacturing.md#drawing-check-2026-12-21).
+The team's submission as handed in, which the user downloaded on 2026-12-21, after the course. Kept as received in
+[submission/](../submission/), its folders named as the team named them; the 14 videos and the 43 MB slide deck are
+kept on one machine in `media/submission/` (git-ignored), as [AGENTS.md](../AGENTS.md) has it for videos. Its files
+are from 2026-12-10, the CAD exported from 2026-12-10T17:06Z to 2026-12-11T04:07Z
+([D51](decisions.md)):
+
+- *CAD Models (STEP)*: the assembly, ten made parts one file each, and *CAD FILES WITH STANDARD PARTS*, one file per
+  part of the assembly, fasteners included, with a zip of the same 49 files. Listed under [Team CAD](#team-cad).
+- *Drawings (PDF)*: the 14 main drawings, R3-00, R3-01-PC, R3-01-CAST, R3-02 (*Front Cover*: R3-02-PC and its
+  surface-class sheet), R3-02-CAST, R3-03 to R3-09, R3-13 (R3-13-PC) and R3-13-CAST, made on 2026-12-10 after the
+  DXFs we checked that day; and the 11 bought-part drawings, the same files as
+  [cad/drawings/bought/](../cad/drawings/bought/) ([D49](decisions.md)). R3-01, the housing's surface-class sheet,
+  isn't among them. Checked in [manufacturing.md](manufacturing.md#drawing-check-2026-12-21).
+- *Final Presentation (PDF)*: *R3_Final_Presentation.pdf*, 21 slides, and the deck it came from
+  (*R3_Vane_Pump_main.pptx*, in `media/submission/`, with speaker notes on 16 slides). Neither gives a cost per pump
+  ([economics.md](economics.md#rough-cost-per-pump)). The slides give the team's 0.795 in³/rev, 12.4 GPM theoretical
+  and 10.5 GPM at 85%; some of their details differ from the CAD: the adapter's bolt circle as Ø6.75 in (Ø8.200 in
+  the CAD), the cam ring from tube (bar in [D40](decisions.md)), the ring dowels pressed into the rear plate (loose
+  in the CAD), and a can with an O-ring groove (the drawn can has none).
+- *Supporting Documentation (PDF)*, compared with the repo on 2026-12-21 (the disagreements are the team's figures,
+  not checked further):
+  - *Design_calculations.pdf*: the team's own design calculations, not our
+    [design-calculations.pdf](design-calculations.pdf), though it reuses many of the repo's results. It adds checks
+    the repo doesn't have: vane bending, housing hoop stress and the shaft's critical speed (team's figures, check).
+  - *Fastener_calculations.pdf*: the fastener and thread calculations the tracker cited. The same method, thread-strip
+    check and joint sizes as [calcs/bom.py](../calcs/bom.py), but with the Grade 5 proof stress (85,000 psi) for the
+    ASTM A574 screws ([D47](decisions.md)), so its torques are lower than the [BOM](bom.md#screw-torques)'s; R3-00
+    gives neither. It calls the keys 316 stainless, where [D49](decisions.md) has carbon steel.
+  - *Vane_calculations.pdf*: vane travel, displacement and flow ripple. Its 0.795 in³/rev comes from the ring's width
+    and bore radius with no vane-thickness term; the repo's 0.754 in³/rev
+    ([displacement.py](../calcs/displacement.py)) takes off the vanes' own volume. Which is right turns on how the
+    under-vane spaces are fed ([Q30](open-questions.md), check).
+  - *Pump Temp Analysis.pdf*: the same text as [notes/pump-temp-analysis.docx](../notes/pump-temp-analysis.docx).
+  - *Manufacturing Processes.pdf*: the final version of
+    [notes/manufacturing-processes.pdf](../notes/manufacturing-processes.pdf), with routes for every made part. It
+    still gives EN-GJS-350-22-LT for the housing and cover ([D37](decisions.md) chose A536 60-40-18, as the drawings
+    do) and A356-T6 aluminium for the adapter ([D44](decisions.md) chose gray iron A48 Class 30).
+  - *Tolerance-stacks.xlsx*: our [tolerance-stacks.xlsx](tolerance-stacks.xlsx), saved again, every value the same.
+  - *Variable Studio Values from Onshape.xlsx*: the Onshape model's 55 parameters. The values the model uses match
+    the CAD check and the stacks.
+  - *Material-comparison.pdf*: the same file as [material-comparison.pdf](material-comparison.pdf).
+  - *Screenshots from Granta*: the same 19 files as [figures/granta/](figures/granta/), loose and as a zip.
+  - *Cool Videos* (in `media/submission/`): the CFD and animation videos, most of them made by this repo's scripts.
+
+### Received 2026-12-21: a later export
+
+The user also exported the team's Onshape document again on 2026-12-21, after the course: its CAD is listed under
+[Team CAD](#team-cad), and its drawings, as DXF, are kept as received in
+[cad/drawings/2026-12-21/](../cad/drawings/2026-12-21/): the 14 handed in, R3-01 (the housing's surface-class
+sheet, not handed in), and the team's B-size template, as DXF and as an AutoCAD template (`R3 ANSI B.dwt`). They are
+the sheets handed in, but for R3-01-CAST and R3-02-CAST, whose general tolerance went from ±0.005 in to ±0.021 in, and
+R3-00, whose BOM rows 17 to 24 lost their descriptions in the export
+([drawing check](manufacturing.md#drawing-check-2026-12-21)).
 
 ### Team files not in the repo
 
@@ -384,7 +429,7 @@ tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([ab
 - The GD&T evaluation workbook, first pass 2026-11-30.
 - Drawings R3-04 Cam Ring and R3-06 Rotor, Rev A reference PDFs, 2026-12-01 (the DXF exports of 2026-12-10 replace
   them, [above](#received-2026-12-10)).
-- The fastener and thread calculations.
+- The fastener and thread calculations (in the hand-in since 2026-12-21, [above](#received-2026-12-21-the-hand-in)).
 - The shaft fatigue (Goodman) check.
 - The part cost estimates and unit cost summary.
 
@@ -392,19 +437,25 @@ tracker and marked as the team's. The tolerance workbook came on 2026-12-10 ([ab
 
 Onshape exports from teammates, kept as received in [cad/](../cad/).
 
-- **The final submission**, exported from Onshape on 2026-12-21 between 00:26 and 00:34 local time (Onshape's time
-  stamps 2026-12-21T05:26Z to 05:34Z) and downloaded by the user the same day
-  ([received 2026-12-21](#received-2026-12-21-the-final-submission)). The final design ([D51](decisions.md)):
+- **The hand-in**, in [submission/CAD Models (STEP)/](../submission/) ([received](#received-2026-12-21-the-hand-in)),
+  the design as handed in ([D51](decisions.md)):
+  - *Mag_pump_assembly*, the assembly, exported 2026-12-10 (Onshape's time stamp 2026-12-10T17:12:04Z). The same
+    design as the export of 2026-12-10 below, exactly: every part's volume and every surface, and every table of the
+    [CAD check](functional-design.md#the-hand-in-and-the-later-export). Used by
+    [calcs/cad_check.py](../calcs/cad_check.py), [calcs/bom.py](../calcs/bom.py),
+    [calcs/cost_estimate.py](../calcs/cost_estimate.py) and [calcs/casting_stock.py](../calcs/casting_stock.py).
+  - Ten made parts, one STEP each (2026-12-10T17:06:50Z), and *CAD FILES WITH STANDARD PARTS*, one STEP for each
+    part of the assembly (2026-12-11T04:07:55Z): each the same as its part in the assembly.
+- **A later export**, from the same Onshape document on 2026-12-21 between 00:26 and 00:34 local time (Onshape's time
+  stamps 2026-12-21T05:26Z to 05:34Z), after the course ([received](#received-2026-12-21-a-later-export)):
   - *Mag_pump_assembly*, the assembly
     ([cad/2026-12-21__Mag_pump_assembly.step](../cad/2026-12-21__Mag_pump_assembly.step)), from Onshape's newer STEP
     writer (HOOPS Exchange 2026.8). It names every product "0" and leaves the parts used once as unnamed solids,
     with their names only on the solids' STEP entities, and it splits some round faces at their seams;
-    [calcs/cad_check.py](../calcs/cad_check.py) reads both ways (`load()`). The same 24 parts, 49 in all, as on
-    2026-12-10, in the same places and the same sizes: every plane, cylinder, cone and torus of every part matches
-    but the housing's drafted outside wall, which Onshape rebuilt: 62.044 in² against 62.046. Nothing is redesigned
-    ([CAD check](functional-design.md#changes-since-the-2026-12-10-snapshot)). Used by
-    [calcs/cad_check.py](../calcs/cad_check.py), [calcs/bom.py](../calcs/bom.py),
-    [calcs/cost_estimate.py](../calcs/cost_estimate.py) and [calcs/casting_stock.py](../calcs/casting_stock.py).
+    [calcs/cad_check.py](../calcs/cad_check.py) reads both ways (`load()`). The same 24 parts, 49 in all, as the
+    hand-in, in the same places and the same sizes: every plane, cylinder, cone and torus of every part matches but
+    the housing's drafted outside wall, which Onshape rebuilt: 62.044 in² against 62.046. Nothing is redesigned
+    ([CAD check](functional-design.md#the-hand-in-and-the-later-export)).
   - *Mag_pump_parts*, one of each of the 12 parts the team makes
     ([cad/2026-12-21__Mag_pump_parts.step](../cad/2026-12-21__Mag_pump_parts.step)): the same as in the assembly,
     each within 0.0002 in³ (`cad_check.py --parts`). It carries no class colours.
@@ -416,24 +467,24 @@ Onshape exports from teammates, kept as received in [cad/](../cad/).
     *Sand-casting 02* and *Sand-cast 13* (each casting with its mold halves and cores) and *Housing Assembly*,
     *End cap assembly* and *cast assembly 13* (the same, from the newer writer, the casting left out)
     ([cad/2026-12-21__castings/](../cad/2026-12-21__castings/), names as received). New: on 2026-12-10 the castings
-    were drawn only ([R3-01-R, R3-02-R, R3-13-R](#received-2026-12-10)). Measured against the machined parts by
+    were drawn only ([R3-01-R, R3-02-R, R3-13-R](#received-2026-12-10)), and the hand-in has them only as drawings
+    (R3-01-CAST, R3-02-CAST, R3-13-CAST). Measured against the hand-in's machined parts by
     [calcs/casting_stock.py](../calcs/casting_stock.py) ([raw castings](manufacturing.md#raw-castings-2026-12-21)).
   - Not kept, as copies of files already here: *Classing* (exported again, its face classes the same as the
     2026-12-10 file below on every face) and the classed copy that
     [calcs/surface_classing.py](../calcs/surface_classing.py) wrote, imported into Onshape and exported again as
     STEP and Parasolid (`2026-12-10__Mag_pump_parts_classed.step` and `.x_t`): Onshape joined 2 of its 602 faces,
     and every face that matches has the class the script gave it (compared with `surface_classing.read()` on
-    2026-12-21). The team submitted that classing as its
-    own, so the key in [manufacturing.md](manufacturing.md#surface-classing) is the team's
-    ([Q45](open-questions.md#answered)).
+    2026-12-21). So the classed copy was imported into the Onshape document by 2026-12-21. The hand-in has no
+    classing file, so whether the team took up its key isn't shown ([Q45](open-questions.md)).
 - *Mag_pump_assembly*, exported 2026-12-10 at 15:40 local time (Onshape's time stamp 2026-12-10T20:40:34Z), the
-  latest until the final submission, which has the same design: the assembly only
+  the same design as the hand-in's assembly, exported earlier that day: the assembly only
   ([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step)), received 2026-12-10. The
   team's second revision of the design locked on 2026-12-08 ([D45](decisions.md)); its 12 made parts match the
   *Classing* parts file below. Measured by [calcs/cad_check.py](../calcs/cad_check.py) and written up in the
   [CAD check](functional-design.md#cad-check), with what changed since 2026-12-09. Used by the text-to-cad models in
-  [cad/models/](../cad/models/), which weren't moved to the final file: it has the same geometry. The calcs read the
-  final file since 2026-12-21.
+  [cad/models/](../cad/models/). The calcs read the hand-in's assembly since 2026-12-21, which has the same
+  geometry.
 - *Classing*, a parts file exported 2026-12-10 (Onshape's time stamp 2026-12-10T07:47:42Z): one of each of the 12
   parts the team makes, with every face coloured by class
   ([cad/2026-12-10__Mag_pump_parts_classing.step](../cad/2026-12-10__Mag_pump_parts_classing.step)), received

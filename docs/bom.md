@@ -4,19 +4,20 @@ The BOM for the assembly drawing R3-00, in the drawing's format: item number, pa
 It goes in the upper-left corner of the sheet, with the item numbers as balloons on the exploded view
 ([final deliverables](requirements.md#final-deliverables)).
 
-[calcs/bom.py](../calcs/bom.py) builds it from the team's final CAD of 2026-12-21 ([D51](decisions.md)). The script
+[calcs/bom.py](../calcs/bom.py) builds it from the assembly the team handed in ([D51](decisions.md)). The script
 counts each part in the STEP and stops if a part in the file has no row, so the BOM can't miss a part. First written
 2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which draws the hub nut, washer and motor screws that were
-added by hand before, and on the 2026-12-10 file the same day, which changes no row. Rerun on the final file on
+added by hand before, and on the 2026-12-10 file the same day, which changes no row. Rerun on the hand-in's file on
 2026-12-21: the parts and counts are the same, and the machined castings take the team's -PC numbers.
 
-The team's final assembly drawing R3-00 doesn't match this BOM: its notes have no torques, rows 17 to 24 have no
-descriptions, and several balloons point at the wrong items
+The assembly drawing R3-00 as handed in doesn't match this BOM: its notes give no torques, and it numbers the
+fasteners and the can O-ring, R3-19 to R3-24, in another order, so R3-23 and R3-24 there aren't the hub nut and
+washer of the bought-part drawings. It also calls the keys 316 stainless and the cover O-ring nitrile
 ([drawing check](manufacturing.md#drawing-check-2026-12-21)). This BOM is the reference.
 
 - **Part numbers** are the team's R3-xx, after the Onshape part names. Bought parts, fasteners and consumables carry
   on from R3-16 ([D46](decisions.md)). The machined castings carry -PC and are made from the raw castings -CAST, as on
-  the team's final drawings ([D51](decisions.md), [Q44](open-questions.md#answered)).
+  the drawings the team handed in ([D51](decisions.md), [Q44](open-questions.md#answered)).
 - **Descriptions** give the material and process chosen in [D37–D44](decisions.md) for the parts we make. Bought parts
   get the maker's part number where one is chosen. Fasteners get their standard designation and torque
   ([D20](decisions.md)).

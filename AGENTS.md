@@ -7,8 +7,8 @@ you're working for.
 
 The engineering notebook for ME559 Team R3: a sealless rotary vane pump for liquid R-134a, driven through a magnetic
 coupling, designed to be field-repairable, remanufacturable and recyclable. It holds the requirements, research,
-calculations and design decisions. The course is over; the team's submission, downloaded from Onshape on
-2026-12-21, is the final design, and the repo is now its record. It is graded on manufacturing, materials, functional and economic choices
+calculations and design decisions. The course is over; what the team handed in, kept in `submission/`, is the final
+design, and the repo is now its record. It is graded on manufacturing, materials, functional and economic choices
 ([README.md](README.md#how-the-project-is-graded)).
 
 Not everything happens here:
@@ -35,9 +35,10 @@ file wins.
 - 50,000 h MTBF in continuous running, in a basement in Arizona.
 - 7,000 units a year over 5 years (D18).
 - A standard motor outside the housing drives the pump through a magnetic coupling (D33).
-- The project is finished. The final design is the team's submission of 2026-12-21 (D51): the 2026-12-10 revision
-  of the design locked on 2026-12-08 (D45), size included: 0.754 in³/rev, 11.75 GPM. The docs and calcs describe the
-  final snapshot (`cad/2026-12-21__*`). Record what any check finds as known issues, not as changes for the team.
+- The project is finished. The final design is what the team handed in, kept as received in `submission/` (D51):
+  the 2026-12-10 revision of the design locked on 2026-12-08 (D45), size included: 0.754 in³/rev, 11.75 GPM. The
+  calcs read its assembly. `cad/2026-12-21__*` is a later export of the same design. Never edit `submission/`;
+  record what any check finds as known issues, not as changes for the team.
 
 ## Where things go
 
@@ -53,6 +54,7 @@ file wins.
 | Teammates' notes | `notes/` | Word files kept as received. Their content is merged into the docs and cited as team notes. |
 | Course material | `course/` (git-ignored) | Lecture slides and handouts, kept on the user's machine and never committed: the repo is public, and some decks aren't for release (a guest deck is marked GE non-public). Their content goes into the docs in our own words, cited in [references.md](docs/references.md#course-material). |
 | Videos and animations | `media/` (git-ignored) | Renders and animations for the presentation (CFD flow, pressure, the running pump), kept on the user's machine: too big for git. Stills for the docs go in `docs/figures/`. |
+| The hand-in | `submission/` | The team's submission as handed in, kept as received and never edited. Its videos and slide deck go in `media/submission/`. Its CAD is checked like any team CAD. |
 | Team CAD | `cad/` | Onshape STEP exports kept as received, dated in the name. Check each new one with `calcs/cad_check.py` and list it in [references.md](docs/references.md#team-cad). The one exception is `*_classed.step`, written by `calcs/surface_classing.py`. |
 | Vendor CAD | `cad/vendor/` | A maker's STEP of a purchased part, kept as received. List it in [references.md](docs/references.md#vendor-cad) and check it against the maker's drawing. |
 | A design study in code | `cad/models/` | A build123d script run with `cad run`, for options the team hasn't drawn (for example a thicker can end). A chosen option goes back to the team for Onshape; the next snapshot is checked here. |
