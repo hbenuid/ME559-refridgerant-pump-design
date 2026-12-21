@@ -7,7 +7,8 @@ you're working for.
 
 The engineering notebook for ME559 Team R3: a sealless rotary vane pump for liquid R-134a, driven through a magnetic
 coupling, designed to be field-repairable, remanufacturable and recyclable. It holds the requirements, research,
-calculations and design decisions. It is graded on manufacturing, materials, functional and economic choices
+calculations and design decisions. The course ended with the team's submission of 2026-12-21; the repo is now its
+record. It is graded on manufacturing, materials, functional and economic choices
 ([README.md](README.md#how-the-project-is-graded)).
 
 Not everything happens here:
@@ -34,9 +35,9 @@ file wins.
 - 50,000 h MTBF in continuous running, in a basement in Arizona.
 - 7,000 units a year over 5 years (D18).
 - A standard motor outside the housing drives the pump through a magnetic coupling (D33).
-- The physical design is locked for now at the team's CAD of 2026-12-08, size included: 0.754 in³/rev, 11.75 GPM
-  (D45). The team's revisions of 2026-12-09 and 2026-12-10 keep that size; the 2026-12-10 one is the snapshot the docs
-  describe. Record what the CAD check finds as known issues, not as changes for the team.
+- The project is finished. The final design is the team's submission of 2026-12-21 (D51): the 2026-12-10 revision
+  of the design locked on 2026-12-08 (D45), size included: 0.754 in³/rev, 11.75 GPM. The docs and calcs describe the
+  final snapshot (`cad/2026-12-21__*`). Record what any check finds as known issues, not as changes for the team.
 
 ## Where things go
 

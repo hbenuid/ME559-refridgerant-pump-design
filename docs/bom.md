@@ -4,14 +4,19 @@ The BOM for the assembly drawing R3-00, in the drawing's format: item number, pa
 It goes in the upper-left corner of the sheet, with the item numbers as balloons on the exploded view
 ([final deliverables](requirements.md#final-deliverables)).
 
-[calcs/bom.py](../calcs/bom.py) builds it from the team's CAD of 2026-12-10, its latest revision of the design
-locked on 2026-12-08 ([D45](decisions.md)). The script counts each part in the STEP and stops if a part in the file
-has no row, so the BOM can't miss a part. First written 2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which
-draws the hub nut, washer and motor screws that were added by hand before, and on the 2026-12-10 file the same day,
-which changes no row.
+[calcs/bom.py](../calcs/bom.py) builds it from the team's final CAD of 2026-12-21 ([D51](decisions.md)). The script
+counts each part in the STEP and stops if a part in the file has no row, so the BOM can't miss a part. First written
+2026-12-08; rerun on the 2026-12-09 file on 2026-12-10, which draws the hub nut, washer and motor screws that were
+added by hand before, and on the 2026-12-10 file the same day, which changes no row. Rerun on the final file on
+2026-12-21: the parts and counts are the same, and the machined castings take the team's -PC numbers.
+
+The team's final assembly drawing R3-00 doesn't match this BOM: its notes have no torques, rows 17 to 24 have no
+descriptions, and several balloons point at the wrong items
+([drawing check](manufacturing.md#drawing-check-2026-12-21)). This BOM is the reference.
 
 - **Part numbers** are the team's R3-xx, after the Onshape part names. Bought parts, fasteners and consumables carry
-  on from R3-16 ([D46](decisions.md)).
+  on from R3-16 ([D46](decisions.md)). The machined castings carry -PC and are made from the raw castings -CAST, as on
+  the team's final drawings ([D51](decisions.md), [Q44](open-questions.md#answered)).
 - **Descriptions** give the material and process chosen in [D37–D44](decisions.md) for the parts we make. Bought parts
   get the maker's part number where one is chosen. Fasteners get their standard designation and torque
   ([D20](decisions.md)).
@@ -26,8 +31,8 @@ From `uv run calcs/bom.py`. The CAD has 24 distinct parts, 49 in all, and every 
 
 | ITEM NO. | PART NUMBER | DESCRIPTION | QTY. |
 |---|---|---|---|
-| 1 | R3-01 | Housing. Ductile iron ASTM A536 60-40-18, green-sand cast, machined | 1 |
-| 2 | R3-02 | Front cover. Ductile iron ASTM A536 60-40-18, green-sand cast, machined | 1 |
+| 1 | R3-01-PC | Housing. Ductile iron ASTM A536 60-40-18, green-sand cast (R3-01-CAST), machined | 1 |
+| 2 | R3-02-PC | Front cover. Ductile iron ASTM A536 60-40-18, green-sand cast (R3-02-CAST), machined | 1 |
 | 3 | R3-03 | Front end plate. Gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal), machined, sealing face lapped | 1 |
 | 4 | R3-04 | Cam ring. Gray iron ASTM A48 Class 40, continuous-cast bar, bored and honed | 1 |
 | 5 | R3-05 | Rear end plate. Gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 or equal), machined, sealing face lapped | 1 |
@@ -38,7 +43,7 @@ From `uv run calcs/bom.py`. The CAD has 24 distinct parts, 49 in all, and every 
 | 10 | R3-10 | Inner magnet rotor. KTR MINEX-S SA 60/8 internal rotor, Sm2Co17, bored 0.500 H7 with a 1/8 keyway | 1 |
 | 11 | R3-11 | Containment can. KTR MINEX-S SA 60/8 containment shroud, stainless 1.4571, to be rated 300 psig at 150 °F | 1 |
 | 12 | R3-12 | Outer magnet rotor. KTR MINEX-S SA 60/8 external rotor, Sm2Co17, bored 0.625 H7 with a 3/16 keyway and set screw for the motor shaft | 1 |
-| 13 | R3-13 | Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast, machined | 1 |
+| 13 | R3-13-PC | Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast (R3-13-CAST), machined | 1 |
 | 14 | R3-14 | Motor. WEG 00236ET3E56C-S: 2 hp, 2-pole, 3-phase, TEFC, NEMA 56C face | 1 |
 | 15 | R3-15a | Rotor key. Square key 3/16 x 3/16 x 1/2, round ends, carbon steel. McMaster-Carr 98870A696 | 1 |
 | 16 | R3-15b | Hub key. Square key 1/8 x 1/8 x 1, round ends, carbon steel. McMaster-Carr 98870A664 | 1 |

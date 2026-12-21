@@ -206,7 +206,8 @@ What this implies for the design. These are notes to research, not settled requi
 ## Final deliverables
 
 From the course handout *Final Report and Presentation* ([references.md](references.md#course-material)). Everything
-is due on the day of the final presentation. The handout doesn't give that date ([Q19](open-questions.md)).
+is due on the day of the final presentation. The handout doesn't give that date; the project was submitted by
+2026-12-21 ([Q19](open-questions.md#answered)).
 
 ### Drawings and CAD
 
