@@ -798,6 +798,13 @@ docs, the BOM and the text-to-cad models now use the 2026-12-10 file; the 2026-1
 Update (2026-12-21): the course ended. The design the team handed in is the 2026-12-10 revision, so the lock held to
 the end and [D51](#d51-final-design-the-teams-hand-in) records it as the final design.
 
+Update (2026-12-21): the size's figures were low. Counted pocket by pocket and vane by vane from the CAD
+([calcs/swept_volume.py](../calcs/swept_volume.py), [swept volume](functional-design.md#swept-volume-of-the-cad)), the
+locked size sweeps 0.794–0.801 in³/rev, 12.38–12.48 GPM ideal at 3600 RPM, not 0.754 in³/rev and 11.75 GPM. The CAD's
+under-vane grooves feed each vane from the inlet as it slides out and empty it into the outlet as it slides in, so the
+vanes pump back nearly what [calcs/displacement.py](../calcs/displacement.py)'s formula takes off for them. The size
+itself (e, L, the vanes) is unchanged; only its figures are.
+
 ## D46: Part numbers: the team's R3-xx
 
 Decided on 2026-12-08, while building the BOM ([bom.md](bom.md)). It supersedes [D19](#d19-assembly-coded-part-numbers)
@@ -959,9 +966,10 @@ What it is:
 - **The 2026-12-10 revision of the locked design ([D45](#d45-physical-design-locked-at-the-2026-12-08-cad)).** The
   hand-in's assembly measures exactly as the snapshot of 2026-12-10
   ([CAD check](functional-design.md#the-hand-in-and-the-later-export)): single-lobe, e = 0.070 in, L = 0.579 in,
-  7 vanes, 0.754 in³/rev, 11.75 GPM ideal at 3600 RPM. The
+  7 vanes. Counted exactly, it sweeps 0.794–0.801 in³/rev, 12.38–12.48 GPM ideal at 3600 RPM
+  ([swept volume](functional-design.md#swept-volume-of-the-cad)), as the team's own 0.795 in³/rev in the presentation
+  has it; the 0.754 in³/rev and 11.75 GPM of D45 came from a first-order formula. The
   [known issues](functional-design.md#known-issues-in-the-locked-design) of the locked design are the final design's.
-  The presentation states the team's own figures, 0.795 in³/rev and 10.5 GPM at 85% volumetric efficiency.
 - **Part numbers** ([Q44](open-questions.md#answered)): the machined castings are R3-01-PC, R3-02-PC and R3-13-PC,
   made from the raw castings R3-01-CAST, R3-02-CAST and R3-13-CAST, with cores R3-01-CORE and R3-13-CORE, as on the
   drawings handed in and in R3-00's BOM. This replaces [D46](#d46-part-numbers-the-teams-r3-xx)'s R3-01, R3-02 and
@@ -1001,6 +1009,7 @@ read the 2026-12-10 file. What was still open at the end is in
 [open-questions.md](open-questions.md#left-open-at-the-projects-end).
 
 Update (2026-12-21): first written the same day on the Onshape export of 2026-12-21, taken then for the hand-in. The
-hand-in itself came to the repo a few hours later: it is the 2026-12-10 design, and that export a later copy of it.
-This entry now says so. The surface classing is no longer counted as settled: the classed copy reached the Onshape
-document, but the hand-in has no classing file ([Q45](open-questions.md)).
+hand-in itself came to the repo a few hours later: it is the 2026-12-10 design, and that export a later copy of it. This
+entry now says so. The surface classing is no longer counted as settled: the classed copy reached the Onshape document,
+but the hand-in has no classing file ([Q45](open-questions.md)). Later the same day the size's swept volume was counted
+exactly from the CAD ([calcs/swept_volume.py](../calcs/swept_volume.py)): 0.80 in³/rev, not 0.754.

@@ -36,7 +36,9 @@ file wins.
 - 7,000 units a year over 5 years (D18).
 - A standard motor outside the housing drives the pump through a magnetic coupling (D33).
 - The project is finished. The final design is what the team handed in, kept as received in `submission/` (D51):
-  the 2026-12-10 revision of the design locked on 2026-12-08 (D45), size included: 0.754 in³/rev, 11.75 GPM. The
+  the 2026-12-10 revision of the design locked on 2026-12-08 (D45), size included: e = 0.070 in, L = 0.579 in,
+  7 vanes, 0.80 in³/rev, about 12.4 GPM (`calcs/swept_volume.py`; the 0.754 in³/rev and 11.75 GPM of D45 came from a
+  first-order formula). The
   calcs read its assembly. `cad/2026-12-21__*` is a later export of the same design. Never edit `submission/`;
   record what any check finds as known issues, not as changes for the team.
 

@@ -976,9 +976,10 @@ def main(path, parts_path=None, swap_path=None, against_path=None):
     print(f"| Side gap, rotor (front, rear) | {pe['gap_front']:.4f}, {pe['gap_rear']:.4f} | Model reference "
           f"{MODEL_SIDE_GAP_IN} ([Q31](open-questions.md)) |")
     print(f"| Side gap, vane ends (each) | {pe['vane_end_gap']:.4f} | — |")
-    print(f"| Swept volume | {pe['swept']:.3f} in³/rev | — |")
-    print(f"| Ideal flow | {pe['gpm']:.2f} GPM at 3600 RPM, {pe['gpm_slip']:.2f} at {SLIP_RPM} | Smallest passing "
-          f"pump 2.0–4.8 GPM at a 0.0005 in side gap ([Q2](open-questions.md)) |")
+    print(f"| Swept volume, displacement.py's formula | {pe['swept']:.3f} in³/rev | First-order, vanes giving nothing "
+          f"back; counted exactly by calcs/swept_volume.py ([swept volume](#swept-volume-of-the-cad)) |")
+    print(f"| Ideal flow, the same formula | {pe['gpm']:.2f} GPM at 3600 RPM, {pe['gpm_slip']:.2f} at {SLIP_RPM} | "
+          f"Smallest passing pump 2.0–4.8 GPM at a 0.0005 in side gap ([Q2](open-questions.md)) |")
 
     print("\n### Ports and under-vane grooves (the front and rear end plates match)\n")
     print("| Item | CAD |")

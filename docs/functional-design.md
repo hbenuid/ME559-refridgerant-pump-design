@@ -554,8 +554,66 @@ stand like this in the 2026-12-10 STEP:
 | Ring thickness | 0.5800 | — |
 | Side gap, rotor (front, rear) | 0.0006, 0.0006 | Model reference 0.0005 ([Q31](open-questions.md)) |
 | Side gap, vane ends (each) | 0.0007 | — |
-| Swept volume | 0.754 in³/rev | — |
-| Ideal flow | 11.75 GPM at 3600 RPM, 11.26 at 3450 | Smallest passing pump 2.0–4.8 GPM at a 0.0005 in side gap ([Q2](open-questions.md)) |
+| Swept volume, displacement.py's formula | 0.754 in³/rev | First-order, vanes giving nothing back; counted exactly by calcs/swept_volume.py ([swept volume](#swept-volume-of-the-cad)) |
+| Ideal flow, the same formula | 11.75 GPM at 3600 RPM, 11.26 at 3450 | Smallest passing pump 2.0–4.8 GPM at a 0.0005 in side gap ([Q2](open-questions.md)) |
+
+### Swept volume of the CAD
+
+[calcs/displacement.py](../calcs/displacement.py)'s formula, V = 2eL(πD_c − zt), gave the CAD 0.754 in³/rev and
+11.75 GPM, the figures [D45](decisions.md) locked and the docs carried from 2026-12-08. The team's own figure was
+0.795 in³/rev ([Q33](open-questions.md#answered), the presentation). [calcs/swept_volume.py](../calcs/swept_volume.py)
+settles it (2026-12-21) by counting what flows through each port over one turn, pocket by pocket and vane by vane, from
+the hand-in's CAD: each pocket's volume between its two vanes, and the space under each vane, which in the CAD draws
+from the inlet over the groove's 110° arc and empties into the outlet over its 230° arc (point 23). The rotor turns
+from the top through −X, the inlet (R3-00, note 7). From `uv run calcs/swept_volume.py`:
+
+| Case | Delivered, in³/rev | Drawn in, in³/rev | Change while sealed, in³/rev | GPM at 3600 RPM, delivered (drawn in) | GPM at 3450 RPM, delivered |
+|---|---|---|---|---|---|
+| Under-vane spaces always on the outlet: the vanes give nothing back | 0.7364 | 0.7364 | +0.0000 | 11.48 (11.48) | 11.00 |
+| Under-vane spaces switching at the dead centres | 0.8072 | 0.8072 | +0.0000 | 12.58 (12.58) | 12.06 |
+| The CAD's grooves: 230° arc on the outlet, 110° arc on the inlet | 0.8006 | 0.7944 | -0.0062 | 12.48 (12.38) | 11.96 |
+
+| Figure | in³/rev | GPM at 3600 RPM | Against this script's count |
+|---|---|---|---|
+| displacement.py, V = 2eL(πD_c − zt) on the rotor's length (D45) | 0.7540 | 11.75 | -5.8% |
+| The team's V = 4zbR_c e sin(π/z), no vane term (Vane_calculations.pdf) | 0.8005 | 12.48 | +0.0% |
+| This script, the CAD's grooves | 0.8006 | 12.48 | — |
+
+The 85% pass mark of D34 on this count: 10.60 GPM delivered at 3600 RPM (9.99 on displacement.py's).
+
+Checks: the vanes giving nothing back is what the moving-vane CFD modelled, and it matches the 11.47 GPM the CFD's
+pockets displaced (validation); the two ideal feeds differ by exactly the vanes' full stroke; and set to the
+vane-pocket model's assumptions, the script gives the model's swept volume for both feeds (verification):
+
+| Check | Expected | Got | Off |
+|---|---|---|---|
+| Switching less outlet feed = the vanes' full stroke, z t L × 2e | 0.07077 in³ | 0.07077 in³ | 0.000% |
+| Vanes giving nothing back, against the moving-vane CFD's pockets (2026-12-08 CAD, same sizes) | 11.47 GPM | 11.48 GPM | 0.1% |
+
+| e, in | Vanes | Feed | Vane-pocket model, in³/rev | This script, in³/rev | Off |
+|---|---|---|---|---|---|
+| 0.050 | 8 | outlet pressure, always | 0.90574 | 0.90574 | 0.000% |
+| 0.050 | 8 | pocket pressure, switching | 0.98574 | 0.98574 | 0.000% |
+| 0.070 | 7 | outlet pressure, always | 1.28929 | 1.28929 | 0.000% |
+| 0.070 | 7 | pocket pressure, switching | 1.38729 | 1.38729 | 0.000% |
+
+What it means:
+
+1. **The CAD sweeps about 0.80 in³ per turn: 12.38–12.48 GPM ideal at 3600 RPM, 11.96 at 3450.** The 0.754 in³/rev
+   and 11.75 GPM carried since 2026-12-08 are 5.8% under that. The team's 0.795 in³/rev was right.
+2. **Why the formula was low.** It takes the vanes' whole volume off the delivery, as if the spaces under them gave
+   nothing back. In the CAD they do: each vane slides out over the inlet's groove arc, drawing liquid in under it, and
+   slides back over the outlet's arc, pushing it out, so the vanes pump nearly as much as they take from the pockets.
+   The formula is also only first-order in e and uses the rotor's length, not the ring's width. Counted exactly with
+   the vanes giving nothing back, the CAD would sweep 0.736 in³/rev, so the formula wasn't that case either.
+3. **The spaces under the vanes grow by 0.0062 in³ a turn while sealed,** in the groove's two 10° breaks, both on the
+   inlet side, where the vanes are sliding out. Leakage past the vanes has to fill them, or the liquid there
+   cavitates. That is why the pump draws 0.794 in³/rev and delivers 0.801: the real figure lies between.
+4. **What it changes.** The flows quoted against 11.75 GPM, including the CFD's boundary condition, the can-space
+   bypass's 17.5% share and the motor's load at the CAD size, were worked at too little flow; the bypass is a
+   smaller share of the true swept flow, and the motor's load is a little higher (check). The 85% pass mark of
+   [D34](decisions.md) is judged against the swept volume, so it now means 10.60 GPM delivered at 3600 RPM, not 9.99.
+   The runs and the handed-in documents are left as they were.
 
 ### Ports and under-vane grooves
 
@@ -869,8 +927,9 @@ Carried over from 2026-12-08 and before, updated where the new file changes them
     routes](manufacturing.md#process-routes)), so that is right. The ports, lands and grooves at the sealing face are
     unchanged.
 20. **The size is locked, and it is bigger than the smallest practical pump.** The CAD is a single-lobe pump: a round
-    ring offset by e = 0.070 in, a 0.579 in long rotor and 7 vanes. It sweeps 0.754 in³ per turn, 11.75 GPM at 3600 RPM
-    or 11.26 GPM at 3450 RPM. The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap, and
+    ring offset by e = 0.070 in, a 0.579 in long rotor and 7 vanes. By displacement.py's formula it sweeps 0.754 in³ per
+    turn, 11.75 GPM at 3600 RPM or 11.26 GPM at 3450 RPM; counted exactly, 0.80 in³ and 12.38–12.48 GPM ([swept
+    volume](#swept-volume-of-the-cad)). The vane-pocket model passes pumps of 2.0–4.8 GPM at a 0.0005 in side gap, and
     [D10](decisions.md) asked for the smallest practical pump, but the team has locked the physical design at this size
     ([D45](decisions.md), [Q33](open-questions.md#answered)).
 21. **The side gaps are close to the model's reference.** They are 0.0006 in per side at the rotor and 0.0007 in at the
