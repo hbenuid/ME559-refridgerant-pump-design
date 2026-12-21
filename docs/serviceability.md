@@ -7,14 +7,14 @@ at end of life.** This cuts across all four rubric areas.
 |---|---|
 | [D13](decisions.md) | A bolted housing with O-ring joints. There's still no shaft seal, but the unit can be opened. |
 | [D14](decisions.md) | A refrigeration technician does field repair. Life-cycle cost decides which failures are repaired on site and which units go back to the factory. |
-| [D15](decisions.md) | Inlet and outlet isolation valves are built into the pump. |
+| [D15](decisions.md) | Inlet and outlet isolation valves are built into the pump. Not in the final design, whose ports are plain bosses for the customer's fittings ([D51](decisions.md)): the valves have to be in the piping. |
 | [D33](decisions.md) | Magnetic drive: the motor sits outside the refrigerant and can be changed without opening the circuit. |
 
 ## Service routes
 
 | Route | Who and where | What happens | When it's used |
 |---|---|---|---|
-| Field repair | Refrigeration technician, on site | Close the isolation valves and recover only the pump's own charge. Open the housing, replace a wear kit (pumping cartridge, bearings, O-rings), close it, evacuate, recharge, restart. | Failures where life-cycle cost favours it, likely wear failures with the housing intact |
+| Field repair | Refrigeration technician, on site | Close the isolation valves (in the customer's piping in the final design, [D51](decisions.md)) and recover only the pump's own charge. Open the housing, replace a wear kit (pumping cartridge, bearings, O-rings), close it, evacuate, recharge, restart. | Failures where life-cycle cost favours it, likely wear failures with the housing intact |
 | Motor change | Technician or electrician, on site | Unbolt the motor from its adapter and fit a new one. The refrigerant stays sealed in: no recovery, evacuation or recharge. | Motor failures ([D33](decisions.md)) |
 | Swap and return | Technician swaps the unit; the failed one goes back as a core | The site gets a new or remanufactured unit | Housing damage, or when repair costs more than a swap |
 | Factory remanufacture | Manufacturer | Strip, clean, inspect; replace all wear parts and seals; rework or replace the motor; run the same tests as a new unit; sell as remanufactured | Returned cores worth rebuilding |
@@ -27,7 +27,7 @@ Refrigerant is recovered at every route; in the US it may not be vented (EPA Cle
 | Feature | Why | What it costs |
 |---|---|---|
 | Bolted housing with O-ring joints ([D13](decisions.md)) | Can be opened in the field and at the factory | Heavier castings, machined sealing faces, static leak paths, and bolt preload to hold under pressure cycles |
-| Integral isolation valves ([D15](decisions.md)) | The technician recovers only the pump's small internal charge, not the system's | Valve cost and two more potential leak points |
+| Integral isolation valves ([D15](decisions.md)); not in the final design ([D51](decisions.md)) | The technician recovers only the pump's small internal charge, not the system's | Valve cost and two more potential leak points |
 | Replaceable pumping cartridge: ring, rotor, vanes and side plates pre-assembled on dowels | Field repair becomes one part swap with clearances set at the factory, so the technician never sets vane or side clearances. Industrial vane pumps (e.g. Eaton Vickers, Denison) sell repair "cartridge kits" this way (verify). | The cartridge must locate accurately in the housing, which adds an interface to tolerance |
 | Bearings as retained, replaceable parts | Bearings wear | Retention features instead of permanent bonding |
 | Standard motor outside the refrigerant ([D33](decisions.md)) | Changed on site with ordinary tools and no refrigerant handling | A magnetic coupling and a containment can |

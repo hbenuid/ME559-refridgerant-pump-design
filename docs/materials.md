@@ -47,7 +47,7 @@ These are working choices until each is confirmed and recorded in [decisions.md]
 | 06 Rotor | Steel, gas nitrided to AMS 2759/6 (grade not in the notes) | Steel, not gray iron: the fatigue-strength side of the rotor choice. Grade set to AISI 4140 on 2026-12-03 ([D41](decisions.md)) |
 | 07 Vanes | Carbon-graphite (grade not in the notes) | One of the three candidates; suits oil-free running. Set to antimony-impregnated carbon on 2026-12-03 ([D39](decisions.md)) |
 | 08 Shaft | 17-4PH stainless, H1025, with HVOF WC-Co coating | On the list ([D30](decisions.md)). The coating, presumably on the journals, gives a hard running surface for the carbon bushings (check). Confirmed 2026-12-03 ([D42](decisions.md)) |
-| 09 Bushings | Carbon-graphite | The sleeve option of [D16](decisions.md), which stays open. Set to antimony-impregnated carbon, the vanes' material, on 2026-12-03 ([D43](decisions.md)) |
+| 09 Bushings | Carbon-graphite | The sleeve option of [D16](decisions.md), which the final design settles ([D51](decisions.md)). Set to antimony-impregnated carbon, the vanes' material, on 2026-12-03 ([D43](decisions.md)) |
 | 11 Containment can | 316L stainless, bought with the coupling | Metal option of [Q28](open-questions.md), which stays open. Drawn on 2026-12-10 as KTR's SA 60/8 can, stainless 1.4571 (a titanium-stabilized 316) ([D49](decisions.md)) |
 | 13 Motor adapter | Cast (material not in the notes) | Set to gray iron A48 Class 30, sand cast, on 2026-12-03 ([D44](decisions.md)) |
 | O-rings | EPDM "per the spec", or HNBR, to confirm with the O-ring supplier; port fittings ordered in the same compound | EPDM is not on the candidate list below, which has HNBR and neoprene. Set to HNBR, Parker compound N1239-70, on 2026-12-10 ([D50](decisions.md)) |

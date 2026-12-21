@@ -144,6 +144,12 @@ found. A quote at 7,000 a year would be lower, so the low end is not a floor.
   the lower half. An Oberdorfer 1 hp stainless magnetic-drive gear pump with its motor lists at $8,481.99, well
   above our $1,062–3,158. Both prices come from search summaries of Zoro listings; the pages refused automated
   reading (check).
+- **Against the team's raw castings (2026-12-21).** The final submission models the three castings as cast
+  ([raw castings](manufacturing.md#raw-castings-2026-12-21)). They weigh 1.320, 1.201 and 1.075 times their machined
+  parts, against the 1.15 assumed: the housing is heavier, the adapter lighter. With them, the cost per pump rises by
+  $3.44 to $10.33, under 1% (`uv run calcs/casting_stock.py`). The estimate is left as presented. The final CAD
+  changes no other input: the BOM and the part volumes are the same as on 2026-12-10, and
+  `uv run calcs/cost_estimate.py` on the final file prints the same tables ([D51](decisions.md)).
 
 ## Economic levers
 

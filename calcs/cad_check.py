@@ -24,8 +24,13 @@ The can stresses are thin-shell and flat-plate hand formulas (Roark, Table 11.2 
 Prints Markdown tables quoted in docs/functional-design.md (CAD check). Takes about a minute. With --parts, it also
 compares the team's parts-only export with the assembly, part by part. With --swap, it measures the assembly with
 each part that a later parts-only export has changed put in its place, for an export that comes without its assembly.
+With --against, it compares the assembly with another snapshot, part by part: volume, place, and the total area of
+each plane, cylinder, cone and torus by size and place, so a redesign shows and a re-export doesn't.
 
-    uv run calcs/cad_check.py [assembly.step] [--parts parts.step] [--swap parts.step]
+It reads both of Onshape's STEP writers (load()): the older one, and the newer one of the final snapshot, which names
+its parts differently and splits some round faces at their seams.
+
+    uv run calcs/cad_check.py [assembly.step] [--parts parts.step] [--swap parts.step] [--against assembly.step]
 """
 import math
 import re
@@ -36,12 +41,22 @@ from pathlib import Path
 import build123d as bd
 from OCP.BRepAdaptor import BRepAdaptor_Curve, BRepAdaptor_Surface
 from OCP.GeomAbs import GeomAbs_Circle, GeomAbs_Cone, GeomAbs_Cylinder, GeomAbs_Plane, GeomAbs_Sphere, GeomAbs_Torus
+from OCP.STEPCAFControl import STEPCAFControl_Reader
+from OCP.TCollection import TCollection_AsciiString, TCollection_ExtendedString
+from OCP.TDataStd import TDataStd_Name
+from OCP.TDF import TDF_Label
+from OCP.TDocStd import TDocStd_Document
+from OCP.ShapeUpgrade import ShapeUpgrade_UnifySameDomain
+from OCP.TopAbs import TopAbs_REVERSED
+from OCP.TopLoc import TopLoc_Location
+from OCP.XCAFDoc import XCAFDoc_DocumentTool, XCAFDoc_ShapeTool
+from OCP.collections import Sequence_TDF_Label
 
 from displacement import ROTOR_DIA_IN, gpm, single_lobe_in3
 from pressure_cases import DESIGN_PSIG
 from vane_pocket_model import SLOT_GAP_IN
 
-STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-10__Mag_pump_assembly.step"
+STEP = Path(__file__).resolve().parent.parent / "cad" / "2026-12-21__Mag_pump_assembly.step"   # the final snapshot
 CAST = ("01 Housing", "02 Front Cover", "13 Motor Adapter")    # sand cast (docs/manufacturing.md, process routes)
 WALL = math.sin(math.radians(15))    # a face whose normal is within 15° of square to the pull (Y) is a wall
 ROUND_MAX = 0.6                      # in: a part-cylinder smaller than this is a round, not a feature
@@ -213,13 +228,96 @@ def one(parts, name):
     return found[0]
 
 
+UNNAMED = {"", "0", "COMPOUND"}   # what a part is called when its name hasn't come through
+
+
+def solid_names(path):
+    """For each shape representation in a STEP file that holds solids directly, the names of its solids in file order.
+
+    Onshape's newer export (HOOPS Exchange, the final snapshot of 2026-12-21) names every product "0" and lists each
+    part used once as a bare solid in the assembly's own shape representation. Their names are only on the
+    MANIFOLD_SOLID_BREP entities, which the STEP reader keeps in that order."""
+    text = Path(path).read_text(errors="replace")
+    entities = dict(re.findall(r"#(\d+)\s*=\s*(.*?);\s*(?=#\d+\s*=|ENDSEC)", text, re.S))
+    breps = {k: re.match(r"MANIFOLD_SOLID_BREP\s*\(\s*'([^']*)'", v).group(1)
+             for k, v in entities.items() if v.startswith("MANIFOLD_SOLID_BREP")}
+    out = []
+    for v in entities.values():
+        if re.match(r"(ADVANCED_BREP_)?SHAPE_REPRESENTATION\s*\(", v):
+            items = re.match(r"[A-Z_]+\s*\(\s*'[^']*'\s*,\s*\(([^)]*)\)", v).group(1)
+            names = [breps[i] for i in re.findall(r"#(\d+)", items) if i in breps]
+            if len(names) > 1:
+                out.append(names)
+    return out
+
+
+def merged(solid):
+    """The solid with the faces that lie on one surface joined into one face. Onshape's newer export splits some
+    round faces at their seams (the vane tip, the under-vane grooves, many rounds), which the measurements below would
+    otherwise count as two."""
+    unify = ShapeUpgrade_UnifySameDomain(solid.wrapped, True, True, False)
+    unify.Build()
+    return bd.Shape.cast(unify.Shape())
+
+
 def load(path):
-    asm = bd.import_step(str(path))
+    """Every solid of an assembly STEP, placed, by part name.
+
+    A part takes the name of its product; where Onshape's newer export calls that "0", the name of its instance; and
+    where it gathers parts into one unnamed compound, the names of solid_names() in order. Faces split by the export
+    are joined (merged())."""
+    doc = TDocStd_Document(TCollection_ExtendedString("XCAF"))
+    tool = XCAFDoc_DocumentTool.ShapeTool_s(doc.Main())
+    reader = STEPCAFControl_Reader()
+    reader.SetNameMode(True)
+    reader.ReadFile(str(path))
+    reader.Transfer(doc)
+    lists = None
+
+    def label_name(label):
+        attr = TDataStd_Name()
+        if label.FindAttribute(TDataStd_Name.GetID_s(), attr):
+            name = TCollection_AsciiString(attr.Get()).ToCString()
+            return "" if name.startswith("=>[") else name    # the reader's own name for a nameless instance
+        return ""
+
+    def walk(labels, loc, parts):
+        nonlocal lists
+        for i in range(1, labels.Length() + 1):
+            label, ref = labels.Value(i), TDF_Label()
+            if not XCAFDoc_ShapeTool.GetReferredShape_s(label, ref):
+                ref = label
+            here = loc * XCAFDoc_ShapeTool.GetLocation_s(label)
+            name = label_name(ref)
+            if name in UNNAMED:
+                name = label_name(label)
+            if XCAFDoc_ShapeTool.IsAssembly_s(ref):
+                children = Sequence_TDF_Label()
+                XCAFDoc_ShapeTool.GetComponents_s(ref, children)
+                walk(children, here, parts)
+                continue
+            solids = bd.Shape.cast(XCAFDoc_ShapeTool.GetShape_s(ref).Moved(here)).solids()
+            if name in UNNAMED and len(solids) > 1:
+                lists = solid_names(path) if lists is None else lists
+                names = next((n for n in lists if len(n) == len(solids)), None)
+                if names is None:
+                    raise ValueError(f"{Path(path).name}: no names for a compound of {len(solids)} solids")
+                pairs = zip(names, solids)
+            else:
+                pairs = ((name, s) for s in solids)
+            for raw, solid in pairs:
+                solid = merged(solid)
+                # Spaces, brackets and points become "_" as build123d writes them, then the points between digits
+                # come back, so names read as they did from the older exports: "... dowel pin 3/16 x 1.5"
+                label = raw.translate(str.maketrans(" .()", "____"))
+                clean = re.sub(r"(?<=\d)_(?=\d)", ".", label).replace("_", " ")
+                solid.label = label
+                parts[" ".join(clean.split())].append(solid)
+
+    free = Sequence_TDF_Label()
+    tool.GetFreeShapes(free)
     parts = defaultdict(list)
-    for solid in asm.leaves:
-        # Onshape names reach the file with "_" for spaces, brackets and the point in "1.5"
-        name = re.sub(r"(?<=\d)_(?=\d)", ".", solid.label).replace("_", " ")
-        parts[" ".join(name.split())].append(solid)
+    walk(free, TopLoc_Location(), parts)
     return dict(parts)
 
 
@@ -729,6 +827,84 @@ def adapter_joint(parts):
 
 # ---------- output ----------
 
+def surfaces(solid):
+    """Total area, in², of each analytic surface of a solid, keyed by its kind, size and place to 0.001 in. Blends
+    (B-spline faces) are left out. Two snapshots of a part that key alike, area for area, are the same design."""
+    out = defaultdict(float)
+    for f in solid.faces():
+        s = BRepAdaptor_Surface(f.wrapped)
+        t = s.GetType()
+        if t == GeomAbs_Plane:
+            ax = s.Plane().Axis()
+            n, o = ax.Direction(), ax.Location()
+            sign = -1 if f.wrapped.Orientation() == TopAbs_REVERSED else 1
+            d = (n.X() * o.X() + n.Y() * o.Y() + n.Z() * o.Z()) / MM
+            key = ("plane", *(round(sign * v, 3) for v in (n.X(), n.Y(), n.Z())), round(sign * d, 3))
+        elif t == GeomAbs_Cylinder:
+            ax = s.Cylinder().Axis()
+            u, o = ax.Direction(), ax.Location()
+            if u.X() + u.Y() + u.Z() < 0:                # one direction per axis
+                u = u.Reversed()
+            k = o.X() * u.X() + o.Y() * u.Y() + o.Z() * u.Z()
+            foot = (o.X() - k * u.X(), o.Y() - k * u.Y(), o.Z() - k * u.Z())   # the axis's point nearest the origin
+            key = ("cylinder", *(round(v, 3) for v in (u.X(), u.Y(), u.Z())), *(round(v / MM, 3) for v in foot),
+                   round(s.Cylinder().Radius() / MM, 3))
+        elif t == GeomAbs_Cone:
+            cone = s.Cone()
+            u, apex = cone.Axis().Direction(), cone.Apex()
+            if u.X() + u.Y() + u.Z() < 0:
+                u = u.Reversed()
+            key = ("cone", *(round(v, 3) for v in (u.X(), u.Y(), u.Z())),
+                   *(round(v / MM, 3) for v in (apex.X(), apex.Y(), apex.Z())),
+                   round(math.degrees(abs(cone.SemiAngle())), 3))
+        elif t == GeomAbs_Torus:
+            tor = s.Torus()
+            c = tor.Location()
+            key = ("torus", *(round(v / MM, 3) for v in (c.X(), c.Y(), c.Z())), round(tor.MajorRadius() / MM, 3),
+                   round(tor.MinorRadius() / MM, 3))
+        else:
+            continue
+        out[key] += f.area / MM**2
+    return out
+
+
+def unmatched(sa, sb, tol=0.002):
+    """The surfaces of two surfaces() tallies that have no match in the other: the same kind, each size and place
+    within tol (in, or degrees), and the same area within 0.001 in². Rounding to 0.001 in can put one surface under
+    two neighbouring keys."""
+    sa, sb = dict(sa), dict(sb)
+    for k in list(sa):
+        for j in list(sb):
+            if (k[0] == j[0] and len(k) == len(j) and all(abs(u - v) <= tol for u, v in zip(k[1:], j[1:]))
+                    and abs(sa[k] - sb[j]) <= 0.001):
+                del sa[k], sb[j]
+                break
+    return sa, sb
+
+
+def against(parts, path):
+    """Each part against the same part in another snapshot: volumes, and the analytic surfaces that differ."""
+    others = load(path)
+    print(f"\n### Against {Path(path).name}\n")
+    print("| Part | Count, here and there | Volume here, in³ | Volume there, in³ | Analytic surfaces that differ |")
+    print("|---|---|---|---|---|")
+    for name in sorted(set(parts) | set(others)):
+        a, b = parts.get(name, []), others.get(name, [])
+        if not a or not b:
+            print(f"| {name} | {len(a)}, {len(b)} | — | — | only {'here' if a else 'there'} |")
+            continue
+        sa, sb = unmatched(surfaces(a[0]), surfaces(b[0]))
+        diff = sorted(set(sa) | set(sb))
+        what = "; ".join(f"{k[0]}, {sa.get(k, 0):.3f} in² here, {sb.get(k, 0):.3f} there" for k in diff[:4])
+        ca = sorted((s.center().X / MM, s.center().Y / MM, s.center().Z / MM) for s in a)
+        cb = sorted((s.center().X / MM, s.center().Y / MM, s.center().Z / MM) for s in b)
+        moved = any(abs(u - v) > 0.002 for p, q in zip(ca, cb) for u, v in zip(p, q))
+        if moved and not diff:
+            what = "placed differently (centres more than 0.002 in apart)"
+        print(f"| {name} | {len(a)}, {len(b)} | {a[0].volume / MM**3:.4f} | {b[0].volume / MM**3:.4f} | "
+              f"{what or 'none'} |")
+
+
 def swap_in(parts, path):
     """Put in place of the assembly's part each part of a parts file that has changed: one in the assembly, a
     different volume in the parts file, and drawn where the assembly has it along Y. Returns the names swapped."""
@@ -744,7 +920,7 @@ def swap_in(parts, path):
     return swapped
 
 
-def main(path, parts_path=None, swap_path=None):
+def main(path, parts_path=None, swap_path=None, against_path=None):
     parts = load(path)
     swapped = swap_in(parts, swap_path) if swap_path else []
     pe = pumping_element(parts)
@@ -772,6 +948,9 @@ def main(path, parts_path=None, swap_path=None):
             a, b = parts.get(name, []), others.get(name, [])
             vol = (f"{b[0].volume / MM**3:.4f} against {a[0].volume / MM**3:.4f}" if a and b else "—")
             print(f"| {name} | {len(b)} | {len(a)} | {vol} |")
+
+    if against_path:
+        against(parts, against_path)
 
     print("\n### Pumping element\n")
     print("| Item | CAD | Docs |")
@@ -843,7 +1022,7 @@ def main(path, parts_path=None, swap_path=None):
     print("|---|---|---|")
     print(f"| Bushings | {dr['bushings']} flanged sleeves, bore {dr['bush_bore']:.4f}, OD "
           f"{' / '.join(f'{x:.3f}' for x in dr['bush_od'])}, {dr['bush_len']:.3f} long | Sleeve option of "
-          f"[D16](decisions.md) (open) |")
+          f"[D16](decisions.md), settled by D51 |")
     print(f"| Shaft journal, diametral clearance | {dr['journal']:.4f}, {dr['bush_clearance']:.4f} | — |")
     print("| Shaft diameters, front to rear | " + "; ".join(f"{d:.3f} from Y {y0:.2f} to {y1:.2f}"
                                                          for d, y0, y1 in dr["shaft_steps"]) + " | — |")
@@ -860,7 +1039,8 @@ def main(path, parts_path=None, swap_path=None):
           f"{'yes' if dr['hub_keyway'] else 'none'} | — |")
     print(f"| Hub key: top above the shaft, top below the hub bore | "
           f"{dr['hub_key_top'] - dr['hub_seat'] / 2:.4f}, {dr['inner_bore'] / 2 - dr['hub_key_top']:.4f} | — |")
-    print(f"| Inner hub's rear end proud of the end of its shaft step | {dr['hub_proud']:.3f} | More than 0 for a nut "
+    proud = round(dr['hub_proud'], 3) + 0               # + 0 turns -0.000 into 0.000
+    print(f"| Inner hub's rear end proud of the end of its shaft step | {proud:.3f} | More than 0 for a nut "
           f"to clamp the hub |")
     hn = dr["hub_nut"]
     if hn:
@@ -967,9 +1147,9 @@ def main(path, parts_path=None, swap_path=None):
 if __name__ == "__main__":
     args = sys.argv[1:]
     files = {}
-    for flag in ("--parts", "--swap"):
+    for flag in ("--parts", "--swap", "--against"):
         if flag in args:
             i = args.index(flag)
             files[flag] = args[i + 1]
             del args[i:i + 2]
-    main(args[0] if args else STEP, files.get("--parts"), files.get("--swap"))
+    main(args[0] if args else STEP, files.get("--parts"), files.get("--swap"), files.get("--against"))

@@ -1,11 +1,11 @@
 """Bill of materials for the assembly drawing (R3-00), with a tightening torque for every screw.
 
-Reads the team's assembly of 2026-12-09 (cad/, the locked design of D45 as revised), counts each part, and fills the
-BOM in the drawing's format: item number, part number, description, quantity. Every part in the file must have a row
-here, or the script stops. Part numbers follow D46: the team's R3-01 to R3-15b for the parts named in Onshape, then
-R3-16 onwards for the bought parts and fasteners. Rows for what the CAD doesn't draw (the can O-ring, the assembly
-oil) are added and listed separately. Descriptions give the material and process chosen in D37-D44, and the maker's
-part number for bought parts.
+Reads the team's final assembly of 2026-12-21 (cad/, D51), counts each part, and fills the BOM in the drawing's
+format: item number, part number, description, quantity. Every part in the file must have a row here, or the script
+stops. Part numbers follow D46: the team's R3-01 to R3-15b for the parts named in Onshape, then R3-16 onwards for the
+bought parts and fasteners; the three machined castings carry -PC, as on the team's final drawings (D51). Rows for
+what the CAD doesn't draw (the can O-ring, the assembly oil) are added and listed separately. Descriptions give the
+material and process chosen in D37-D44, and the maker's part number for bought parts.
 
 Torque for each socket head cap screw (D47: alloy steel ASTM A574, black oxide):
 
@@ -75,8 +75,10 @@ SAE_WASHER_T = 0.080
 # ---------- the BOM ----------
 # (part number, CAD part name or None, description, quantity not in the CAD)
 ROWS = [
-    ("R3-01", "01 Housing", "Housing. Ductile iron ASTM A536 60-40-18, green-sand cast, machined", 0),
-    ("R3-02", "02 Front Cover", "Front cover. Ductile iron ASTM A536 60-40-18, green-sand cast, machined", 0),
+    ("R3-01-PC", "01 Housing", "Housing. Ductile iron ASTM A536 60-40-18, green-sand cast (R3-01-CAST), machined",
+     0),
+    ("R3-02-PC", "02 Front Cover", "Front cover. Ductile iron ASTM A536 60-40-18, green-sand cast (R3-02-CAST), "
+     "machined", 0),
     ("R3-03", "03 Front End Plate", "Front end plate. Gray iron ASTM A48 Class 40, continuous-cast bar (Dura-Bar G2 "
      "or equal), machined, sealing face lapped", 0),
     ("R3-04", "04 Cam Ring", "Cam ring. Gray iron ASTM A48 Class 40, continuous-cast bar, bored and honed", 0),
@@ -94,7 +96,8 @@ ROWS = [
      "1.4571, to be rated 300 psig at 150 °F", 0),
     ("R3-12", "12 Outer Magnet Hub", "Outer magnet rotor. KTR MINEX-S SA 60/8 external rotor, Sm2Co17, "
      "bored 0.625 H7 with a 3/16 keyway and set screw for the motor shaft", 0),
-    ("R3-13", "13 Motor Adapter", "Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast, machined", 0),
+    ("R3-13-PC", "13 Motor Adapter", "Motor adapter. Gray iron ASTM A48 Class 30, green-sand cast (R3-13-CAST), "
+     "machined", 0),
     ("R3-14", "14 Motor", "Motor. WEG 00236ET3E56C-S: 2 hp, 2-pole, 3-phase, TEFC, NEMA 56C face", 0),
     ("R3-15a", "15a Rotor Key", "Rotor key. Square key {key}, round ends, carbon steel. McMaster-Carr "
      "98870A696", 0),

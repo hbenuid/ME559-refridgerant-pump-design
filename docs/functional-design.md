@@ -363,23 +363,52 @@ of each other at both 0.0005 and 0.001 in.
 
 ## CAD check
 
-The team's latest export came out of Onshape on 2026-12-10 (15:40 local time; the file's stamp is
-2026-12-10T20:40Z) as one file, the assembly:
-[cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step). Its made parts are those of
-the parts file the team exported earlier that day with every face coloured by class
-([below](#changes-since-the-2026-12-09-snapshot)), though the assembly carries no class colours. It revises the
-export of 2026-12-09, which revised the snapshot of 2026-12-08 at which the team locked the design
-([D45](decisions.md)): the size and the pumping element are the same, and the changes are listed below. The
-2026-12-09 assembly ([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)) and the
-2026-12-08 files ([assembly](../cad/2026-12-08__Mag_pump_assembly.step) and
-[parts file](../cad/2026-12-08__Mag_pump_parts.step)) stay in `cad/` for comparison, as do those of 2026-12-03
+The team's final design, as submitted, came out of Onshape on 2026-12-21 (00:26 local time; the file's stamp is
+2026-12-21T05:26Z): the assembly
+[cad/2026-12-21__Mag_pump_assembly.step](../cad/2026-12-21__Mag_pump_assembly.step), with a parts file, the
+purchased parts and the raw castings ([references.md](references.md#team-cad), [D51](decisions.md)). It has the same
+geometry as the export of 2026-12-10
+([cad/2026-12-10__Mag_pump_assembly.step](../cad/2026-12-10__Mag_pump_assembly.step),
+[below](#changes-since-the-2026-12-10-snapshot)), so what this section says of the 2026-12-10 file holds for the final
+design. The 2026-12-10 export revised that of 2026-12-09, which revised the snapshot of 2026-12-08 at which the team
+locked the design ([D45](decisions.md)): the size and the pumping element are the same throughout, and the changes
+are listed below. The 2026-12-09 assembly
+([cad/2026-12-09__Mag_pump_assembly.step](../cad/2026-12-09__Mag_pump_assembly.step)) and the 2026-12-08 files
+([assembly](../cad/2026-12-08__Mag_pump_assembly.step) and [parts file](../cad/2026-12-08__Mag_pump_parts.step)) stay in
+`cad/` for comparison, as do those of 2026-12-03
 ([cad/2026-12-03__Mag_pump_assembly.step](../cad/2026-12-03__Mag_pump_assembly.step)) and 2026-11-19
 ([cad/2026-11-19__Mag_pump_assembly.step](../cad/2026-11-19__Mag_pump_assembly.step), with one STEP per part in
 [cad/2026-11-19__Mag_pump_assembly/](../cad/2026-11-19__Mag_pump_assembly/)).
 [calcs/cad_check.py](../calcs/cad_check.py) reads the assembly and measures it; every number in this section comes
-from that script, run on the 2026-12-10 file (`uv run calcs/cad_check.py`) unless it says otherwise. Lengths are in
+from that script, run on the final file (`uv run calcs/cad_check.py`) unless it says otherwise. Lengths are in
 inches. The shaft axis is Y, from the front cover (−Y) to the motor (+Y), and angles run from the top (+Z), where the
 rotor comes closest to the ring, towards +X.
+
+### Changes since the 2026-12-10 snapshot
+
+None to the design. The final assembly has the same 24 parts, 49 in all, in the same places. Compared part by part
+(`uv run calcs/cad_check.py --against cad/2026-12-10__Mag_pump_assembly.step`), every plane, cylinder, cone and
+torus of every part has the same size, place and area, except the housing's drafted outside wall: 62.044 in² against
+62.046 in² on 2026-12-10, from Onshape rebuilding it. The same comparison of the 2026-12-10 file against the
+2026-12-09 one finds the pin holes and the adapter's core that changed then, so it would show a redesign. The final
+parts file holds the same made parts as the assembly, each within 0.0002 in³ (`--parts
+cad/2026-12-21__Mag_pump_parts.step`). The script measures the 2026-12-10 and final files alike except in the third
+decimal:
+
+| Item | 2026-12-10 | 2026-12-21 |
+|---|---|---|
+| Housing volume, in³ | 87.026 | 87.025 (87.0264 and 87.0254 to four places) |
+| Shaft's Ø0.875 collar starts at Y | 1.29 | 1.30, the same step rounding the other way |
+| Can tube, axial stress / yield | 0.16 | 0.15, the same 4,650 psi |
+| Front cover and O-ring overlap, in³ | 0.10997 | 0.10998 |
+
+The final file comes from Onshape's newer STEP writer, which names its parts differently and splits some round faces
+at their seams. The script now reads both kinds of file and joins split faces before it measures; run on the
+2026-12-10 file, it prints exactly what it did before. The BOM ([bom.md](bom.md)) and the cost estimate
+([economics.md](economics.md#rough-cost-per-pump)) are the same on the final file, apart from the casting part numbers
+the team settled ([D51](decisions.md)). The text-to-cad models in [cad/models/](../cad/models/) still read the
+2026-12-10 file. New in the submission are the raw castings, measured in
+[manufacturing.md](manufacturing.md#raw-castings-2026-12-21).
 
 ### Changes since the 2026-12-09 snapshot
 
@@ -476,7 +505,7 @@ stand like this in the 2026-12-10 STEP:
 
 | Part | Count | Volume of one, in³ |
 |---|---|---|
-| 01 Housing | 1 | 87.026 |
+| 01 Housing | 1 | 87.025 |
 | 02 Front Cover | 1 | 33.507 |
 | 03 Front End Plate | 1 | 12.528 |
 | 04 Cam Ring | 1 | 3.886 |
@@ -548,9 +577,9 @@ sealing face).
 
 | Item | CAD | Docs |
 |---|---|---|
-| Bushings | 2 flanged sleeves, bore 0.6265, OD 0.875 / 1.120, 1.000 long | Sleeve option of [D16](decisions.md) (open) |
+| Bushings | 2 flanged sleeves, bore 0.6265, OD 0.875 / 1.120, 1.000 long | Sleeve option of [D16](decisions.md), settled by D51 |
 | Shaft journal, diametral clearance | 0.6250, 0.0015 | — |
-| Shaft diameters, front to rear | 0.625 from Y -1.22 to 1.27; 0.875 from Y 1.29 to 1.39; 0.625 from Y 1.45 to 2.20; 0.500 from Y 2.20 to 3.45; 0.375 from Y 3.48 to 3.83 | — |
+| Shaft diameters, front to rear | 0.625 from Y -1.22 to 1.27; 0.875 from Y 1.30 to 1.39; 0.625 from Y 1.45 to 2.20; 0.500 from Y 2.20 to 3.45; 0.375 from Y 3.48 to 3.83 | — |
 | Bushing centres apart; inner hub centre beyond the rear bushing | 1.580, 2.035 | For step 5 (bearing load) |
 | Containment can | ID 2.440, OD 2.520, wall 0.040, flat end 0.040 thick, flange 0.100 | Material open ([Q28](open-questions.md)) |
 | Inner magnet hub | OD 2.300, Y 2.20 to 3.45 | Magnets not drawn |
@@ -574,7 +603,7 @@ and flat-plate hand formulas ([Roark](references.md#used), Table 11.2 cases 10a 
 | Stress | psi | Times the 316 yield |
 |---|---|---|
 | Tube, hoop (p·r/t) | 9,300 | 0.31 |
-| Tube, axial (p·r/2t) | 4,650 | 0.16 |
+| Tube, axial (p·r/2t) | 4,650 | 0.15 |
 | Flat end, edge held fixed (3pa²/4t²) | 209,306 | 6.98 |
 | Flat end, edge simply supported (3(3+ν)pa²/8t²), at the centre | 345,355 | 11.51 |
 | Hemispherical end of the same 0.040 in (p·r/2t) | 4,650 | 0.15 |
@@ -664,7 +693,7 @@ O-ring -243 4.109 x 0.139: 0.139 cross-section, 4.109 ID, as drawn.
 | 01 Housing / O-ring -243 4.109 x 0.139 | 1 | 0.00314 | O-ring drawn at its free size (see the O-ring gland) |
 | 01 Housing / Socket head cap screw 1/4-20 x 0.5 | 6 | 0.00668 | Screw drawn at full size in a tapped hole (expected) |
 | 01 Housing / Socket head cap screw with low head 5/16-18 x 1.25 | 6 | 0.01423 | Screw drawn at full size in a tapped hole (expected) |
-| 02 Front Cover / O-ring -243 4.109 x 0.139 | 1 | 0.10997 | O-ring drawn at its free size (see the O-ring gland) |
+| 02 Front Cover / O-ring -243 4.109 x 0.139 | 1 | 0.10998 | O-ring drawn at its free size (see the O-ring gland) |
 | 05 Rear End Plate / Hardened ground machine dowel pin 3/16 x 0.5 | 1 | 0.00002 | Dowel press fit (expected) |
 | 08 Shaft / Hex jam nut 3/8-24 | 1 | 0.00511 | Nut drawn with a plain bore at its thread's minor diameter; the thread isn't drawn (expected) |
 | 13 Motor Adapter / Socket head cap screw 3/8-16 x 1 | 4 | 0.01687 | Screw drawn at full size in a tapped hole (expected) |
@@ -886,8 +915,11 @@ Carried over from 2026-12-08 and before, updated where the new file changes them
 ### Known issues in the locked design
 
 The team locked the physical design on 2026-12-08 ([D45](decisions.md)) and revised it on 2026-12-09 and 2026-12-10,
-fixing some of the issues found on 2026-12-08 and adding new ones. These are what the 2026-12-10 file still has. They
-are listed so the analysis, the report and any later revision account for them.
+fixing some of the issues found on 2026-12-08 and adding new ones. These are what the 2026-12-10 file still has, and
+the final design of 2026-12-21 has them all: its geometry is the same ([D51](decisions.md)). They are listed so the
+report and any later revision account for them. The final drawings add their own
+([drawing check](manufacturing.md#drawing-check-2026-12-21)), and the raw castings theirs
+([raw castings](manufacturing.md#raw-castings-2026-12-21)): the adapter's motor flange is too thin as cast.
 
 In the parts:
 
@@ -1219,8 +1251,9 @@ the cost difference of the non-circular ring at 7,000/yr (see [manufacturing.md]
 
 ## Bearing trade study
 
-Decision [D16](decisions.md) is open. Liquid R-134a (0.11–0.29 cSt) gives almost no lubricating film, so the bearing
-choice largely sets wear life. The team's CAD of 2026-12-10 uses two flanged sleeve bushings
+Decision [D16](decisions.md) is settled by the final design ([D51](decisions.md), 2026-12-21): product-lubricated
+carbon-graphite sleeve bushings, as below. Liquid R-134a (0.11–0.29 cSt) gives almost no lubricating film, so the
+bearing choice largely sets wear life. The team's final CAD uses two flanged sleeve bushings
 ([CAD check](#cad-check)).
 
 | Factor | Product-lubricated sleeve (carbon-graphite or SiC) | Rolling-element (hybrid ceramic) |
@@ -1238,8 +1271,10 @@ choice largely sets wear life. The team's CAD of 2026-12-10 uses two flanged sle
 **Team's working choice (2026-12-03).** Two flanged carbon-graphite sleeve bushings, pressed into the end plates
 and finish-bored after pressing, running on a 17-4PH shaft with an HVOF WC-Co coating. The rear bushing's flange is
 the shaft's thrust face. The team puts the bushing PV at about 80,000–85,000 psi·ft/min and is getting supplier
-ratings (tracker; team's figures, not reproduced). D16 stays open until that is checked. The bushing material is set
-as antimony-impregnated carbon, the vanes' material ([D43](decisions.md), 2026-12-03).
+ratings (tracker; team's figures, not reproduced). D16 was to stay open until that was checked; the final design
+keeps the bushings, and its drawing R3-09 asks for a grade rated to at least 85,000 psi·ft/min in R-134a with POE,
+but the check was never run (check). The bushing material is set as antimony-impregnated carbon, the vanes' material
+([D43](decisions.md), 2026-12-03).
 
 **Team notes on the bearings** ([references.md](references.md#received-2026-12-03)):
 

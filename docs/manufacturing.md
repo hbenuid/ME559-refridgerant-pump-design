@@ -77,6 +77,10 @@ front; the containment can and motor adapter bolt to its rear.
   fit on the pin, where the housing should hold it ([CAD check](functional-design.md#cad-check), points 5 and 8).
 - **In the CAD of 2026-12-10:** the pin hole is Ø0.1873 again, the press fit [D48](decisions.md) wants
   ([CAD check](functional-design.md#cad-check), point 5).
+- **In the final submission (2026-12-21):** the same housing ([D51](decisions.md)), now with the raw casting
+  R3-01-CAST and its mold split modelled. As planned: parting at the rear face, every pattern wall drafted the right
+  way, 0.142 in of stock on the end faces. Not as planned: the bore core leaves 0.215 to 0.506 in a side
+  ([raw castings](#raw-castings-2026-12-21)).
 
 ### 02 Front cover
 
@@ -104,6 +108,9 @@ proof.
   0.188 in wide, and the flange-to-spigot length is 0.885 in. The O-ring is drawn half out of its groove. The front
   edge's round is R0.1, under the tracker's R0.12. On 2026-12-09 the six screw holes gained Ø0.531 in counterbores,
   0.100 in deep, machined like the holes.
+- **In the final submission (2026-12-21):** the same cover ([D51](decisions.md)), with the raw casting R3-02-CAST
+  and its two-part mold modelled: parting at the flange's rear face, and 0.142 to 0.16 in of stock on every machined
+  face ([raw castings](#raw-castings-2026-12-21)).
 
 ### 03/05 End plates
 
@@ -158,6 +165,69 @@ From the tracker; routes not yet written up by the team.
 | 08 Shaft | 17-4PH, H1025, with HVOF WC-Co coating ([D42](decisions.md)); shoulder fillets r ≥ 0.03 in; thread relief on the 3/8-24 end; grind stock on the journals. |
 | 11 Containment can | 316L, bought with the magnetic coupling: rated at least 300 psig at 150 °F, and to UL 207 ([Q28](open-questions.md)). |
 | 13 Motor adapter | Cast in gray iron A48 Class 30 ([D44](decisions.md)): draft, parting line, cored side windows. Pilot 4.505/4.503 in, position Ø0.004 in to A and B; motor face parallel within 0.002 in to A. An optional pump-end pilot register would cut the stack S8 offset from 0.029 to about 0.015 in (to decide). In the CAD of 2026-12-08 ([CAD check](functional-design.md#cad-check)): drafted, with the outside at 6° and the ears at 3°, parting at the face that bolts to the housing. The bore and the four side windows draw the other way, so they come from a core. The housing screws thread 0.500 in through its four new bolt ears. Rounds R0.1, under the tracker's R0.12. In the CAD of 2026-12-09: the core is reshaped, widest at Y 3.14 in and drafted both ways from there, so its core box splits there (check), and the pilot bore is drafted 6°, Ø4.481 to Ø4.395 in, under the motor's Ø4.500 in spigot. The pilot must be a straight machined bore to the 4.505/4.503 in above ([CAD check](functional-design.md#cad-check), points 1 and 7). In the CAD of 2026-12-10 (the parts file and the assembly), the inside and the windows draw one way again, to the rear from the housing joint, so the core box needn't split. The windows also run forward out through the face that bolts to the housing, so that face is four pads and the adapter is four legs off the motor ring until it is bolted on: check that the legs stay true while the joint face and pilot are machined, and whether the outer magnet hub, open through the slots, needs a guard. The pilot is still drafted ([CAD check](functional-design.md#cad-check), point 7). |
+
+## Raw castings (2026-12-21)
+
+The final submission models each sand-cast part as cast too, with its mold split into halves and cores
+([cad/2026-12-21__castings/](../cad/2026-12-21__castings/), [references.md](references.md#team-cad)). On 2026-12-10
+they were only drawn. [calcs/casting_stock.py](../calcs/casting_stock.py) measures each casting against its machined
+part in the final assembly. Stock is how far the casting reaches past a machined face, along the face's normal. Every
+number here is from `uv run calcs/casting_stock.py`.
+
+| Casting | Casting, in³ | Machined, in³ | Machined away | Casting, lb | Cost estimate's casting, lb |
+|---|---|---|---|---|---|
+| R3-01-CAST housing, ductile iron | 114.91 | 87.03 | 27.88 in³ (24%) | 29.4 | 25.6 |
+| R3-02-CAST front cover, ductile iron | 40.25 | 33.51 | 6.75 in³ (17%) | 10.3 | 9.9 |
+| R3-13-CAST motor adapter, gray iron | 43.69 | 40.64 | 3.05 in³ (7%) | 11.4 | 12.2 |
+
+The cost estimate took each casting as 1.15 times its machined weight ([economics.md](economics.md)). The team's
+castings come to 1.320, 1.201 and 1.075 times, which adds $3.44 to $10.33 to the cost per pump, under 1% of the
+estimate. The estimate is left as presented.
+
+**Mold split.** The parting planes are where the CAD check put them ([process routes](#process-routes)):
+
+| Casting | Parting plane | Pattern | Cores |
+|---|---|---|---|
+| Housing | Its rear face, Y 2.182 | All in the lower half, drawn out to the rear | One, 51.1 in³: the bore and galleries, running out past the front face (Y −2.307) to Y −3.06 as a print |
+| Front cover | The flange's rear face, Y −2.033 | Flange in the front half, spigot in the rear half | None |
+| Motor adapter | Its front face, the joint to the housing, Y 1.898 | All in one half, drawn out to the front | One, 173.4 in³: the whole inside and the four windows, as long as the casting |
+
+**Draft.** Every wall the pattern forms is drafted at least the planned 2° and draws the right way, on the housing (39
+walls: 2° on the flange and bolt ears, 3° on the port bosses, 6° on the body) and on the cover (2), with one fault on
+the adapter: the 0.142 in of stock added to its joint face, Y 1.898 to 2.04, is drafted the wrong way on all 28 walls
+of the four bolt ears. That is 3° of back draft, so the pattern would drag the sand there; the ears' rims behind it
+lie up to 0.007 in outside the casting. The ears' own walls draw the right way.
+
+**Machining stock** (plan 0.12 in):
+
+| Casting | Surface | Stock, in | Means |
+|---|---|---|---|
+| Housing | Front and rear faces | 0.142 | As planned |
+| Housing | Rear-wall face in the bore (datum A, stack S5) | 0.126 to 0.142 | As planned |
+| Housing | Bore Ø4.375 | 0.215 to 0.506 | Two to four times the plan: the core is undersize, as the 2026-12-10 drawing check found from the DXF. A core sized to the plan would save iron and boring time |
+| Housing | Port boss faces | 0.052 to 0.160 | Under the plan at one end: the cast face is drafted 3° and the machined face isn't |
+| Housing | Port bores, −20 (Ø1.547) and −16 (Ø1.234) | 0.144 and more; 0.916 and more | The −16 port is bored mostly from solid |
+| Front cover | Flange rear face, spigot end | 0.142 | As planned |
+| Front cover | Spigot Ø4.373 | 0.148 to 0.16, more near the flange | As planned |
+| Motor adapter | Joint pads and motor face | 0.142 | As planned |
+| Motor adapter | Front face of the motor flange | None: 0.142 outside the casting | See below |
+
+What it means:
+
+1. **The adapter's motor flange is too thin as cast.** The casting has the flange at its finished 0.500 in, moved
+   0.142 in to the rear to give the motor face its stock. So the flange's front face, the R0.5 rounds at the ends of
+   the four windows and part of the four motor bolt holes lie up to 0.142 in outside the casting, and the pilot bore
+   up to 0.052 in. Faced to length, the flange comes out 0.142 in thinner than its 0.500 in. The casting drawing
+   R3-13-CAST shows the same ([drawing check](#drawing-check-2026-12-21)). The flange needs its 0.142 in added, not
+   moved.
+2. **The adapter's joint-face stock is back-drafted** (draft, above).
+3. **The housing's bore core leaves two to four times the planned stock.** About a quarter of the casting, 27.88 in³,
+   is machined away.
+4. **The models disagree slightly on some as-cast faces.** The housing's R0.1 rounds and blends where the galleries
+   meet the bore lie up to 0.033 in outside the casting, and the adapter's window walls up to 0.007 in. These faces
+   should be the same in both models; nothing is machined there, so the casting's shape governs (check).
+
+Everything else has at least the planned stock.
 
 ## Critical-to-function features
 
@@ -363,9 +433,11 @@ When the team sends a new workbook, `uv run calcs/tolerance_stacks.py <workbook.
 
 The team coloured every face of the 12 parts it makes by class, in an Onshape parts export of 2026-12-10
 ([references.md](references.md#team-cad)). The classes say which faces are machined, which of those are critical, and
-which stay as cast. The drawings and process plans need that. The team hasn't written down what each colour means
-([Q45](open-questions.md)). The key below follows how the team used the colours. "Critical" is tied to the
-[tolerance stacks](#tolerance-analysis), the seals and the [drawing datums](#teams-drawing-plan).
+which stay as cast. The drawings and process plans need that. The team never wrote down what each colour means. The
+key below follows how the team used the colours. "Critical" is tied to the [tolerance stacks](#tolerance-analysis), the
+seals and the [drawing datums](#teams-drawing-plan). The team's final submission of 2026-12-21 carries the classed
+copy this section ends with, exported again from Onshape, so the key is the team's
+([Q45](open-questions.md#answered), [references.md](references.md#team-cad)).
 
 [calcs/surface_classing.py](../calcs/surface_classing.py) checks the team's colours, applies the fixes below, and
 writes the result to [cad/2026-12-10__Mag_pump_parts_classed.step](../cad/2026-12-10__Mag_pump_parts_classed.step).
@@ -511,10 +583,12 @@ shows the parting line, draft angle, and gate and ejector locations, where they 
 
 From the tracker of 2026-12-03. ANSI B sheets, ASME Y14.5-2018, with the university's title block. Datums for each
 part: A is the face it seats on, B the feature that locates it, and C only where rotation matters. The team asked the
-professor whether he wants SLOF labels on the drawings, as they aren't standard ASME; the answer isn't recorded
-([Q38](open-questions.md)). The status is from the [drawing check](#drawing-check-2026-12-10) of 2026-12-10.
+professor whether he wants SLOF labels on the drawings, as they aren't standard ASME; the answer isn't recorded, and
+the final drawings carry none ([Q38](open-questions.md)). The status is from the
+[drawing check](#drawing-check-2026-12-21) of the final drawings, as submitted on 2026-12-21; the drawing numbers are
+the team's final ones ([D51](decisions.md)).
 
-| Drawing | Status (2026-12-10) | Main callouts planned |
+| Drawing | Status (2026-12-21, final) | Main callouts planned |
 |---|---|---|
 | R3-04 Cam ring | Drawn; minor fixes | Datums A = rear face, B = 2X dowel holes |
 | R3-06 Rotor | Drawn; minor fixes | Datums A = face, B = bore; keyway depth 0.719/0.729 in |
@@ -523,13 +597,13 @@ professor whether he wants SLOF labels on the drawings, as they aren't standard 
 | R3-07 Vane | Drawn; minor fixes | Thickness and length ±0.0001 in; tip R0.25 in with profile 0.001 in |
 | R3-08 Shaft | Drawn; minor fixes | Journals; rotor seat runout 0.0005 in to A-B; keyseats by position; 3/8-24 thread; H1025 and HVOF notes |
 | R3-09 Bushing | Drawn; minor fixes | A = flange face, B = OD; ID finish-bored after pressing |
-| R3-01 Housing | Views only, no dimensions; major fixes | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes |
-| R3-01-PC Housing | A second drawing of the machined housing, not in the plan ([Q44](open-questions.md)); major fixes | — |
-| R3-01-R Housing casting | Drawn, with its mold and core sheets; major fixes | Not in the plan: the raw casting, with machining stock |
-| R3-02 Front cover | Drawn; major fixes | Spigot, O-ring groove, flange holes |
-| R3-02-R Front cover casting | Drawn; minor fixes | Not in the plan: the raw casting, with machining stock |
-| R3-13 Motor adapter | Drawn; major fixes | Pilot 4.505/4.503 in, position Ø0.004 in to A, B; motor face parallel 0.002 in to A |
-| R3-13-R Motor adapter casting | Drawn, with its core; major fixes | Not in the plan: the raw casting and core, with machining stock |
+| R3-01 Housing | Only the surface-class sheet now; minor fixes | Parting line, draft, gates and risers; SAE J1926-1 ports; pin hole; impregnation and leak-test notes. All moved to R3-01-PC |
+| R3-01-PC Housing | The machined housing's only dimensioned drawing ([Q44](open-questions.md#answered)); minor fixes | As R3-01 |
+| R3-01-CAST Housing casting (was R3-01-R) | Drawn, with its mold and core sheets; major fixes | Not in the plan: the raw casting, with machining stock |
+| R3-02-PC Front cover (file *R3-02 Front Cap*, its sheet 2 the R3-02 surface classes) | Drawn; minor fixes | Spigot, O-ring groove, flange holes |
+| R3-02-CAST Front cover casting (was R3-02-R) | Drawn; minor fixes | Not in the plan: the raw casting, with machining stock |
+| R3-13-PC Motor adapter | Drawn; major fixes | Pilot 4.505/4.503 in, position Ø0.004 in to A, B; motor face parallel 0.002 in to A |
+| R3-13-CAST Motor adapter casting (was R3-13-R) | Drawn, with its core; major fixes | Not in the plan: the raw casting and core, with machining stock |
 | R3-00 Assembly | Drawn; major fixes | Exploded view with balloons, section view, BOM in the upper-left corner |
 
 Heat-treat and coating specs go on the drawings: rotor gas nitrided to AMS 2759/6; shaft 17-4PH H1025 with HVOF
@@ -540,6 +614,59 @@ plan: they are made in code on the team's template ([D49](decisions.md)), in
 [cad/drawings/bought/](../cad/drawings/bought/), with the maker and the maker's part number in a note. The hub nut
 R3-23 and washer R3-24 are fasteners, drawn at the user's request; their material and part numbers aren't chosen yet.
 The can O-ring, R3-22, waits for its size from KTR.
+
+### Drawing check (2026-12-21)
+
+The team's final drawings, as submitted ([references.md](references.md#received-2026-12-21-the-final-submission)),
+checked against our redlines of 2026-12-10 ([below](#drawing-check-2026-12-10)), the
+[tolerance stacks](#tolerance-analysis), the decisions, the [BOM](bom.md) and the final CAD, which has the same
+geometry as on 2026-12-10 ([D51](decisions.md)). The GD&T frames were read from the DXFs' tolerance entities. Sizes
+marked (check) were measured off the DXF, not read from it.
+
+What the team fixed:
+
+- **Materials are on every sheet** and match [D37–D44](decisions.md). R3-07 and R3-09 spell antimony "ANITIMONY".
+- **The housing's machining moved to R3-01-PC,** now its only dimensioned drawing: datums A (rear-wall face), B (bore)
+  and C (pin hole); the bore Ø4.3764/4.3750 in and its depth 3.455 ±0.002 in, as stacks S5 and S6 have them; the pin
+  hole Ø0.1875/0.1873 in at position Ø0.003 in, as [D48](decisions.md) has it; the SAE J1926-1 ports; the ferritizing
+  anneal, vacuum impregnation, 450 psig proof test and helium leak test. R3-01 is now only the surface-class sheet.
+- **R3-02-PC** has the spigot at Ø4.373 ±0.001 in, always under the bore, and its six holes located. **R3-13-PC** has
+  datums and its grade of iron. R3-04's position frames have Ø, and R3-07's chamfers are 4X.
+- **The part numbers are settled:** -PC for the machined castings, -CAST for the raw castings, -CORE for the cores
+  ([Q44](open-questions.md#answered), [D51](decisions.md)).
+
+What didn't change: the checked, finish and weight boxes are empty on every sheet, and there is no revision table on
+any drawing or on the template. R3-08 is the 2026-12-10 sheet with one note removed.
+
+| Drawing | 2026-12-10 | 2026-12-21 | Worst left |
+|---|---|---|---|
+| R3-00 Assembly | Major fixes | Major fixes | Note 1 stops at "TORQUE, AS-RECEIVED THREADS: ITEM", so the sheet gives no torque; rows 17–24 have no description; balloons 20 and 21 are swapped and items 23–25 are in another order than the BOM, so the part numbers on those rows name the wrong parts; no section view; the hub nut only snug, with no locking ([Q35](open-questions.md)) |
+| R3-01 Housing | Major fixes | Minor fixes | Now only the surface-class sheet; its blank sheet 1 also claims DWG NO. R3-01-PC, in "CAST IRON" |
+| R3-01-PC Housing | Major fixes | Minor fixes | Pin hole has no depth (S7); the rear 6X 1/4-20 aren't called out; the 5/16-18 tap drill is Ø0.275 in, above the thread's largest minor diameter, about 0.263 in (check), and 0.55 in of thread where the cover screw reaches 0.590 in (our 2026-12-10 redline's 0.50 in was short too); a position tolerance on a plane |
+| R3-01-CAST Housing casting | Major fixes | Major fixes | The bore core is undersize: 0.22 to 0.51 in a side to machine ([raw castings](#raw-castings-2026-12-21)); no gates or risers; no casting tolerance standard; the core sheet's note names the adapter's parts; notes give 6° draft and R0.1 fillets where the views have 2°/3° and R0.12 |
+| R3-02-PC Front cover | Major fixes | Minor fixes | O-ring groove root not dimensioned; spigot length 0.885 in with a tolerance of zero, where S5 takes ±0.003 in; the spigot dimensioned twice, once on the title block's ±0.005 in |
+| R3-02-CAST Front cover casting | Minor fixes | Minor fixes | No gates or risers; no casting tolerance standard; core notes on a part with no core; machined faces not marked |
+| R3-03 Front end plate | Minor fixes | Minor fixes | Bushing counterbore 0.125 in at ±0.005 in (S5); the note holding the bushing end flush to 0.0001 in is gone (S1) |
+| R3-04 Cam ring | Minor fixes | Minor fixes | Bore edges broken 0.005–0.010 in, a leak path past the vane tips; a blank sheet 2 |
+| R3-05 Rear end plate | Major fixes | Major fixes | The pin hole is now Ø0.1883/0.1873 in, following the CAD, where on 2026-12-10 it was D48's Ø0.1950 in clearance hole, so S6 fails; the ring dowel holes are still a press fit; the counterbore and flush note as R3-03 |
+| R3-06 Rotor | Minor fixes | Minor fixes | No sizes before nitriding for the slots and bore; three (P) marks with no note to explain them |
+| R3-07 Vane | Minor fixes | Minor fixes | Only the misspelt material and the empty title-block boxes |
+| R3-08 Shaft | Minor fixes | Minor fixes | Front journal and rotor seat not sized; no HVOF thickness or zones; keyseat depths from the axis; fillets R0.03 at every shoulder, where the CAD's hub seat is sharp ([Q43](open-questions.md)) |
+| R3-09 Bushing | Minor fixes | Minor fixes | Finished ID Ø0.6264–0.6269 in against the plates' Ø0.6265–0.6270 in |
+| R3-13-PC Motor adapter | Major fixes | Major fixes | Still no Ø4.505/4.503 in pilot: the bore is the CAD's Ø4.395 in, drafted 6°, so the motor's Ø4.500 in spigot can't enter; the pilot's position Ø0.004 in frame sits on the 4.680 in step |
+| R3-13-CAST Motor adapter casting | Major fixes | Major fixes | The motor flange is drawn at its finished 0.500 in, so it machines down to 0.358 in (measured from the DXF, check; [raw castings](#raw-castings-2026-12-21)); 0.011–0.054 in a side to bore the pilot (check); no parting line, gates, risers or tolerance standard; a Ø0.004 in position on a raw casting |
+| Template | — | — | No revision table; still carries note 3 on (P) tolerances, so every new sheet starts with it |
+
+R3-00's BOM against [bom.md](bom.md): the quantities all match, and items 1, 2 and 13 carry the -PC numbers the BOM
+now uses. Items 10 to 12 name no maker, model or magnet material, and item 11 says 316L where KTR's can is 1.4571
+([Q28](open-questions.md)). Rows 17 to 24 carry a part number and a quantity only, and the part numbers R3-19 to R3-24
+sit on rows whose balloons point at other parts. Notes 2, 3 and 6 use the old item numbers. The blank rows and the
+cut-off note may be a fault of the DXF export; the submission has only the DXF. The BOM in [bom.md](bom.md) is the
+reference.
+
+None of the drawings is ready to release: 10 need minor fixes and 5 major. The cartridge drawings are close, as on
+2026-12-10. The motor adapter, the rear end plate, the housing casting and the assembly drawing carry the faults that
+would stop production: the motor can't go on, the pin can't be assembled without force, and the torques are missing.
 
 ### Drawing check (2026-12-10)
 
