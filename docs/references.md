@@ -395,8 +395,9 @@ are from 2026-12-10, the CAD exported from 2026-12-10T17:06Z to 2026-12-11T04:07
     gives neither. It calls the keys 316 stainless, where [D49](decisions.md) has carbon steel.
   - *Vane_calculations.pdf*: vane travel, displacement and flow ripple. Its 0.795 in³/rev comes from the ring's width
     and bore radius with no vane-thickness term; the repo's 0.754 in³/rev
-    ([displacement.py](../calcs/displacement.py)) takes off the vanes' own volume. Which is right turns on how the
-    under-vane spaces are fed ([Q30](open-questions.md), check).
+    ([displacement.py](../calcs/displacement.py)) took off the vanes' own volume. Counted exactly from the CAD, with
+    its under-vane grooves, the team's figure is right
+    ([swept volume](functional-design.md#swept-volume-of-the-cad)).
   - *Pump Temp Analysis.pdf*: the same text as [notes/pump-temp-analysis.docx](../notes/pump-temp-analysis.docx).
   - *Manufacturing Processes.pdf*: the final version of
     [notes/manufacturing-processes.pdf](../notes/manufacturing-processes.pdf), with routes for every made part. It

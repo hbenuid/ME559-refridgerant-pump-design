@@ -5,12 +5,12 @@ field-repairable, remanufacturable and recyclable. This repo is the engineering 
 requirements, research, calculations and design decisions in one place.
 
 Status (2026-12-21): finished. The course is over and the team's final design is handed in: a single-lobe vane pump,
-0.754 in³/rev, 11.75 GPM at 3600 RPM, driven by a 2 hp motor through a magnetic coupling ([D51](docs/decisions.md)). The
-hand-in, as received, is in [submission/](submission/), checked in the [CAD check](docs/functional-design.md#cad-check)
-and the [drawing check](docs/manufacturing.md#drawing-check-2026-12-21); the raw castings, which the team's Onshape
-document also models, in [raw castings](docs/manufacturing.md#raw-castings-2026-12-21). What was still open at the end
-is in [open-questions.md](docs/open-questions.md#left-open-at-the-projects-end). The repo is kept as the project's
-record.
+0.80 in³/rev, about 12.4 GPM at 3600 RPM ([swept volume](docs/functional-design.md#swept-volume-of-the-cad)), driven by
+a 2 hp motor through a magnetic coupling ([D51](docs/decisions.md)). The hand-in, as received, is in
+[submission/](submission/), checked in the [CAD check](docs/functional-design.md#cad-check) and the [drawing
+check](docs/manufacturing.md#drawing-check-2026-12-21); the raw castings, which the team's Onshape document also models,
+in [raw castings](docs/manufacturing.md#raw-castings-2026-12-21). What was still open at the end is in
+[open-questions.md](docs/open-questions.md#left-open-at-the-projects-end). The repo is kept as the project's record.
 
 ## Brief
 
@@ -101,6 +101,8 @@ uv run calcs/cad_check.py            # measures the assembly as handed in (about
                                      # another, --parts <file> to compare a parts-only export with it,
                                      # --swap <file> to measure it with that export's changed parts in place, and
                                      # --against <file> to compare it part by part with another snapshot
+uv run calcs/swept_volume.py         # the swept volume counted exactly from the CAD, with its under-vane grooves
+                                     # (about 15 s)
 uv run calcs/casting_stock.py        # the raw castings against the machined parts: stock, mold split, draft
                                      # (about a minute)
 uv run calcs/surface_classing.py     # checks and finishes the team's surface classing of 2026-12-10, writes the

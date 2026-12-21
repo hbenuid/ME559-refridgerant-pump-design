@@ -401,11 +401,12 @@ check).
 
 ### Side gap and leakage
 
-The workbook's upper limit on the rotor's side clearance, 0.0008 in a face, was set "for 10 gpm"; the locked size is
-11.75 GPM ([D45](decisions.md)). The vane-pocket model hasn't been run at the CAD's size, so whether S1's worst case,
-0.0007 in a face with the rotor centred, still gives 85% at 150 °F ([D34](decisions.md)) is open
-([Q31](open-questions.md)). The rotor floats on its key, and with nothing to centre it, it can run against one plate.
-With the worst-case 0.0014 in all on one face, face leakage is 4 times that of the rotor centred.
+The workbook's upper limit on the rotor's side clearance, 0.0008 in a face, was set "for 10 gpm"; the locked size sweeps
+12.38–12.48 GPM ([D45](decisions.md), [swept volume](functional-design.md#swept-volume-of-the-cad)). The vane-pocket
+model hasn't been run at the CAD's size, so whether S1's worst case, 0.0007 in a face with the rotor centred, still
+gives 85% at 150 °F ([D34](decisions.md)) is open ([Q31](open-questions.md)). The rotor floats on its key, and with
+nothing to centre it, it can run against one plate. With the worst-case 0.0014 in all on one face, face leakage is 4
+times that of the rotor centred.
 
 ### How it was checked
 
