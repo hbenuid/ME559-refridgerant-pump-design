@@ -7,8 +7,8 @@ you're working for.
 
 The engineering notebook for ME559 Team R3: a sealless rotary vane pump for liquid R-134a, driven through a magnetic
 coupling, designed to be field-repairable, remanufacturable and recyclable. It holds the requirements, research,
-calculations and design decisions. The course ended with the team's submission of 2026-12-21; the repo is now its
-record. It is graded on manufacturing, materials, functional and economic choices
+calculations and design decisions. The course is over; the team's submission, downloaded from Onshape on
+2026-12-21, is the final design, and the repo is now its record. It is graded on manufacturing, materials, functional and economic choices
 ([README.md](README.md#how-the-project-is-graded)).
 
 Not everything happens here:

@@ -3,8 +3,8 @@
 Questions we can't answer yet, with the working assumption we use in the meantime. When one is answered, move it to
 [Answered](#answered) with the date, and add an entry to [decisions.md](decisions.md) if it settles a design choice.
 
-The course ended with the team's submission of 2026-12-21, the final design ([D51](decisions.md)). On that day every
-question the final files settle moved to [Answered](#answered). The rest are listed below as left open, each with the
+The course is over. The team's submission, downloaded from Onshape on 2026-12-21, is the final design
+([D51](decisions.md)). On that day every question the final files settle moved to [Answered](#answered). The rest are listed below as left open, each with the
 assumption the design ended on. The CAD of 2026-12-10 named in them has the final design's geometry.
 
 ## Left open at the project's end
